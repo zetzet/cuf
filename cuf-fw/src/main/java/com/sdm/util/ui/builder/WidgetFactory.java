@@ -1,7 +1,7 @@
 package com.sdm.util.ui.builder;
 
 import java.awt.Container;
-import org.jdom.Element;
+import org.jdom2.Element;
 
 /**
  * Interface is used by the <code>VisualBuilderDelegate</code> in the process of

@@ -9,8 +9,8 @@ import javax.swing.Action;
 import javax.swing.Icon;
 import javax.swing.KeyStroke;
 
-import org.jdom.Attribute;
-import org.jdom.Element;
+import org.jdom2.Attribute;
+import org.jdom2.Element;
 
 import com.sdm.util.ui.DispatcherAction;
 import com.sdm.util.ui.SwingDecoratorFunctionality;
@@ -21,7 +21,7 @@ import com.sdm.util.ui.SwingDecoratorFunctionality;
  */
 class NonVisualBuilderDelegate implements SwingXMLBuilder.BuilderDelegate
 {
-    /** Currently running builder. Only set while {@link #build(SwingXMLBuilder, org.jdom.Element)} is called. */
+    /** Currently running builder. Only set while {@link #build(SwingXMLBuilder, org.jdom2.Element)} is called. */
     private SwingXMLBuilder mBuilder = null;
 
     /**

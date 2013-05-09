@@ -10,11 +10,11 @@ package com.sdm.util.ui.builder;
  *  I M P O R T S                                                         *
  **************************************************************************/
 
-import org.jdom.input.SAXBuilder;
-import org.jdom.Document;
-import org.jdom.Element;
-import org.jdom.Attribute;
-import org.jdom.Parent;
+import org.jdom2.input.SAXBuilder;
+import org.jdom2.Document;
+import org.jdom2.Element;
+import org.jdom2.Attribute;
+import org.jdom2.Parent;
 import org.xml.sax.EntityResolver;
 import org.xml.sax.InputSource;
 

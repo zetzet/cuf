@@ -4,7 +4,7 @@ import java.awt.Container;
 
 import javax.swing.*;
 
-import org.jdom.Element;
+import org.jdom2.Element;
 
 import com.sdm.util.ui.TitledSeparator;
 

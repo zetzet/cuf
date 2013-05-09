@@ -15,7 +15,7 @@ import javax.swing.JList;
 import javax.swing.JTable;
 import javax.swing.text.JTextComponent;
 
-import org.jdom.Element;
+import org.jdom2.Element;
 
 import com.sdm.util.model.AspectAdapter;
 import com.sdm.util.model.BufferedValueHolder;

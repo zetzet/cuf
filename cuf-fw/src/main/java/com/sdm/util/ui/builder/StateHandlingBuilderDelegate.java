@@ -1,6 +1,6 @@
 package com.sdm.util.ui.builder;
 
-import org.jdom.Element;
+import org.jdom2.Element;
 
 import java.util.List;
 import java.util.Collection;

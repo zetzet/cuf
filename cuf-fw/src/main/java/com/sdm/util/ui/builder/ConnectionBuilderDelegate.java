@@ -1,7 +1,7 @@
 package com.sdm.util.ui.builder;
 
-import org.jdom.Element;
-import org.jdom.Attribute;
+import org.jdom2.Element;
+import org.jdom2.Attribute;
 
 import javax.swing.AbstractButton;
 import javax.swing.JComboBox;

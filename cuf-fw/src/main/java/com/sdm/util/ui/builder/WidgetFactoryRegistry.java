@@ -3,7 +3,7 @@ import java.awt.Container;
 import java.util.HashMap;
 import java.util.Map;
 
-import org.jdom.Element;
+import org.jdom2.Element;
 /**
  * Registry is to be used for the registration of Widget Factories with the
  * <code>SwingXMLBuilder</code>, also a WidgetFactory.

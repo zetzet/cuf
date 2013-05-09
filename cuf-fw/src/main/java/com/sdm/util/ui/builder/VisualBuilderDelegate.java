@@ -76,9 +76,9 @@ import javax.swing.text.MaskFormatter;
 import javax.swing.text.DateFormatter;
 import javax.swing.text.NumberFormatter;
 
-import org.jdom.Attribute;
-import org.jdom.DataConversionException;
-import org.jdom.Element;
+import org.jdom2.Attribute;
+import org.jdom2.DataConversionException;
+import org.jdom2.Element;
 
 import com.jgoodies.forms.builder.DefaultFormBuilder;
 import com.jgoodies.forms.factories.Borders;
