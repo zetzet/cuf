@@ -1,0 +1,6 @@
+- the build has changed from ant to maven
+- the packages have changed 
+  + from com.sdm.util.ui.fw/com.sdm.util.ui.fw2 to net.sf.cuf.fw/net.sf.cuf.fw2 for the framework stuff
+  + from com.sdm.util to net.sf.cuf for all other stuff
+- the Dispatcher class was removed, use the Dispatch interface and 
+  the SwingDispatcher or JavaFXDispatcher class instead
