@@ -1,0 +1,462 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+
+<!DOCTYPE xml2swing SYSTEM "http://www.sdm.com/dtd/xml2swing-1.8.dtd">
+
+<xml2swing>
+    <nonvisual>
+        <!--
+            The following id's are created in net.sf.cuf.csvview.Main:
+            o all "AppProperties" are included
+            o everything from the AppModel is included
+          -->
+        <object id="AboutPc"  class="net.sf.cuf.csvview.about.AboutPc"/>
+        <object id="AboutDc"  class="net.sf.cuf.csvview.about.AboutDc"/>
+        <object id="OptionPc" class="net.sf.cuf.csvview.option.OptionPc"/>
+        <object id="OptionDc" class="net.sf.cuf.csvview.option.OptionDc"/>
+        <object id="MainPc"   class="net.sf.cuf.csvview.browse.MainPc"/>
+        <object id="MainDc"   class="net.sf.cuf.csvview.browse.MainDc"/>
+        <action id="FileOpen">
+            <text>Datei öffnen...</text>
+            <tooltip>CSV (comma separated value) Datei laden.</tooltip>
+            <mnemonic>f</mnemonic>
+            <accelerator>control O</accelerator>
+        </action>
+        <action id="TreeOpen">
+            <text>Verzeichnisbaum öffnen...</text>
+            <tooltip>Struktur eines Verzeichnisbaums laden.</tooltip>
+            <mnemonic>V</mnemonic>
+            <accelerator>control T</accelerator>
+        </action>
+        <action id="Options">
+            <text>Einstellungen...</text>
+            <tooltip>Dialog für Einstellungen der Anwendung öffnen.</tooltip>
+            <mnemonic>E</mnemonic>
+        </action>
+        <action id="FileQuit">
+            <text>Beenden</text>
+            <tooltip>Anwendung verlassen.</tooltip>
+            <mnemonic>B</mnemonic>
+            <accelerator>control Q</accelerator>
+        </action>
+        <action id="About">
+            <text>Über CsvView...</text>
+            <mnemonic>b</mnemonic>
+        </action>
+        <action id="Suchen">
+            <text>Suchen</text>
+            <mnemonic>S</mnemonic>
+        </action>
+        <action id="AutoFilter">
+            <isToggle/>
+            <text>Auswahl automatisch einschränken</text>
+            <mnemonic>A</mnemonic>
+        </action>
+        <action id="AboutOK">
+            <text>OK</text>
+            <mnemonic>O</mnemonic>
+        </action>
+        <action id="OptionCancel">
+            <text>Abbrechen</text>
+            <mnemonic>A</mnemonic>
+        </action>
+        <action id="OptionOK">
+            <text>OK</text>
+            <mnemonic>O</mnemonic>
+        </action>
+    </nonvisual>
+
+    <!--
+            Frames, Dialogs and Widgets
+      -->
+    <visual>
+        <frame id="Frame" closeAction="FileQuit">
+            <icon name="csvview"/>
+            <title>CsvView: die CSV CUF Testanwendung</title>
+
+            <menubar id="MenuBar">
+                <menu>
+                    <text>Datei</text>
+                    <mnemonic>D</mnemonic>
+                    <menuitem actionref="FileOpen"/>
+                    <menuitem actionref="TreeOpen"/>
+                    <separator/>
+                    <menuitem actionref="Options"/>
+                    <separator/>
+                    <menuitem actionref="FileQuit"/>
+                </menu>
+                <menu>
+                    <text>Hilfe</text>
+                    <mnemonic>H</mnemonic>
+                    <menuitem actionref="About"/>
+                </menu>
+            </menubar>
+
+            <panel id="Panel">
+                <border type="empty"><dlu>2dlu, 2dlu, 0, 2dlu</dlu></border>
+                <layoutmanager type="form">
+                    <columns>pref, 4dlu, pref:grow, 4dlu, pref, 4dlu, pref</columns>
+                       <rows>pref, 4dlu, fill:default:grow, pref</rows>
+                </layoutmanager>
+                <textfield id="Input">
+                    <constraint>3,1</constraint>
+                </textfield>
+                <label id="InputLabel" labelfor="Frame/Panel/Input" >
+                    <mnemonic>F</mnemonic>
+                    <text>Filtertext:</text>
+                    <constraint>1,1</constraint>
+                </label>
+                <button actionref="Suchen">
+                    <constraint>5,1</constraint>
+                </button>
+                <checkbox actionref="AutoFilter">
+                    <constraint>7,1</constraint>
+                </checkbox>
+                <scrollpane id="ScrollPane">
+                    <constraint>1,3,7,1</constraint>
+                    <any class="net.sf.cuf.ui.table.SortingTable" id="CSVTabelle"/>
+                </scrollpane>
+                <label id="Status">
+                    <text>Statustext</text>
+                    <constraint>1,4,7,1</constraint>
+                    <border type="etched"/>
+                </label>
+            </panel>
+
+            <dialog id="AboutDialog" closeAction="AboutOK" escapeAction="AboutOK">
+                <title>Über</title>
+                <panel id="Panel">
+                    <border type="empty"><dlu>dlu4</dlu></border>
+                    <layoutmanager type="form">
+                        <columns>pref:grow, 60dlu</columns>
+                        <rows>pref, 4dlu, pref, 4dlu, pref, 4dlu, pref</rows>
+                    </layoutmanager>
+                    <label id="Magic">
+                        <icon name="AboutLogo"/>
+                        <constraint>1,1,2,1,c,c</constraint>
+                    </label>
+                    <label id="Version">
+                        <constraint>1,3,2,1,c,c</constraint>
+                        <text>CsvView by Jürgen Zeller</text>
+                    </label>
+                    <label id="JDK">
+                        <constraint>1,5,2,1,c,c</constraint>
+                        <text>JDK</text>
+                    </label>
+                    <button id="OK" actionref="AboutOK" >
+                        <constraint>2,7</constraint>
+                    </button>
+                </panel>
+            </dialog>
+
+            <dialog id="OptionsDialog" closeAction="OptionCancel" escapeAction="OptionCancel">
+                <title>Optionen</title>
+                <panel id="Panel">
+                    <border type="empty"><dlu>dialog</dlu></border>
+                    <layoutmanager type="form"> <!-- Panel, Buttonbar -->
+                        <columns>pref:grow</columns>
+                        <rows>pref:grow, 7dlu, pref, 7dlu, pref</rows>
+                    </layoutmanager>
+                    <panel id="Options">
+                        <constraint>1,1,F,T</constraint>
+                        <layoutmanager type="form">
+                            <columns>pref:grow</columns>
+                            <rows>pref,3dlu,pref, 4dlu, pref,3dlu,pref, 4dlu,
+                                  pref,3dlu,pref, 4dlu, pref,3dlu,pref, 4dlu,
+                                  pref,3dlu,pref, 4dlu, pref,3dlu,pref, pref:grow</rows>
+                        </layoutmanager>
+
+                        <separatorpanel>
+                            <constraint>1,5</constraint>
+                            <text>Daten Quelle</text>
+                        </separatorpanel>
+                        <panel id="Source">
+                            <constraint>1,7</constraint>
+                            <layoutmanager type="form">
+                                <columns>pref, 4dlu, pref:grow, 4dlu, pref</columns>
+                                <rows>pref, 4dlu, pref, 4dlu, pref, 4dlu, pref</rows>
+                            </layoutmanager>
+                            <radiobutton id="File">
+                                <text>aus Datei:</text>
+                                <constraint>1,3</constraint>
+                            </radiobutton>
+                            <textfield id="FileName">
+                                <constraint>3,3</constraint>
+                            </textfield>
+                            <button id="FileSearch">
+                                <text>Suchen...</text>
+                                <constraint>5,3</constraint>
+                            </button>
+                            <radiobutton id="URL">
+                                <text>via URL:</text>
+                                <constraint>1,5</constraint>
+                            </radiobutton>
+                            <textfield id="URLName">
+                                <constraint>3,5,3,1</constraint>
+                            </textfield>
+                            <radiobutton id="Tree">
+                                <text>aus Verzeichnisbaum:</text>
+                                <constraint>1,7</constraint>
+                            </radiobutton>
+                            <textfield id="TreeName">
+                                <constraint>3,7</constraint>
+                            </textfield>
+                            <button id="TreeSearch">
+                                <text>Suchen...</text>
+                                <constraint>5,7</constraint>
+                            </button>
+                        </panel>
+
+                        <separatorpanel>
+                            <constraint>1,9</constraint>
+                            <text>Anzeigeoptionen</text>
+                        </separatorpanel>
+                        <panel id="Style">
+                            <constraint>1,11</constraint>
+                            <layoutmanager type="form">
+                                <columns>pref,4dlu,pref,pref:grow</columns>
+                                <rows>pref, 4dlu, pref, 4dlu, pref</rows>
+                            </layoutmanager>
+                            <checkbox id="FirstRow">
+                                <text>In der ersten Zeile der CSV Quelle steht die Tabellenüberschrift</text>
+                                <constraint>1,1,4,1</constraint>
+                            </checkbox>
+                            <textfield id="CSVSeparator" columns="2" maskFormat="*" >
+                                <constraint>1,3</constraint>
+                            </textfield>
+                            <label labelfor="Frame/OptionsDialog/Panel/Options/Style/CSVSeparator"
+                                   id="CSVSeparatorLabel">
+                                <constraint>3,3</constraint>
+                                <text>Trennzeichen der CSV Quelle</text>
+                            </label>
+                            <combobox id="EncodingComboBox">
+                                <constraint>1,5</constraint>
+                            </combobox>
+                            <label labelfor="EncodingComboBox">
+                                <constraint>3,5</constraint>
+                                <text>Encoding der CSV Quelle</text>
+                            </label>
+                        </panel>
+
+                        <separatorpanel>
+                            <constraint>1,13</constraint>
+                            <text>Doppel-Klick Aktion</text>
+                        </separatorpanel>
+                        <panel id="Action">
+                            <constraint>1,15</constraint>
+                            <layoutmanager type="form">
+                                <columns>pref:grow, 4dlu, pref</columns>
+                                <rows>pref, 4dlu, pref</rows>
+                            </layoutmanager>
+                            <checkbox id="Active">
+                                <text>Doppelklick auf Tabelle bewirkt Aufruf eines externen Programms</text>
+                                <constraint>1,1,3,1</constraint>
+                            </checkbox>
+                            <textfield id="EXEName">
+                                <tooltip>Kommandozeile, %s wird durch den Zelleninhalt, %r durch die ganze Zeile ersetzt</tooltip>
+                                <constraint>1,3</constraint>
+                            </textfield>
+                            <button id="EXESearch">
+                                <text>Suchen...</text>
+                                <constraint>3,3</constraint>
+                            </button>
+                        </panel>
+
+                        <separatorpanel>
+                            <constraint>1,17</constraint>
+                            <text>Look&amp;Feel</text>
+                        </separatorpanel>
+                        <panel id="PLAF">
+                            <constraint>1,19</constraint>
+                            <layoutmanager type="form">
+                                <columns>pref</columns>
+                                <rows>pref</rows>
+                            </layoutmanager>
+                            <combobox id="PLAFComboBox">
+                                <constraint>1,1</constraint>
+                            </combobox>
+                        </panel>
+
+                        <separatorpanel>
+                            <constraint>1,21</constraint>
+                            <text>Tabellenselektion kopieren</text>
+                        </separatorpanel>
+                        <panel id="Copy">
+                            <constraint>1,23</constraint>
+                            <layoutmanager type="form">
+                                <columns>pref</columns>
+                                <rows>pref, pref</rows>
+                            </layoutmanager>
+                            <radiobutton id="Cell">
+                                <text>nur aktuelle selektierte Zelle kopieren</text>
+                                <constraint>1,1</constraint>
+                            </radiobutton>
+                            <radiobutton id="Row">
+                                <text>ganze aktuell selektierte Zeile kopieren</text>
+                                <constraint>1,2</constraint>
+                            </radiobutton>
+                        </panel>
+                    </panel>
+
+                    <separator>
+                        <constraint>1,3</constraint>
+                    </separator>
+                    <panel id="ButtonBar">
+                        <constraint>1,5</constraint>
+                        <layoutmanager type="form">
+                            <columns>pref,pref:grow,max(60dlu;pref),4dlu,max(60dlu;pref)</columns>
+                            <rows>pref</rows>
+                            <columngroups>3,5</columngroups>
+                        </layoutmanager>
+                        <button id="Default">
+                            <text>Auf Standardwerte setzen</text>
+                            <mnemonic>S</mnemonic>
+                            <constraint>1,1</constraint>
+                        </button>
+                        <button id="Cancel" actionref="OptionCancel" >
+                            <constraint>3,1</constraint>
+                        </button>
+                        <button id="OK" actionref="OptionOK" >
+                            <constraint>5,1</constraint>
+                        </button>
+                    </panel>
+                </panel>
+            </dialog>
+        </frame>
+    </visual>
+
+    <!--
+            Connection between Widgets/Actions and presentation objects
+      -->
+    <connect>
+        <actionAction    source="FileQuit"          target="MainPc"   method="quit"/>
+        <actionAction    source="FileOpen"          target="MainPc"   method="openFile"/>
+        <actionAction    source="TreeOpen"          target="MainPc"   method="openTree"/>
+        <caretAction     source="Frame/Panel/Input" target="MainPc"   method="filter"/>
+        <textfieldAction source="Frame/Panel/Input" target="MainPc"   method="search"/>
+        <actionAction    source="Suchen"            target="MainPc"   method="search"/>
+        <actionAction    source="AutoFilter"        target="MainPc"   method="autoFilter"/>
+        <listSelectionAction source="Frame/Panel/ScrollPane/CSVTabelle"
+                                                    target="MainPc"     method="updateStatusLabel"/>
+
+        <actionAction    source="About"             target="AboutPc"  method="about"/>
+        <actionAction    source="AboutOK"           target="AboutPc"  method="aboutOK"/>
+
+        <actionAction    source="Options"           target="OptionPc" method="show"/>
+        <actionAction    source="OptionOK"          target="OptionPc" method="ok"/>
+        <actionAction    source="OptionCancel"      target="OptionPc" method="cancel"/>
+        <buttonAction    source="Frame/OptionsDialog/Panel/ButtonBar/Default"         target="OptionPc" method="defaults"/>
+        <buttonAction    source="Frame/OptionsDialog/Panel/Options/Source/FileSearch" target="OptionPc" method="fileSearch"/>
+        <buttonAction    source="Frame/OptionsDialog/Panel/Options/Source/TreeSearch" target="OptionPc" method="treeSearch"/>
+        <buttonAction    source="Frame/OptionsDialog/Panel/Options/Action/EXESearch"  target="OptionPc" method="exeSearch"/>
+    </connect>
+
+    <!--
+            data binding from ValueModels to Widgets
+      -->
+    <databinding>
+        <valueholder id="OptionPc/Trigger"/>
+
+        <bufferedholder id="OptionPc/InputSelectionBuffer" subject="InputSelection" trigger="OptionPc/Trigger"/>
+        <lovadapter modelref="OptionPc/InputSelectionBuffer" widgetref="Source" items="inputItems" keys="inputKeys" />
+
+        <bufferedholder id="OptionPc/PlafSelectionBuffer" subject="PlafSelection" trigger="OptionPc/Trigger"/>
+        <lovadapter modelref="OptionPc/PlafSelectionBuffer" widgetref="PLAFComboBox" items="plafItems" keys="plafKeys" />
+
+        <propertiesadapter id="FirstRowIsHeader"
+                           ref="AppProperties" key="setFirstRowIsHeader" default="true"/>
+        <bufferedholder id="OptionPc/FirstRowIsHeaderBuffer" subject="FirstRowIsHeader" trigger="OptionPc/Trigger"/>
+        <buttonadapter modelref="OptionPc/FirstRowIsHeaderBuffer"
+                       widgetref="Frame/OptionsDialog/Panel/Options/Style/FirstRow"/>
+
+        <propertiesadapter id="CSVSeparator"
+                           ref="AppProperties" key="csvSeparator" default=";"/>
+        <bufferedholder id="OptionPc/CSVSeparatorBuffer" subject="CSVSeparator" trigger="OptionPc/Trigger"/>
+        <documentadapter modelref="OptionPc/CSVSeparatorBuffer"
+                         widgetref="Frame/OptionsDialog/Panel/Options/Style/CSVSeparator"/>
+
+        <bufferedholder id="OptionPc/EncodingSelectionBuffer" subject="EncodingSelection" trigger="OptionPc/Trigger"/>
+        <lovadapter modelref="OptionPc/EncodingSelectionBuffer" widgetref="EncodingComboBox" items="encodingItems" keys="encodingKeys" />
+
+        <propertiesadapter id="CopyWholeRow"
+                           ref="AppProperties" key="copyWholeRow" default="false"/>
+        <bufferedholder id="OptionPc/CopyRowSelectionBuffer" subject="CopyWholeRow" trigger="OptionPc/Trigger"/>
+        <buttonadapter modelref="OptionPc/CopyRowSelectionBuffer"
+                       widgetref="Frame/OptionsDialog/Panel/Options/Copy/Row"/>
+        <buttonadapter modelref="OptionPc/CopyRowSelectionBuffer"
+                       widgetref="Frame/OptionsDialog/Panel/Options/Copy/Cell" invert="true"/>
+
+        <propertiesadapter id="OptionPc/FileModel"
+                           ref="AppProperties" key="default.fileName" default=""/>
+        <bufferedholder id="OptionPc/FileNameBuffer" subject="OptionPc/FileModel" trigger="OptionPc/Trigger"/>
+        <documentadapter modelref="OptionPc/FileNameBuffer"
+                         widgetref="Frame/OptionsDialog/Panel/Options/Source/FileName"/>
+
+        <propertiesadapter id="OptionPc/URLModel"
+                           ref="AppProperties" key="default.urlName" default=""/>
+        <bufferedholder id="OptionPc/URLNameBuffer" subject="OptionPc/URLModel" trigger="OptionPc/Trigger"/>
+        <documentadapter modelref="OptionPc/URLNameBuffer"
+                         widgetref="Frame/OptionsDialog/Panel/Options/Source/URLName"/>
+
+        <propertiesadapter id="OptionPc/TreeModel"
+                           ref="AppProperties" key="default.treeName" default=""/>
+        <bufferedholder id="OptionPc/TreeNameBuffer" subject="OptionPc/TreeModel" trigger="OptionPc/Trigger"/>
+        <documentadapter modelref="OptionPc/TreeNameBuffer"
+                         widgetref="Frame/OptionsDialog/Panel/Options/Source/TreeName"/>
+
+        <propertiesadapter id="OptionPc/ExeActiveModel"
+                           ref="AppProperties" key="exeProgramActive" default="false"/>
+        <bufferedholder id="OptionPc/ExeActiveBuffer" subject="OptionPc/ExeActiveModel" trigger="OptionPc/Trigger"/>
+        <buttonadapter modelref="OptionPc/ExeActiveBuffer"
+                       widgetref="Frame/OptionsDialog/Panel/Options/Action/Active"/>
+
+        <propertiesadapter id="OptionPc/ExeNameModel"
+                           ref="AppProperties" key="exeProgramName" default=""/>
+        <bufferedholder id="OptionPc/ExeNameBuffer" subject="OptionPc/ExeNameModel" trigger="OptionPc/Trigger"/>
+        <documentadapter modelref="OptionPc/ExeNameBuffer"
+                         widgetref="Frame/OptionsDialog/Panel/Options/Action/EXEName"/>
+    </databinding>
+
+    <!--
+            managing state with state and stateAdapter
+      -->
+    <statehandling>
+        <!--  bind the file name text field and the search button to the file radio button -->
+        <state id="fileState" type="selected"
+               ref="Frame/OptionsDialog/Panel/Options/Source/File"/>
+        <stateAdapter ref="fileState" type="enabled">
+            <adaptee ref="Frame/OptionsDialog/Panel/Options/Source/FileName"/>
+            <adaptee ref="Frame/OptionsDialog/Panel/Options/Source/FileSearch"/>
+        </stateAdapter>
+
+        <!--  bind the url name text field to the url radio button -->
+        <state id="urlState" type="selected"
+               ref="Frame/OptionsDialog/Panel/Options/Source/URL"/>
+        <stateAdapter ref="urlState" type="enabled">
+            <adaptee ref="Frame/OptionsDialog/Panel/Options/Source/URLName"/>
+        </stateAdapter>
+
+        <!-- bind the tree name text field and the search button to the tree radio button-->
+        <state id="treeState" type="selected"
+               ref="Frame/OptionsDialog/Panel/Options/Source/Tree"/>
+        <stateAdapter ref="treeState" type="enabled">
+            <adaptee ref="Frame/OptionsDialog/Panel/Options/Source/TreeName"/>
+            <adaptee ref="Frame/OptionsDialog/Panel/Options/Source/TreeSearch"/>
+        </stateAdapter>
+
+        <!-- bind the program name text field and the search button to the program checkbox -->
+        <state id="exeState" type="selected"
+               ref="Frame/OptionsDialog/Panel/Options/Action/Active"/>
+        <stateAdapter ref="exeState" type="enabled">
+            <adaptee ref="Frame/OptionsDialog/Panel/Options/Action/EXEName"/>
+            <adaptee ref="Frame/OptionsDialog/Panel/Options/Action/EXESearch"/>
+        </stateAdapter>
+
+        <!-- we don't enable the CSV options if we are using the data from a file -->
+        <expression id="optionsEnabled" ref="treeState" />
+        <stateAdapter id="optionsEnabledAdapter" type="enabled" ref="optionsEnabled">
+            <adaptee ref="Frame/OptionsDialog/Panel/Options/Style/FirstRow" invert="true"/>
+            <adaptee ref="Frame/OptionsDialog/Panel/Options/Style/CSVSeparator" invert="true" />
+            <adaptee ref="Frame/OptionsDialog/Panel/Options/Style/CSVSeparatorLabel" invert="true" />
+        </stateAdapter>
+    </statehandling>
+</xml2swing>
