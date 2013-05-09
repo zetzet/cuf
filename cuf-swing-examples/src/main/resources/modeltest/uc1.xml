@@ -1,0 +1,261 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+
+<!DOCTYPE xml2swing PUBLIC "CUF_DTD_1_6" "http://www.sdm.com/dtd/xml2swing-1.6.dtd">
+
+<xml2swing>
+    <nonvisual>
+        <object id="UseCase1Pc" class="net.sf.cuf.examples.model.uc1.UseCase1Pc"/>
+
+        <action id="LoadData">
+            <text>Daten (neu) laden</text>
+            <tooltip>Daten (neu) laden</tooltip>
+            <mnemonic>l</mnemonic>
+            <icon name="stock_open-16"/>
+            <accelerator>control L</accelerator>
+        </action>
+        <action id="SaveData">
+            <text>Daten speichern</text>
+            <tooltip>Daten speichern</tooltip>
+            <mnemonic>s</mnemonic>
+            <icon name="stock_save-16"/>
+            <accelerator>control S</accelerator>
+        </action>
+        <action id="RowNew">
+            <tooltip>Neue Zeile anlegen</tooltip>
+            <icon name="stock_new-16"/>
+            <text>Neu</text>
+        </action>
+        <action id="RowDelete">
+            <tooltip>aktuelle Zeile löschen</tooltip>
+            <icon name="stock_close-16"/>
+            <text>Löschen</text>
+        </action>
+        <action id="RowAccept">
+            <tooltip>Änderungen der aktuellen Zeile übernehmen</tooltip>
+            <icon name="stock_calc-accept-16"/>
+            <text>Übernehmen</text>
+        </action>
+        <action id="RowCancel">
+            <tooltip>Änderungen der aktuellen Zeile verwerfen</tooltip>
+            <icon name="stock_redo-16"/>
+            <text>Verwerfen</text>
+        </action>
+    </nonvisual>
+
+    <visual>
+        <panel id="UC1">
+            <layoutmanager type="table">
+                <columns>4, fill(manipulate), 4</columns>
+                <rows>4, preferred(list), 4, fill(table), 4, preferred(details), 4</rows>
+            </layoutmanager>
+
+            <combobox id="ComboBox" >
+                <constraint>manipulate,list</constraint>
+            </combobox>
+
+            <scrollpane id="ScrollPane">
+                <constraint>manipulate,table</constraint>
+                <!-- we must not use a SortingTable here, because the ValueModel table adapter has to have its own sorting -->
+                <table id="Table" />
+            </scrollpane>
+
+            <panel id="Details">
+                <title>Detailansicht</title>
+                <constraint>manipulate,details</constraint>
+                <layoutmanager type="table">
+                    <columns>
+                        4, preferred, 4, 100,
+                        4, preferred, 4, 100,
+                        4, preferred, 4, 100,
+                        4, preferred, 4, 100,
+                        fill, 4
+                    </columns>
+                    <rows>4, preferred, 4</rows>
+                </layoutmanager>
+                <label id="FirstNameLabel">
+                    <constraint>1,1</constraint>
+                    <text>Vorname</text>
+                </label>
+                <textfield id="FirstName">
+                    <constraint>3,1</constraint>
+                </textfield>
+                <label id="MiddleNameLabel">
+                    <constraint>5,1</constraint>
+                    <text>Mittlerername</text>
+                </label>
+                <textfield id="MiddleName">
+                    <constraint>7,1</constraint>
+                </textfield>
+                <label id="LastNameLabel">
+                    <constraint>9,1</constraint>
+                    <text>Nachname</text>
+                </label>
+                <textfield id="LastName">
+                    <constraint>11,1</constraint>
+                </textfield>
+                <label id="BornLabel">
+                    <constraint>13,1</constraint>
+                    <text>Geburtsdatum</text>
+                </label>
+                <textfield id="Born" dateFormat="yyyy-MM-dd" >
+                    <constraint>15,1</constraint>
+                </textfield>
+            </panel>
+        </panel>
+
+        <menubar id="MenuUC1">
+            <menu id="File">
+                <menuitem id="LoadDataMenu" actionref="LoadData"/>
+                <menuitem id="SaveDataMenu" actionref="SaveData"/>
+            </menu>
+            <menu id="Row">
+                <text>Zeile</text>
+                <mnemonic>Z</mnemonic>
+                <menuitem actionref="RowNew"/>
+                <menuitem actionref="RowDelete"/>
+                <menuitem actionref="RowAccept"/>
+                <menuitem actionref="RowCancel"/>
+            </menu>
+        </menubar>
+
+        <toolbar id="ToolbarUC1">
+            <toolbaritem actionref="LoadData"/>
+            <toolbaritem actionref="SaveData"/>
+            <separator/>
+            <toolbaritem actionref="RowNew"/>
+            <toolbaritem actionref="RowDelete"/>
+            <toolbaritem actionref="RowAccept"/>
+            <toolbaritem actionref="RowCancel"/>
+        </toolbar>
+    </visual>
+
+
+    <connect>
+        <actionAction source="LoadData"   target="UseCase1Dc"   method="loadData"/>
+        <actionAction source="SaveData"   target="UseCase1Dc"   method="saveData"/>
+        <actionAction source="RowNew"     target="UseCase1Pc"   method="newRow"/>
+        <actionAction source="RowDelete"  target="UseCase1Pc"   method="deleteRow"/>
+        <actionAction source="RowAccept"  target="UseCase1Pc"   method="acceptRow"/>
+        <actionAction source="RowCancel"  target="UseCase1Pc"   method="cancelRow"/>
+    </connect>
+
+
+    <databinding>
+        <!-- SelectionInList holds our data list (wrapped in TableDate) and the current selection in that list -->
+        <selectioninlist id="SelectionInList" modelref="TableData"/>
+        <changeAction source="SelectionInList.selectionHolder"      target="UseCase1Dc" method="monitorVMChange" />
+
+        <!-- bind the combobox to the list showing a formatted line -->
+        <valueholder   id="Dummy"/>
+        <aspectadapter id="ComboBoxLine" trigger="Dummy" access="display"/>
+        <listadapter   modelref="SelectionInList" widgetref="ComboBox" accessref="ComboBoxLine"  />
+
+        <!-- CurrentRow holds either null or the current entry of the TableData list -->
+        <indexedadapter  id="CurrentRow"      trigger="SelectionInList" />
+        <!-- holds TRUE or FALSE -->
+        <indexinlist    id="CurrentRowValid"  ref="CurrentRow"/>
+        <!-- CurrentRowBuffer makes a deep copy of the item in CurrentRow  -->
+        <valueholder    id="CurrentRowBufferTrigger"/>
+        <bufferedholder id="CurrentRowBuffer" subject="CurrentRow" trigger="CurrentRowBufferTrigger" deepcopy="true"/>
+
+        <!-- connect the the current row data to the detail widgets -->
+        <aspectadapter id="FirstNameAspect"  trigger="CurrentRowBuffer" access="firstName"  class="net.sf.cuf.examples.model.uc1.UserData"/>
+        <aspectadapter id="MiddleNameAspect" trigger="CurrentRowBuffer" access="middleName" class="net.sf.cuf.examples.model.uc1.UserData"/>
+        <aspectadapter id="LastNameAspect"   trigger="CurrentRowBuffer" access="lastName"   class="net.sf.cuf.examples.model.uc1.UserData"/>
+        <aspectadapter id="BornAspect"       trigger="CurrentRowBuffer" access="born"       class="net.sf.cuf.examples.model.uc1.UserData"/>
+        <formatconverter id="BornConverter"  trigger="BornAspect"       format="yyyy-MM-dd" class="java.text.SimpleDateFormat"/>
+        <documentadapter modelref="FirstNameAspect"  widgetref="UC1/Details/FirstName"/>
+        <documentadapter modelref="MiddleNameAspect" widgetref="UC1/Details/MiddleName"/>
+        <documentadapter modelref="LastNameAspect"   widgetref="UC1/Details/LastName"/>
+        <documentadapter modelref="BornConverter"    widgetref="UC1/Details/Born"/>
+
+        <!-- bind the table to our data list via aspect adapters
+        <tableadapter modelref="SelectionInList" widgetref="UC1/ScrollPane/Table" sortable="true" >
+            <column modelref="FirstNameAspect"> <title>Vorname</title>      </column>
+            <column modelref="LastNameAspect">  <title>Nachname</title>     </column>
+            <column modelref="BornAspect">      <title>Geburtsdatum</title> </column>
+        </tableadapter> -->
+        <!-- Alternative (simpler) binding without aspect adapters -->
+        <tableadapter    modelref="SelectionInList"  class="net.sf.cuf.examples.model.uc1.UserData"
+                         widgetref="UC1/ScrollPane/Table">
+            <column access="firstName"> <title>Vorname</title>      </column>
+            <column access="lastName" >  <title>Nachname</title>     </column>
+            <column access="born" editable="true">      <title>Geburtsdatum</title> </column>
+        </tableadapter>
+        <!-- -->
+
+        <converterinsync id="BornConverterInSync" ref="BornConverter"/>
+    </databinding>
+
+
+    <statehandling>
+        <!-- some states that reflect the state of the row widgets -->
+        <state id="FirstNameState"           type="document" ref="UC1/Details/FirstName"/>
+        <state id="MiddleNameState"          type="document" ref="UC1/Details/MiddleName"/>
+        <state id="LastNameState"            type="document" ref="UC1/Details/LastName"/>
+        <state id="BornState"                type="document" ref="UC1/Details/Born"/>
+        <state id="RowSelected"              type="value"    ref="CurrentRowValid"/>
+        <state id="BornConverterInSyncState" type="value"    ref="BornConverterInSync"/>
+        <expression id="BornValid" ref="BornConverterInSyncState">
+            <or ref="RowSelected" invert="true" />
+        </expression>
+        <expression id="TextFieldsDirty" ref="FirstNameState" invert="true">
+            <orNot ref="MiddleNameState"/>
+            <orNot ref="LastNameState"/>
+            <orNot ref="BornState"/>
+        </expression>
+        <expression id="DataDirty" ref="RowSelected">
+            <and ref="TextFieldsDirty"/>
+        </expression>
+
+        <!-- mark the border of the born text field if the converter is not in sync -->
+        <stateAdapter id="BornValidAdapter"  type="border" ref="BornValid">
+            <border type="line"><color r="0" g="255" b="255"/> <thickness>2</thickness></border>
+            <adaptee ref="UC1/Details/Born"/>
+        </stateAdapter>
+
+        <!-- bind the enable/disable of the labels/textfields to the
+             valid selection state of the IndexedAdapter                -->
+        <stateAdapter id="RowSelectedAdapter" type="enabled" ref="RowSelected" deep="true">
+            <adaptee ref="UC1/Details"         />
+        </stateAdapter>
+
+        <!-- whenever the data is dirty, disable the table -->
+        <stateAdapter type="tableEnabled" ref="DataDirty">
+            <adaptee ref="UC1/ScrollPane/Table" invert="true" />
+        </stateAdapter>
+
+        <!-- new is possible if there is no selected row and the data is not dirty -->
+        <expression id="NewPossible" ref="RowSelected" invert="true" >
+            <orNot ref="DataDirty"/>
+        </expression>
+        <stateAdapter type="enabled" ref="NewPossible">
+            <adaptee ref="RowNew"/>
+        </stateAdapter>
+
+        <!-- delete is possible if a row is selected and the data is not dirty -->
+        <expression id="DeletePossible" ref="RowSelected">
+            <andNot ref="DataDirty"/>
+        </expression>
+        <stateAdapter type="enabled" ref="DeletePossible">
+            <adaptee ref="RowDelete"/>
+        </stateAdapter>
+
+        <!-- accept is possible if the data is dirty and valid -->
+        <expression id="SavePossible" ref="DataDirty">
+            <and ref="BornValid"/>
+        </expression>
+        <stateAdapter type="enabled" ref="SavePossible">
+            <adaptee ref="RowAccept"/>
+        </stateAdapter>
+
+        <!-- bind the cancel, load and save action to the data dirty state -->
+        <stateAdapter type="enabled" ref="DataDirty">
+            <adaptee ref="RowCancel"/>
+            <adaptee ref="LoadData" invert="true" />
+            <adaptee ref="SaveData" invert="true" />
+        </stateAdapter>
+
+    </statehandling>
+
+</xml2swing>

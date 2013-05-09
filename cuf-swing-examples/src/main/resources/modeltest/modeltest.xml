@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+
+<!DOCTYPE xml2swing PUBLIC "CUF_DTD_1_4" "http://www.sdm.com/dtd/xml2swing-1.4.dtd">
+
+<xml2swing>
+    <nonvisual>
+        <object id="PortalPc"   class="net.sf.cuf.examples.model.portal.PortalPc"/>
+        <object id="AboutDc"    class="net.sf.cuf.examples.model.portal.AboutDc"/>
+        <object id="AboutPc"    class="net.sf.cuf.examples.model.portal.AboutPc"/>
+        <action id="FileQuit">
+            <text>Quit</text>
+            <tooltip>Quit the applicatoin.</tooltip>
+            <mnemonic>Q</mnemonic>
+            <accelerator>control Q</accelerator>
+            <text lang="de">Beenden</text>
+            <tooltip lang="de">Anwendung verlassen.</tooltip>
+            <mnemonic lang="de" >B</mnemonic>
+        </action>
+        <action id="WindowNew">
+            <text>New Window</text>
+            <tooltip>Creates a new main window.</tooltip>
+            <mnemonic>N</mnemonic>
+            <text lang="de">Neues Fenster</text>
+            <tooltip lang="de">Erzeugt ein neues Hauptfenster.</tooltip>
+            <mnemonic lang="de">N</mnemonic>
+        </action>
+        <action id="AboutClose">
+            <text>OK</text>
+        </action>
+    </nonvisual>
+
+    <visual>
+        <frame id="Frame" closeAction="FileQuit">
+            <icon name="CUF"/>
+            <title>Test ValueModel's</title>
+
+            <menubar id="MenuBar">
+                <menu id="File">
+                    <text>File</text>
+                    <mnemonic>F</mnemonic>
+                    <text lang="de">Datei</text>
+                    <mnemonic lang="de">D</mnemonic>
+                    <menuitem actionref="FileQuit"/>
+                    <separator/>
+                </menu>
+                <menu id="Window">
+                    <text>Window</text>
+                    <mnemonic>W</mnemonic>
+                    <text lang="de">Fenster</text>
+                    <mnemonic lang="de">F</mnemonic>
+                    <menuitem actionref="WindowNew"/>
+                    <menuitem id="About">
+                        <text>About</text>
+                        <mnemonic>A</mnemonic>
+                        <text lang="de">Über</text>
+                        <mnemonic lang="de">Ü</mnemonic>
+                    </menuitem>
+                    <separator/>
+                </menu>
+            </menubar>
+
+            <toolbar id="Toolbar">
+            </toolbar>
+
+            <panel id="Panel">
+                <layoutmanager type="form">
+                    <columns>pref, fill:pref:grow</columns>
+                    <rows>fill:pref:grow, pref</rows>
+                </layoutmanager>
+
+                <scrollpane id="UCScrollPane" verticalScrollBar="asNeeded"
+                                              horizontalScrollBar="never" >
+                     <!-- Note: we added a hack in PortalPc that asNeeded works (no
+                                layout changes after the first click) -->
+                    <constraint>1,1,F,F</constraint>
+                    <panel id="UCSelectPanel" />
+                </scrollpane>
+
+                <panel id="SubDialogPanel">
+                    <constraint>2,1</constraint>
+                    <layoutmanager type="grid">
+                        <rows>1</rows>
+                        <columns>1</columns>
+                    </layoutmanager>
+                </panel>
+
+                <panel id="Status">
+                    <constraint>1,2,2,1</constraint>
+                    <border type="bevel"/>
+                    <layoutmanager type="table">
+                        <columns>4,preferred,4,fill,4</columns>
+                        <rows>4,preferred,4</rows>
+                    </layoutmanager>
+                    <label>
+                        <constraint>1,1</constraint>
+                        <text>Status:</text>
+                    </label>
+                    <label id="StatusText">
+                        <constraint>3,1</constraint>
+                    </label>
+                </panel>
+            </panel>
+
+            <dialog id="AboutDialog" escapeAction="AboutClose" default="Frame/AboutDialog/Panel/OK" modal="true">
+                <panel id="Panel">
+                    <border type="empty"><dlu>dialog</dlu></border>
+                    <layoutmanager type="form">
+                        <columns>pref:grow, 60dlu</columns>
+                        <rows>pref, 7dlu, pref:grow</rows>
+                    </layoutmanager>
+                    <label>
+                        <text>This is an About dialog</text>
+                        <text lang="de">Dies ist ein About-Dialog</text>
+                        <constraint>1,1,2,1</constraint>
+                    </label>
+                    <button actionref="AboutClose" id="OK">
+                        <constraint>2,3,F,B</constraint>
+                    </button>
+                </panel>
+            </dialog>
+        </frame>
+    </visual>
+
+    <connect>
+        <actionAction source="FileQuit"                     target="PortalDc"   method="quit"/>
+        <actionAction source="WindowNew"                    target="PortalDc"   method="newWindow"/>
+        <actionAction source="Frame/MenuBar/Window/About"   target="PortalDc"   method="about"/>
+        <actionAction source="AboutClose"                   target="AboutDc"    method="close"/>
+    </connect>
+
+    <databinding>
+        <!-- some test stuff that is not really needed in the example, but i need a place to test it ;-) -->
+        <valueholder id="testSet"/>
+        <setvalue modelref="testSet" class="java.lang.String"/>
+        <setvalue modelref="testSet">Hallo Welt</setvalue>
+        <typeconverter   id="testtype"   trigger="testSet" class="net.sf.cuf.model.converter.IntegerStringConverter"/>
+        <formatconverter id="testformat" trigger="testSet" class="java.text.DecimalFormat" format="######,####" />
+    </databinding>
+</xml2swing>
