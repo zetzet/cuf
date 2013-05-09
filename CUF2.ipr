@@ -1,0 +1,169 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="CompilerConfiguration">
+    <option name="DEFAULT_COMPILER" value="Javac" />
+    <resourceExtensions />
+    <wildcardResourcePatterns>
+      <entry name="?*.properties" />
+      <entry name="?*.xml" />
+      <entry name="?*.gif" />
+      <entry name="?*.png" />
+      <entry name="?*.jpeg" />
+      <entry name="?*.jpg" />
+      <entry name="?*.html" />
+      <entry name="?*.dtd" />
+      <entry name="?*.tld" />
+      <entry name="?*.ftl" />
+    </wildcardResourcePatterns>
+    <annotationProcessing>
+      <profile default="true" name="Default" enabled="false">
+        <processorPath useClasspath="true" />
+      </profile>
+      <profile default="false" name="Maven default annotation processors profile" enabled="true">
+        <sourceOutputDir name="target/generated-sources/annotations" />
+        <sourceTestOutputDir name="target/generated-test-sources/test-annotations" />
+        <outputRelativeToContentRoot value="true" />
+        <processorPath useClasspath="true" />
+        <module name="cuf-core" />
+        <module name="cuf-csvview" />
+        <module name="cuf-csvviewfx" />
+        <module name="cuf-fw" />
+        <module name="cuf-javafx" />
+        <module name="cuf-swing" />
+        <module name="cuf-swing-examples" />
+      </profile>
+    </annotationProcessing>
+    <bytecodeTargetLevel>
+      <module name="cuf-core" target="1.7" />
+      <module name="cuf-csvview" target="1.7" />
+      <module name="cuf-csvviewfx" target="1.7" />
+      <module name="cuf-fw" target="1.7" />
+      <module name="cuf-javafx" target="1.7" />
+      <module name="cuf-parent" target="1.7" />
+      <module name="cuf-swing" target="1.7" />
+      <module name="cuf-swing-examples" target="1.7" />
+    </bytecodeTargetLevel>
+  </component>
+  <component name="DependencyValidationManager">
+    <option name="SKIP_IMPORT_STATEMENTS" value="false" />
+  </component>
+  <component name="Encoding" useUTFGuessing="true" native2AsciiForPropertiesFiles="false">
+    <file url="file://$PROJECT_DIR$" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/cuf-csvview" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/cuf-csvviewfx" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/cuf-fw" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/cuf-javafx" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/cuf-swing" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/cuf-swing-examples" charset="UTF-8" />
+  </component>
+  <component name="EntryPointsManager">
+    <entry_points version="2.0" />
+  </component>
+  <component name="MavenProjectsManager">
+    <option name="originalFiles">
+      <list>
+        <option value="$PROJECT_DIR$/pom.xml" />
+      </list>
+    </option>
+  </component>
+  <component name="ProjectModuleManager">
+    <modules>
+      <module fileurl="file://$PROJECT_DIR$/cuf-csvview/cuf-csvview.iml" filepath="$PROJECT_DIR$/cuf-csvview/cuf-csvview.iml" />
+      <module fileurl="file://$PROJECT_DIR$/cuf-csvviewfx/cuf-csvviewfx.iml" filepath="$PROJECT_DIR$/cuf-csvviewfx/cuf-csvviewfx.iml" />
+      <module fileurl="file://$PROJECT_DIR$/cuf-fw/cuf-fw.iml" filepath="$PROJECT_DIR$/cuf-fw/cuf-fw.iml" />
+      <module fileurl="file://$PROJECT_DIR$/cuf-javafx/cuf-javafx.iml" filepath="$PROJECT_DIR$/cuf-javafx/cuf-javafx.iml" />
+      <module fileurl="file://$PROJECT_DIR$/cuf-parent.iml" filepath="$PROJECT_DIR$/cuf-parent.iml" />
+      <module fileurl="file://$PROJECT_DIR$/cuf-swing/cuf-swing.iml" filepath="$PROJECT_DIR$/cuf-swing/cuf-swing.iml" />
+      <module fileurl="file://$PROJECT_DIR$/cuf-swing-examples/cuf-swing-examples.iml" filepath="$PROJECT_DIR$/cuf-swing-examples/cuf-swing-examples.iml" />
+    </modules>
+  </component>
+  <component name="ProjectRootManager" version="2" languageLevel="JDK_1_6" assert-keyword="true" jdk-15="true" project-jdk-name="JDK_170" project-jdk-type="JavaSDK">
+    <output url="file://$PROJECT_DIR$/out" />
+  </component>
+  <component name="SvnBranchConfigurationManager">
+    <option name="mySupportsUserInfoFilter" value="true" />
+  </component>
+  <component name="VcsDirectoryMappings">
+    <mapping directory="" vcs="svn" />
+  </component>
+  <component name="libraryTable">
+    <library name="Maven: com.jgoodies:jgoodies-common:1.4.0">
+      <CLASSES>
+        <root url="jar://$MAVEN_REPOSITORY$/com/jgoodies/jgoodies-common/1.4.0/jgoodies-common-1.4.0.jar!/" />
+      </CLASSES>
+      <JAVADOC>
+        <root url="jar://$MAVEN_REPOSITORY$/com/jgoodies/jgoodies-common/1.4.0/jgoodies-common-1.4.0-javadoc.jar!/" />
+      </JAVADOC>
+      <SOURCES>
+        <root url="jar://$MAVEN_REPOSITORY$/com/jgoodies/jgoodies-common/1.4.0/jgoodies-common-1.4.0-sources.jar!/" />
+      </SOURCES>
+    </library>
+    <library name="Maven: com.jgoodies:jgoodies-forms:1.6.0">
+      <CLASSES>
+        <root url="jar://$MAVEN_REPOSITORY$/com/jgoodies/jgoodies-forms/1.6.0/jgoodies-forms-1.6.0.jar!/" />
+      </CLASSES>
+      <JAVADOC>
+        <root url="jar://$MAVEN_REPOSITORY$/com/jgoodies/jgoodies-forms/1.6.0/jgoodies-forms-1.6.0-javadoc.jar!/" />
+      </JAVADOC>
+      <SOURCES>
+        <root url="jar://$MAVEN_REPOSITORY$/com/jgoodies/jgoodies-forms/1.6.0/jgoodies-forms-1.6.0-sources.jar!/" />
+      </SOURCES>
+    </library>
+    <library name="Maven: com.jgoodies:jgoodies-looks:2.5.2">
+      <CLASSES>
+        <root url="jar://$MAVEN_REPOSITORY$/com/jgoodies/jgoodies-looks/2.5.2/jgoodies-looks-2.5.2.jar!/" />
+      </CLASSES>
+      <JAVADOC>
+        <root url="jar://$MAVEN_REPOSITORY$/com/jgoodies/jgoodies-looks/2.5.2/jgoodies-looks-2.5.2-javadoc.jar!/" />
+      </JAVADOC>
+      <SOURCES>
+        <root url="jar://$MAVEN_REPOSITORY$/com/jgoodies/jgoodies-looks/2.5.2/jgoodies-looks-2.5.2-sources.jar!/" />
+      </SOURCES>
+    </library>
+    <library name="Maven: junit:junit:4.11">
+      <CLASSES>
+        <root url="jar://$MAVEN_REPOSITORY$/junit/junit/4.11/junit-4.11.jar!/" />
+      </CLASSES>
+      <JAVADOC>
+        <root url="jar://$MAVEN_REPOSITORY$/junit/junit/4.11/junit-4.11-javadoc.jar!/" />
+      </JAVADOC>
+      <SOURCES>
+        <root url="jar://$MAVEN_REPOSITORY$/junit/junit/4.11/junit-4.11-sources.jar!/" />
+      </SOURCES>
+    </library>
+    <library name="Maven: org.hamcrest:hamcrest-core:1.3">
+      <CLASSES>
+        <root url="jar://$MAVEN_REPOSITORY$/org/hamcrest/hamcrest-core/1.3/hamcrest-core-1.3.jar!/" />
+      </CLASSES>
+      <JAVADOC>
+        <root url="jar://$MAVEN_REPOSITORY$/org/hamcrest/hamcrest-core/1.3/hamcrest-core-1.3-javadoc.jar!/" />
+      </JAVADOC>
+      <SOURCES>
+        <root url="jar://$MAVEN_REPOSITORY$/org/hamcrest/hamcrest-core/1.3/hamcrest-core-1.3-sources.jar!/" />
+      </SOURCES>
+    </library>
+    <library name="Maven: org.jdom:jdom:2.0.2">
+      <CLASSES>
+        <root url="jar://$MAVEN_REPOSITORY$/org/jdom/jdom/2.0.2/jdom-2.0.2.jar!/" />
+      </CLASSES>
+      <JAVADOC>
+        <root url="jar://$MAVEN_REPOSITORY$/org/jdom/jdom/2.0.2/jdom-2.0.2-javadoc.jar!/" />
+      </JAVADOC>
+      <SOURCES>
+        <root url="jar://$MAVEN_REPOSITORY$/org/jdom/jdom/2.0.2/jdom-2.0.2-sources.jar!/" />
+      </SOURCES>
+    </library>
+    <library name="Maven: tablelayout:TableLayout:20050920">
+      <CLASSES>
+        <root url="jar://$MAVEN_REPOSITORY$/tablelayout/TableLayout/20050920/TableLayout-20050920.jar!/" />
+      </CLASSES>
+      <JAVADOC>
+        <root url="jar://$MAVEN_REPOSITORY$/tablelayout/TableLayout/20050920/TableLayout-20050920-javadoc.jar!/" />
+      </JAVADOC>
+      <SOURCES>
+        <root url="jar://$MAVEN_REPOSITORY$/tablelayout/TableLayout/20050920/TableLayout-20050920-sources.jar!/" />
+      </SOURCES>
+    </library>
+  </component>
+</project>
+

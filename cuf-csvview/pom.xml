@@ -1,0 +1,40 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0
+                             http://maven.apache.org/maven-v4_0_0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+    <parent>
+        <groupId>net.sf.cuf</groupId>
+        <artifactId>cuf-parent</artifactId>
+        <version>${cuf.version}</version>
+    </parent>
+    <artifactId>cuf-csvview</artifactId>
+    <packaging>jar</packaging>
+
+    <name>CUF csvview Java Swing example app</name>
+
+    <build>
+        <pluginManagement>
+            <plugins>
+                <plugin>
+                    <groupId>org.apache.maven.plugins</groupId>
+                    <artifactId>maven-surefire-plugin</artifactId>
+                    <configuration>
+                        <testFailureIgnore>true</testFailureIgnore>
+                    </configuration>
+                </plugin>
+            </plugins>
+        </pluginManagement>
+    </build>
+
+    <dependencies>
+        <dependency>
+            <groupId>net.sf.cuf</groupId>
+            <artifactId>cuf-fw</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>net.sf.cuf</groupId>
+            <artifactId>cuf-swing</artifactId>
+        </dependency>
+    </dependencies>
+</project>
