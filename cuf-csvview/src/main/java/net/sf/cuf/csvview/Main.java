@@ -1,12 +1,12 @@
 package net.sf.cuf.csvview;
 
 import com.jgoodies.looks.Options;
+import net.sf.cuf.fw.AbstractSwingApplication;
 import net.sf.cuf.model.ValueHolder;
 import net.sf.cuf.model.ValueModel;
 import net.sf.cuf.ui.SwingDecorator;
-import net.sf.cuf.ui.UserProperties;
+import net.sf.cuf.fw2.UserProperties;
 import net.sf.cuf.ui.builder.SwingXMLBuilder;
-import net.sf.cuf.fw.AbstractApplication;
 import net.sf.cuf.fw.Application;
 import net.sf.cuf.fw.Dc;
 import net.sf.cuf.fw.EDTExceptionUtil;
@@ -27,7 +27,7 @@ import java.util.Map;
  * the start/stop process and is a creator and storage of the
  * application models and properties.
  */
-public class Main extends AbstractApplication
+public class Main extends AbstractSwingApplication
 {
     /**
      * Private constructor, only main should create us.
@@ -43,9 +43,9 @@ public class Main extends AbstractApplication
      * EDT.
      * @param pArgs the arguments
      */
-    public void start(final String[] pArgs)
+    public void doStart(final String[] pArgs)
     {
-        super.start(pArgs);
+        super.doStart(pArgs);
 
         StringBuilder version = new StringBuilder("error report for csvview");
         version.append(", Version ");
@@ -219,7 +219,7 @@ public class Main extends AbstractApplication
     /**
      * Stop the application, saves the properties and then calls System.exit.
      */
-    public void stop()
+    public void doStop()
     {
         saveProperties();
         //noinspection CallToSystemExit
@@ -283,6 +283,6 @@ public class Main extends AbstractApplication
     public static void main(final String[] pArgs)
     {
         Application app= new Main();
-        app.start(pArgs);
+        app.doStart(pArgs);
     }
 }

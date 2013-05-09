@@ -1,14 +1,14 @@
 package net.sf.cuf.fw2;
 
-import net.sf.cuf.fw.AbstractApplication;
+import net.sf.cuf.fw.AbstractSwingApplication;
 import net.sf.cuf.appevent.AppEvent;
 import net.sf.cuf.appevent.AppEventManager;
 
 /**
- * AbstractDialogApplication adds app-event support to AbstractApplication.
+ * AbstractDialogSwingApplication adds app-event support to AbstractSwingApplication.
  */
-public abstract class AbstractDialogApplication
-        extends    AbstractApplication
+public abstract class AbstractDialogSwingApplication
+        extends AbstractSwingApplication
         implements DialogApplication
 {
     /** Our app event manager. */
@@ -20,7 +20,7 @@ public abstract class AbstractDialogApplication
     /**
      * The constructor creates the AppEventManager and DialogManager for this application.
      */
-    public AbstractDialogApplication()
+    public AbstractDialogSwingApplication()
     {
         mAppEventManger= new AppEventManager();
         mDialogManager = new DialogManager(this);

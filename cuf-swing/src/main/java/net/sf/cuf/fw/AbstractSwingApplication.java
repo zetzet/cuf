@@ -5,9 +5,9 @@ import java.util.Map;
 import java.util.HashMap;
 
 /**
- * This class can be taken as a starting point for your a new application.
+ * This class can be taken as a starting point for your a new Swing application.
  */
-public abstract class AbstractApplication implements Application
+public abstract class AbstractSwingApplication implements Application
 {
     /** Our properties. */
     protected Properties          mAppProperties;
@@ -17,7 +17,7 @@ public abstract class AbstractApplication implements Application
     /**
      * The constructor creates the properties and the models hashmap.
      */
-    public AbstractApplication()
+    public AbstractSwingApplication()
     {
         mAppProperties= new Properties();
         mAppModels    = new HashMap<String, Object>();
@@ -43,7 +43,7 @@ public abstract class AbstractApplication implements Application
         return mAppModels;
     }
 
-    public void start(final String[] pArgs)
+    public void doStart(final String[] pArgs)
     {
         // install our helper as a catcher of all EDT exceptions
         EDTExceptionUtil.setApp(this);

@@ -98,7 +98,7 @@ public class EDTExceptionUtil
         
         if (sApplication !=null)
         {
-            sApplication.stop();
+            sApplication.doStop();
         }
         // log4j sample, should be used instead of the println() if you use log4j
         //logger.warn("could not stop application");

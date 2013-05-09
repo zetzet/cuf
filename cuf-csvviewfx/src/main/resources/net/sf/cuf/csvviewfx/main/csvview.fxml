@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.Scene?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.image.Image?>
+<Scene fx:id="mScene" fx:controller="net.sf.cuf.csvviewfx.main.MainPc"
+       xmlns:fx="http://javafx.com/fxml">
+    <fx:define>
+        <Image fx:id="mAppIcon" url="@../AppIconSmall.png"/>
+    </fx:define>
+    <BorderPane>
+        <top>
+            <MenuBar>
+                <Menu text="_Datei">
+                    <MenuItem text="Datei ö_ffnen..." accelerator="Shortcut+O" onAction="#openFile">
+                        <!-- TODO: <Tooltip text="CSV (comma separated value) Datei laden."/> -->
+                    </MenuItem>
+                    <MenuItem text="_Verzeichnisbaum öffnen..." accelerator="Shortcut+T" onAction="#openTree">
+                        <!-- TODO: <Tooltip text="Struktur eines Verzeichnisbaums laden."/> -->
+                    </MenuItem>
+                    <MenuItem text="_Einstellungen..." onAction="#showOptions">
+                        <!-- TODO: <Tooltip text="Dialog für Einstellungen der Anwendung öffnen."/>-->
+                    </MenuItem>
+                    <MenuItem text="_Beenden" accelerator="Shortcut+Q" onAction="#quit">
+                        <!-- TODO: <Tooltip text="Anwendung verlassen."/>-->
+                    </MenuItem>
+                </Menu>
+                <Menu text="_Hilfe">
+                    <MenuItem text="Ü_ber CsvView..." onAction="#showAbout"/>
+                </Menu>
+            </MenuBar>
+        </top>
+        <center>
+            <VBox prefHeight="400" prefWidth="620" spacing="5">
+                <padding><Insets top="5" right="5" bottom="5" left="5"/></padding>
+                <GridPane hgap="5" vgap="5" >
+                    <padding><Insets top="5" right="5" bottom="5" left="5"/></padding>
+                    <TextField fx:id="mFilter"      GridPane.columnIndex="1" GridPane.rowIndex="0" onAction="#search" GridPane.hgrow="ALWAYS"/>
+                    <Label mnemonicParsing="true"   GridPane.columnIndex="0" GridPane.rowIndex="0" labelFor="$mFilter" text="_Filtertext:"  />
+                    <Button text="Suchen"           GridPane.columnIndex="2" GridPane.rowIndex="0" onAction="#search"/>
+                    <CheckBox fx:id="mAutoFilter"   GridPane.columnIndex="3" GridPane.rowIndex="0" onAction="#autoFilterChanged" text="Auswahl automatisch einschränken"   />
+                </GridPane>
+                <TableView fx:id="mCsvTable" VBox.vgrow="ALWAYS" />
+                <Label fx:id="mStatusText" text="Statustext"/>
+            </VBox>
+        </center>
+    </BorderPane>
+</Scene>

@@ -199,7 +199,7 @@ public class MainDc implements Dc, AppEventSupport, SwingXMLBuilder.Backlink
      */
     public void quit()
     {
-        mApp.stop();
+        mApp.doStop();
     }
 
     /**

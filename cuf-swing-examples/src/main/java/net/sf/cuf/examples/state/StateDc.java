@@ -49,6 +49,6 @@ public class StateDc implements Dc, SwingXMLBuilder.Backlink
      */
     void quit()
     {
-        mApp.stop();
+        mApp.doStop();
     }
 }

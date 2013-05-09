@@ -30,11 +30,11 @@ public class TestApp implements Application
     {
     }
 
-    public void start(final String[] pArgs)
+    public void doStart(final String[] pArgs)
     {
     }
 
-    public void stop()
+    public void doStop()
     {
     }
 

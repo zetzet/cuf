@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.collections.FXCollections?>
+<?import javafx.scene.Scene?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.image.Image?>
+<?import java.lang.String?>
+<?import net.sf.cuf.csvviewfx.AppData?>
+<Scene fx:id="mScene" fx:controller="net.sf.cuf.csvviewfx.option.OptionPc"
+       xmlns:fx="http://javafx.com/fxml">
+    <fx:define>
+        <Image fx:id="mAppIcon" url="@../AppIconSmall.png"/>
+    </fx:define>
+    <VBox spacing="5">
+        <padding><Insets top="5" right="5" bottom="5" left="5"/></padding>
+        <!-- Daten Quelle -->
+        <Label text="Daten Quelle"/>
+        <Separator orientation="HORIZONTAL" />
+        <fx:define>
+            <ToggleGroup fx:id="inputSelectionGroup"/>
+        </fx:define>
+        <GridPane hgap="5" vgap="5" >
+            <padding><Insets top="5" right="5" bottom="5" left="5"/></padding>
+            <RadioButton fx:id="mFile" text="aus Datei:"            GridPane.columnIndex="0" GridPane.rowIndex="0" toggleGroup="$inputSelectionGroup" />
+            <TextField fx:id="mFileText"                            GridPane.columnIndex="1" GridPane.rowIndex="0" GridPane.hgrow="ALWAYS" disable="${mTree.selected}"/>
+            <Button fx:id="mFileSearch" text="Suchen..."            GridPane.columnIndex="2" GridPane.rowIndex="0" disable="${mTree.selected}" onAction="#searchFile"/>
+            <RadioButton fx:id="mTree" text="aus Verzeichnisbaum:"  GridPane.columnIndex="0" GridPane.rowIndex="1" toggleGroup="$inputSelectionGroup"/>
+            <TextField fx:id="mTreeText"                            GridPane.columnIndex="1" GridPane.rowIndex="1" GridPane.hgrow="ALWAYS" disable="${mFile.selected}"/>
+            <Button fx:id="mTreeSearch" text="Suchen..."            GridPane.columnIndex="2" GridPane.rowIndex="1" disable="${mFile.selected}" onAction="#searchDir"/>
+        </GridPane>
+        <VBox><padding><Insets top="5"/></padding></VBox>
+
+        <!-- Anzeigeoptionen -->
+        <Label text="Anzeigeoptionen" />
+        <Separator orientation="HORIZONTAL"/>
+        <GridPane hgap="5" vgap="5" >
+            <padding><Insets top="5" right="5" bottom="5" left="5"/></padding>
+            <CheckBox fx:id="mFirstRow"         GridPane.columnIndex="0" GridPane.rowIndex="0" GridPane.halignment="RIGHT" disable="${mTree.selected}"/>
+            <Label                              GridPane.columnIndex="1" GridPane.rowIndex="0" text="In der ersten Zeile der CSV Quelle steht die Tabellenüberschrift"/>
+
+            <TextField fx:id="mCSVSeparator"    GridPane.columnIndex="0" GridPane.rowIndex="1" prefColumnCount="3" disable="${mTree.selected}"/>
+            <Label                              GridPane.columnIndex="1" GridPane.rowIndex="1" text="Trennzeichen der CSV Quelle" />
+
+            <ComboBox fx:id="mEncoding"         GridPane.columnIndex="0" GridPane.rowIndex="2" disable="${mTree.selected}">
+                <items>
+                    <FXCollections fx:factory="observableArrayList">
+                        <AppData fx:constant="ENCODING_NAME_DEFAULT"/>
+                        <String fx:value="UTF-8" />
+                        <String fx:value="ISO-8859-1" />
+                    </FXCollections>
+                </items>
+                <value>
+                    <AppData fx:constant="ENCODING_NAME_DEFAULT"/>
+                </value>
+            </ComboBox>
+            <Label                              GridPane.columnIndex="1" GridPane.rowIndex="2" text="Encoding der CSV Quelle"/>
+        </GridPane>
+        <VBox><padding><Insets top="5"/></padding></VBox>
+
+        <!-- Tabellenselektion kopiert -->
+        <Label text="Tabellenselektion kopiert "/>
+        <Separator orientation="HORIZONTAL"/>
+        <fx:define>
+            <ToggleGroup fx:id="rowSelectionGroup"/>
+        </fx:define>
+        <GridPane hgap="5" vgap="5" >
+            <padding><Insets top="5" right="5" bottom="5" left="5"/></padding>
+            <RadioButton fx:id="mCell"  GridPane.columnIndex="0" GridPane.rowIndex="0" text="nur aktuelle selektierte Zelle kopieren"  toggleGroup="$rowSelectionGroup"/>
+            <RadioButton fx:id="mRow"   GridPane.columnIndex="0" GridPane.rowIndex="1" text="ganze aktuell selektierte Zeile kopieren" toggleGroup="$rowSelectionGroup"/>
+        </GridPane>
+        <VBox><padding><Insets top="5"/></padding></VBox>
+
+        <!-- Default/Cancel/OK -->
+        <Separator orientation="HORIZONTAL"/>
+        <GridPane hgap="5" vgap="5" >
+            <padding><Insets top="5" right="5" bottom="5" left="5"/></padding>
+            <Button fx:id="mDefault"  GridPane.columnIndex="0" GridPane.rowIndex="0" text="Auf Standardwerte setzen" onAction="#defaults" />
+            <Label                    GridPane.columnIndex="1" GridPane.rowIndex="0" GridPane.hgrow="ALWAYS"/>
+            <Button fx:id="mCancel"   GridPane.columnIndex="2" GridPane.rowIndex="0" prefWidth="60" text="Cancel" cancelButton="true"  onAction="#cancel"/>
+            <Button fx:id="mOK"       GridPane.columnIndex="3" GridPane.rowIndex="0" prefWidth="60" text="OK"     defaultButton="true" onAction="#ok"/>
+        </GridPane>
+    </VBox>
+</Scene>

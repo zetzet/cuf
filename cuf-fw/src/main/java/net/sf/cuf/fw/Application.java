@@ -21,14 +21,14 @@ public interface Application
      * user properties, they should be loaded in this method.
      * @param pArgs the arguments of the static main entry point.
      */
-    public void start(String[] pArgs);
+    public void doStart(String[] pArgs);
 
     /**
      * Called to stop an application. If the application uses
      * user properties, they should be saved in this method.
      * The method shouldn't return.
      */
-    public void stop ();
+    public void doStop();
 
     /**
      * Get a user property of the application, always returns

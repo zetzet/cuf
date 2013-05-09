@@ -1,10 +1,10 @@
 package net.sf.cuf.examples.state;
 
 import net.sf.cuf.fw.Application;
-import net.sf.cuf.fw.AbstractApplication;
+import net.sf.cuf.fw.AbstractSwingApplication;
 import net.sf.cuf.fw.Dc;
 import net.sf.cuf.ui.SwingDecorator;
-import net.sf.cuf.ui.UserProperties;
+import net.sf.cuf.fw2.UserProperties;
 import com.jgoodies.looks.Options;
 import net.sf.cuf.ui.builder.SwingXMLBuilder;
 
@@ -22,7 +22,7 @@ import java.util.HashMap;
  * objects. Most of the interesting stuff is in the init() method of
  * the StatePc class.
  */
-public class Main extends AbstractApplication implements Application
+public class Main extends AbstractSwingApplication implements Application
 {
     /**
      * We have a private constructor so only main() can construct us.
@@ -32,9 +32,9 @@ public class Main extends AbstractApplication implements Application
         super();
     }
 
-    public void start(final String[] pArgs)
+    public void doStart(final String[] pArgs)
     {
-        super.start(pArgs);
+        super.doStart(pArgs);
 
         // load properties
         loadProperties();
@@ -115,7 +115,7 @@ public class Main extends AbstractApplication implements Application
      * Called to stop an application. Will call saveProperties() and
      * exits then.
      */
-    public void stop()
+    public void doStop()
     {
         saveProperties();
         System.exit(0);
@@ -158,6 +158,6 @@ public class Main extends AbstractApplication implements Application
     public static void main(final String[] pArgs)
     {
         Application app= new Main();
-        app.start(pArgs);
+        app.doStart(pArgs);
     }
 }

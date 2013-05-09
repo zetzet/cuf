@@ -1,9 +1,9 @@
 package net.sf.cuf.examples.model;
 
-import net.sf.cuf.ui.UserProperties;
+import net.sf.cuf.fw2.UserProperties;
 import net.sf.cuf.ui.SwingDecorator;
 import net.sf.cuf.fw.Dc;
-import net.sf.cuf.fw2.AbstractDialogApplication;
+import net.sf.cuf.fw2.AbstractDialogSwingApplication;
 import net.sf.cuf.fw2.DialogApplication;
 import net.sf.cuf.fw2.DialogDescription;
 import net.sf.cuf.fw2.OpenDialogEvent;
@@ -26,15 +26,15 @@ import java.util.ArrayList;
  * The class is mainly responsible for the starting and stopping of
  * the application.
  */
-public class Main extends AbstractDialogApplication implements DialogApplication, DialogManager.DialogCallback
+public class Main extends AbstractDialogSwingApplication implements DialogApplication, DialogManager.DialogCallback
 {
     /**
      * Called to start an application.
      * @param pArgs the arguments of the static main entry point.
      */
-    public void start(final String[] pArgs)
+    public void doStart(final String[] pArgs)
     {
-        super.start(pArgs);
+        super.doStart(pArgs);
 
         // load properties
         loadProperties();
@@ -114,7 +114,7 @@ public class Main extends AbstractDialogApplication implements DialogApplication
         if (mDialogManager.getActiveDialogs().isEmpty())
         {
             System.out.println("no active dialogs left, will stop");
-            stop();
+            doStop();
         }
     }
 
@@ -122,7 +122,7 @@ public class Main extends AbstractDialogApplication implements DialogApplication
      * Called to stop an application. Will call saveProperties() and
      * exits then.
      */
-    public void stop()
+    public void doStop()
     {
         try
         {
@@ -176,6 +176,6 @@ public class Main extends AbstractDialogApplication implements DialogApplication
     public static void main(final String[] pArgs)
     {
         DialogApplication app= new Main();
-        app.start(pArgs);
+        app.doStart(pArgs);
     }
 }

@@ -1,4 +1,4 @@
-package net.sf.cuf.ui;
+package net.sf.cuf.fw2;
 
 import java.util.Properties;
 import java.io.IOException;
