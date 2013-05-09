@@ -165,7 +165,7 @@
       <module fileurl="file://$PROJECT_DIR$/cuf-swing-examples/cuf-swing-examples.iml" filepath="$PROJECT_DIR$/cuf-swing-examples/cuf-swing-examples.iml" />
     </modules>
   </component>
-  <component name="ProjectRootManager" version="2" languageLevel="JDK_1_6" assert-keyword="true" jdk-15="true" project-jdk-name="JDK_170" project-jdk-type="JavaSDK">
+  <component name="ProjectRootManager" version="2" languageLevel="JDK_1_7" assert-keyword="true" jdk-15="true" project-jdk-name="JDK_170" project-jdk-type="JavaSDK">
     <output url="file://$PROJECT_DIR$/out" />
   </component>
   <component name="ProjectRunConfigurationManager">
@@ -544,6 +544,13 @@
       <SOURCES>
         <root url="jar://$MAVEN_REPOSITORY$/com/jgoodies/jgoodies-looks/2.5.2/jgoodies-looks-2.5.2-sources.jar!/" />
       </SOURCES>
+    </library>
+    <library name="Maven: com.oracle:javafx:2.2">
+      <CLASSES>
+        <root url="jar://$APPLICATION_HOME_DIR$/jre/jre/lib/jfxrt.jar!/" />
+      </CLASSES>
+      <JAVADOC />
+      <SOURCES />
     </library>
     <library name="Maven: junit:junit:4.11">
       <CLASSES>
