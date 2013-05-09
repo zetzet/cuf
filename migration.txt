@@ -4,5 +4,7 @@
   + from com.sdm.util to net.sf.cuf for all other stuff
 - the Dispatcher class was removed, use the Dispatch interface and 
   the SwingDispatcher or JavaFXDispatcher class instead
-- The start() and stop() Methods in Application where renamed to doStart() and doStop() to solve the
+- the start() and stop() Methods in Application where renamed to doStart() and doStop() to solve the
   conflict with the JavaFX Application class
+
+Jürgen Zeller, jzeller@jzeller.eu, 2013-05-09
