@@ -6,9 +6,10 @@
     <parent>
         <groupId>net.sf.cuf</groupId>
         <artifactId>cuf-parent</artifactId>
-        <version>2.0</version>
+        <version>2.0-MASTERPOM</version>
     </parent>
     <artifactId>cuf-swing-examples</artifactId>
+    <version>${cuf.version}</version>
     <packaging>jar</packaging>
 
     <name>CUF Java Swing examples</name>
