@@ -13,11 +13,6 @@
     <orderEntry type="inheritedJdk" />
     <orderEntry type="sourceFolder" forTests="false" />
     <orderEntry type="module" module-name="cuf-fw" />
-    <orderEntry type="library" name="Maven: org.jdom:jdom:2.0.2" level="project" />
-    <orderEntry type="library" name="Maven: tablelayout:TableLayout:20050920" level="project" />
-    <orderEntry type="library" name="Maven: com.jgoodies:jgoodies-forms:1.6.0" level="project" />
-    <orderEntry type="library" name="Maven: com.jgoodies:jgoodies-common:1.4.0" level="project" />
-    <orderEntry type="library" name="Maven: com.jgoodies:jgoodies-looks:2.5.2" level="project" />
     <orderEntry type="library" name="Maven: com.oracle:javafx:2.2" level="project" />
     <orderEntry type="module" module-name="cuf-javafx" />
     <orderEntry type="library" scope="TEST" name="Maven: junit:junit:4.11" level="project" />

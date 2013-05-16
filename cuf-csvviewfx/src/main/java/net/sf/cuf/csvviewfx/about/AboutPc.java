@@ -73,9 +73,7 @@ public class AboutPc implements Pc
         // init our labels
         StringBuilder versionText = new StringBuilder(mVersion.getText());
         versionText.append(", Version ");
-        versionText.append(Version.MAJOR);
-        versionText.append('.');
-        versionText.append(Version.MINOR);
+        versionText.append(Version.VERSION);
         versionText.append(" (");
         versionText.append(Version.DATE);
         versionText.append(" )");

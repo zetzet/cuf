@@ -120,7 +120,7 @@ public class MainPc implements Pc
         stage.setWidth(width);
         stage.setHeight(height);
 
-        // adjust the filter check box and text
+        // adjust the filter check box and text and filter the initial model
         boolean doAutofilter = Boolean.valueOf(mApplication.getProperty(AppData.DEFAULT_AUTOFILTER_KEY, AppData.DEFAULT_AUTOFILTER));
         mAutoFilter.setSelected(doAutofilter);
         String filterText= mApplication.getProperty(AppData.DEFAULT_FILTER_KEY, null);
@@ -128,6 +128,8 @@ public class MainPc implements Pc
         {
             mFilter.setText(filterText);
             mFilter.selectAll();
+            mFilter.requestFocus();
+            doFilter(filterText);
         }
 
         // remember the textfield background+tooltip for our error-handling
