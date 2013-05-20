@@ -1,5 +1,6 @@
 package net.sf.cuf.csvviewfx.option;
 
+import javafx.scene.layout.StackPane;
 import net.sf.cuf.appevent.AppEvent;
 import net.sf.cuf.appevent.AppEventSupport;
 import net.sf.cuf.appevent.AppEventUtil;
@@ -38,9 +39,9 @@ public class OptionPc implements Pc, AppEventSupport
     /** our app icon, never null */
     @FXML
     private Image mAppIcon;
-    /** our scene, never null */
+    /** our root container, never null */
     @FXML
-    private Scene mScene;
+    public StackPane mRootContainer;
     /** text field for the file */
     @FXML
     private TextField mFileText;
@@ -113,7 +114,8 @@ public class OptionPc implements Pc, AppEventSupport
     {
         mStage = new Stage();
         mStage.initOwner(mMainStage);
-        mStage.setScene(mScene);
+        Scene scene= new Scene(mRootContainer);
+        mStage.setScene(scene);
         mStage.setTitle("Optionen");
         mStage.initModality(Modality.WINDOW_MODAL);
         mStage.setOnCloseRequest(new EventHandler<WindowEvent>()
@@ -174,7 +176,7 @@ public class OptionPc implements Pc, AppEventSupport
         }
         fileChooser.getExtensionFilters().add(AppData.CSV_EXTENSIONS);
 
-        File file= fileChooser.showOpenDialog(mScene.getWindow());
+        File file= fileChooser.showOpenDialog(mStage.getScene().getWindow());
         if (file!=null && file.isFile())
         {
             mFileText.setText(file.getPath());
@@ -201,7 +203,7 @@ public class OptionPc implements Pc, AppEventSupport
         {
         }
 
-        File file= directoryChooser.showDialog(mScene.getWindow());
+        File file= directoryChooser.showDialog(mStage.getScene().getWindow());
         if (file!=null && file.isDirectory())
         {
             mFileText.setText(file.getPath());

@@ -1,5 +1,6 @@
 package net.sf.cuf.csvviewfx.about;
 
+import javafx.scene.layout.StackPane;
 import net.sf.cuf.fw.Dc;
 import net.sf.cuf.fw.Pc;
 import javafx.animation.FadeTransition;
@@ -48,9 +49,9 @@ public class AboutPc implements Pc
     /** the view containing our about logo, never null */
     @FXML
     private ImageView mAboutLogo;
-    /** our scene, never null */
+    /** our root container, never null */
     @FXML
-    private Scene mScene;
+    public StackPane mRootContainer;
     /** the version label, never null */
     @FXML
     private Label mVersion;
@@ -154,7 +155,8 @@ public class AboutPc implements Pc
     {
         mStage = new Stage();
         mStage.initOwner(mMainStage);
-        mStage.setScene(mScene);
+        Scene scene = new Scene(mRootContainer);
+        mStage.setScene(scene);
         mStage.setTitle("Über");
         mStage.initModality(Modality.WINDOW_MODAL);
         mStage.setOnCloseRequest(new EventHandler<WindowEvent>()

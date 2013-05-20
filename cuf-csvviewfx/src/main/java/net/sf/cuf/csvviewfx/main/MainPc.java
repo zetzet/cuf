@@ -1,5 +1,6 @@
 package net.sf.cuf.csvviewfx.main;
 
+import javafx.scene.layout.BorderPane;
 import net.sf.cuf.fw.Application;
 import net.sf.cuf.fw.Dc;
 import net.sf.cuf.fw.Pc;
@@ -56,8 +57,10 @@ public class MainPc implements Pc
     @FXML
     private TableView           mCsvTable;
     /** our scene, never null */
-    @FXML
     private Scene               mScene;
+    /** our root container, never null */
+    @FXML
+    public BorderPane           mRootContainer;
     /** our application state, never null after init was called */
     private Application         mApplication;
     /** our dialog peer, never null after init was called */
@@ -88,6 +91,7 @@ public class MainPc implements Pc
         // set the title, our scene and connect the close event
         Stage stage= (Stage)pArgs.get(AppData.MAIN_STAGE);
         stage.setTitle("CsvView: die CSV CUF Testanwendung");
+        mScene = new Scene(mRootContainer);
         stage.setScene(mScene);
         stage.setOnCloseRequest(new EventHandler<WindowEvent>()
         {
