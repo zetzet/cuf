@@ -63,15 +63,12 @@ public class Version
                         <id>create-fx-jar</id>
                         <phase>install</phase>
                         <goals>
-                            <goal>build-jar</goal>
+                            <goal>jar</goal>
                         </goals>
                     </execution>
                 </executions>
                 <configuration>
                     <mainClass>net.sf.cuf.csvviewfx.MainFx</mainClass>
-                    <title>CsvView FX</title>
-                    <vendor>Jürgen Zeller</vendor>
-                    <homepage>http://cuf.sourceforge.net/</homepage>
                 </configuration>
             </plugin>
         </plugins>
