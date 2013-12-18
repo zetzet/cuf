@@ -107,6 +107,10 @@ public class SwingXMLBuilder
     public static final String SYSTEM_ID_1_8         = "http://www.sdm.com/dtd/xml2swing-1.8.dtd";
     /** file where expect the DTD for version 1.8 */
     private static final String SYSTEM_ID_1_8_FILE   = "xml2swing-1.8.dtd";
+    /** our DTD SYSTEM ID for version 1.9 */
+    public static final String SYSTEM_ID_1_9         = "http://www.sdm.com/dtd/xml2swing-1.9.dtd";
+    /** file where expect the DTD for version 1.9 */
+    private static final String SYSTEM_ID_1_9_FILE   = "xml2swing-1.9.dtd";
 
     /** flag if we validate XML input (false: no validation, faster!) */
     private static final      boolean XML_VALIDATE   = true;
@@ -225,6 +229,7 @@ public class SwingXMLBuilder
     public static final String COMBOBOXADAPTER_ELEMENT      = "comboboxadapter";
     public static final String TABLEADAPTER_ELEMENT         = "tableadapter";
     public static final String LISTADAPTER_ELEMENT          = "listadapter";
+    public static final String FILTERINGLISTADAPTER_ELEMENT = "filteringlistadapter";
     public static final String COLUMN_ELEMENT               = "column";
     public static final String LOVMAPPER_ELEMENT            = "lovmapper";
     public static final String TOOLTIPADAPTER_ELEMENT       = "tooltipadapter";
@@ -1181,7 +1186,11 @@ public class SwingXMLBuilder
          */
         public InputSource resolveEntity (final String pPublicId, final String pSystemId)
         {
-            if (pSystemId.equals(SYSTEM_ID_1_8))
+            if (pSystemId.equals(SYSTEM_ID_1_9))
+            {
+                return loadDtd(SYSTEM_ID_1_9_FILE);
+            }
+            else if (pSystemId.equals(SYSTEM_ID_1_8))
             {
                 return loadDtd(SYSTEM_ID_1_8_FILE);
             }

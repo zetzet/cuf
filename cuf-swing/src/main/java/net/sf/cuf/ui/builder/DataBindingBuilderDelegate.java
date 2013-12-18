@@ -15,6 +15,7 @@ import javax.swing.JList;
 import javax.swing.JTable;
 import javax.swing.text.JTextComponent;
 
+import net.sf.cuf.model.ui.FilteringListModelAdapter;
 import org.jdom2.Element;
 
 import net.sf.cuf.model.AspectAdapter;
@@ -142,6 +143,10 @@ class DataBindingBuilderDelegate implements SwingXMLBuilder.BuilderDelegate
                 else if (objectType.equals(SwingXMLBuilder.LISTADAPTER_ELEMENT))
                 {
                     object = createListAdapter(element, pBuilder);
+                }
+                else if (objectType.equals(SwingXMLBuilder.FILTERINGLISTADAPTER_ELEMENT))
+                {
+                    object = createFilteringListAdapter(element, pBuilder);
                 }
                 else if (objectType.equals(SwingXMLBuilder.TABLEADAPTER_ELEMENT))
                 {
@@ -763,6 +768,46 @@ class DataBindingBuilderDelegate implements SwingXMLBuilder.BuilderDelegate
         else
         {
             throw SwingXMLBuilder.createException("no JList or JComboBox found for "+listComponentName, pElement);
+        }
+    }
+
+    /**
+     * Creates an filtering adapter between a SelectionInList ValueModel and a JComboBox.
+     * @param pElement element describing the object
+     * @param pBuilder our builder
+     * @throws IllegalArgumentException if we have a problem (parameters, ...)
+     * @return the new list adapter
+     */
+    private Object createFilteringListAdapter(final Element pElement, final SwingXMLBuilder pBuilder) throws IllegalArgumentException
+    {
+        String         modelRef             = pElement.getAttributeValue(SwingXMLBuilder.MODELREF_ATTRIBUTE);
+        ValueModel     selectionValueModel  = getValueModel(pElement, modelRef, pBuilder);
+
+        String         accessRef            = pElement.getAttributeValue(SwingXMLBuilder.ACCESSREF_ATTRIBUTE);
+        DelegateAccess accessValueModel     = null;
+        if (accessRef != null)
+        {
+            accessValueModel= getDelegateAccess(pElement, accessRef, pBuilder);
+        }
+
+        String listComponentName= pElement.getAttributeValue(SwingXMLBuilder.WIDGETREF_ATTRIBUTE);
+        Object listComponent    = pBuilder.getComponentByAnyName(listComponentName);
+
+        if (listComponent instanceof JComboBox)
+        {
+            if (!(selectionValueModel instanceof SelectionInList))
+            {
+                throw SwingXMLBuilder.createException("no SelectionInList ValueModel found for "+modelRef, pElement);
+            }
+
+            selectionValueModel.setValue(new ArrayList());
+            return new FilteringListModelAdapter((JComboBox) listComponent,
+                                                 (SelectionInList) selectionValueModel,
+                                                 accessValueModel);
+        }
+        else
+        {
+            throw SwingXMLBuilder.createException("no JComboBox found for " + listComponentName, pElement);
         }
     }
 
