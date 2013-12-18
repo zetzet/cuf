@@ -16,8 +16,8 @@ public class TableLayout2 extends TableLayout
     /** our regexp for the symbolic names */
     protected static final Pattern PATTERN = Pattern.compile("(.+)\\s*\\((\\w+)\\)");
 
-    /** key= symbolic name as String, value= row or column index as Integer */
-    protected Map<String, Integer> mSymbolicCR;
+    /** key= symbolic name as String, value= row or column index as String, both have a , at the end */
+    protected Map<String, String> mSymbolicCR;
 
     /** Symbolic name for TableLayout.FILL */
     public static final String FILLTEXT     = "fill";
@@ -33,7 +33,7 @@ public class TableLayout2 extends TableLayout
     public TableLayout2()
     {
         super();
-        mSymbolicCR= new HashMap<String, Integer>();
+        mSymbolicCR= new HashMap<String, String>();
     }
 
     /**
@@ -82,7 +82,8 @@ public class TableLayout2 extends TableLayout
                                                        symbolicName+
                                                        " not uniq");
                 }
-                mSymbolicCR.put(symbolicName, index);
+                // Add to every symbolic name and index a comma to use comma as a separator
+                mSymbolicCR.put(symbolicName.concat(","), index.toString().concat(","));
             }
             if (crString.equalsIgnoreCase(FILLTEXT))
             {
@@ -119,13 +120,26 @@ public class TableLayout2 extends TableLayout
         if (pConstraint instanceof String)
         {
             // replace all symbolic names
-            String constraintString= (String)pConstraint;
-            for (final Map.Entry<String, Integer> entry : mSymbolicCR.entrySet())
+            String constraintString = ((String)pConstraint);
+            
+            // add a comma at the end as a separator, but don't forget to remove it later
+            constraintString = constraintString.concat(",");
+            
+            // remove all spaces
+            constraintString = constraintString.replaceAll("\\s", "");
+
+            for (Map.Entry<String, String> stringStringEntry : mSymbolicCR.entrySet())
             {
-                constraintString = constraintString.replaceAll(entry.getKey(),
+                Map.Entry entry = (Map.Entry) stringStringEntry;
+                constraintString = constraintString.replaceAll((String) entry.getKey(),
                                                                entry.getValue().toString());
             }
-            constraint= constraintString;
+            
+            // remove the the last comma 
+            if (constraintString.endsWith(","))
+            {
+                constraint = constraintString.substring(0, constraintString.length() - 1);
+            }
         }
         super.addLayoutComponent(pComponent, constraint);
     }
