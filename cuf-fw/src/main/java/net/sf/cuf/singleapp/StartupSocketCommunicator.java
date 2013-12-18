@@ -207,7 +207,7 @@ public class StartupSocketCommunicator
         try
         {
             // create socket
-            clientSocket = new Socket(InetAddress.getLocalHost(), pPort);
+            clientSocket = new Socket(InetAddress.getLocalHost().getHostAddress(), pPort);
 //            InputStream testIn = clientSocket.getInputStream();
 //            OutputStream testOut = clientSocket.getOutputStream();
 //            for(int i=0; i<10; i++) testOut.write(i);
