@@ -12,11 +12,11 @@ public class AppData
     public static final String CSVVIEW_USER_PROPERTIES   = '.' +APP_NAME+"_user.properties";
 
     public static final String FIRST_ROW_IS_HEADER_VM  = "FirstRowIsHeader";
-    public static final String FIRST_ROW_IS_HEADER_KEY = "setFirstRowIsHeader";
-    public static final String FIRST_ROW_IS_HEADER     = "true";
+    public static final String FIRST_ROW_IS_HEADER_KEY = "setFirstRowIsHeader"; // see csvview.xml
+    public static final String FIRST_ROW_IS_HEADER     = "true"; // duplicated in csvview.xml
     public static final String CSV_SEPARATOR_VM        = "CSVSeparator";
-    public static final String CSV_SEPARATOR_KEY       = "csvSeparator";
-    public static final String CSV_SEPARATOR           = ";";
+    public static final String CSV_SEPARATOR_KEY       = "csvSeparator"; // see csvview.xml
+    public static final String CSV_SEPARATOR           = ","; // duplicated in csvview.xml
     public static final String INPUT_ITEMS             = "inputItems";
     public static final String INPUT_KEYS              = "inputKeys";
     public static final String INPUT_SELECTION         = "InputSelection";
@@ -25,7 +25,7 @@ public class AppData
     public static final String CSV_SOURCE_URL          = "url";
     public static final String CSV_SOURCE_TREE         = "tree";
     public static final String DEFAULT_FILE_NAME_KEY   = "default.fileName";
-    public static final String DEFAULT_FILE_NAME       = "C:\\Program Files\\LegacyApps\\sdmTel\\Mitarbeiter.csv";
+    public static final String DEFAULT_FILE_NAME       = "src/test/resources/ca-500.csv";
     public static final String DEFAULT_URL_NAME_KEY    = "default.urlName";
     public static final String DEFAULT_URL_NAME        = "";
     public static final String DEFAULT_TREE_NAME_KEY   = "default.treeName";
@@ -45,8 +45,8 @@ public class AppData
     public static final String ENCODING_KEYS           = "encodingKeys";
     public static final String ENCODING_SELECTION      = "EncodingSelection";
     public static final String COPY_WHOLE_ROW_VM       = "CopyWholeRow";
-    public static final String COPY_WHOLE_ROW_KEY      = "copyWholeRow";
-    public static final String COPY_WHOLE_ROW          = "false";
+    public static final String COPY_WHOLE_ROW_KEY      = "copyWholeRow"; // see csvview.xml
+    public static final String COPY_WHOLE_ROW          = "false"; // duplicated in csvview.xml
 
     public static final String DEFAULT_WIDTH_KEY     = "windowsize.width";
     public static final String DEFAULT_WIDTH         = "800";

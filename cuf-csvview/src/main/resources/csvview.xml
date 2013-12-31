@@ -369,7 +369,7 @@
                        widgetref="Frame/OptionsDialog/Panel/Options/Style/FirstRow"/>
 
         <propertiesadapter id="CSVSeparator"
-                           ref="AppProperties" key="csvSeparator" default=";"/>
+                           ref="AppProperties" key="csvSeparator" default=","/>
         <bufferedholder id="OptionPc/CSVSeparatorBuffer" subject="CSVSeparator" trigger="OptionPc/Trigger"/>
         <documentadapter modelref="OptionPc/CSVSeparatorBuffer"
                          widgetref="Frame/OptionsDialog/Panel/Options/Style/CSVSeparator"/>

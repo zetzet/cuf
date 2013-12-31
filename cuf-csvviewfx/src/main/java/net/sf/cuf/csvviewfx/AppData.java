@@ -28,7 +28,7 @@ public class AppData
     /** key for the CSV separator String app property */
     public static final String CSV_SEPARATOR_KEY            = "csvSeparator";
     /** default for the CSV separator String app property */
-    public static final String CSV_SEPARATOR_DEFAULT        = ";";
+    public static final String CSV_SEPARATOR_DEFAULT        = ",";
 
     /** key for the whole-row-copy-flag BooleanProperty app model */
     public static final String COPY_WHOLE_ROW_PROPERTY      = "CopyWholeRow";
@@ -49,7 +49,7 @@ public class AppData
     /** key for the file name String app property */
     public static final String FILE_NAME_KEY           = "fileName";
     /** default for the file name String app property */
-    public static final String FILE_NAME_DEFAULT = "C:\\Program Files\\LegacyApps\\sdmTel\\Mitarbeiter.csv";
+    public static final String FILE_NAME_DEFAULT = "../cuf-csvview/src/test/resources/ca-500.csv";
 
     /** key for the tree path String app property */
     public static final String TREE_NAME_KEY = "default.treeName";

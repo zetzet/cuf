@@ -1,5 +1,7 @@
 package net.sf.cuf.csvviewfx.main;
 
+import javafx.beans.value.ChangeListener;
+import javafx.beans.value.ObservableValue;
 import javafx.scene.layout.BorderPane;
 import net.sf.cuf.fw.Application;
 import net.sf.cuf.fw.Dc;
@@ -142,15 +144,14 @@ public class MainPc implements Pc
         mOldBackground= mFilter.getStyle();
 
         // attach the on-the-fly callback we use if the user wants auto filter
-        mFilter.setOnKeyTyped(new EventHandler<KeyEvent>()
+        mFilter.textProperty().addListener(new ChangeListener<String>()
         {
             @Override
-            public void handle(final KeyEvent pKeyEvent)
+            public void changed(ObservableValue<? extends String> pObservableValue, String pOldValue, String pNewValue)
             {
-                String text = mFilter.getText();
-                if (mAutoFilter.isSelected() && !text.equals(mOldFilterText))
+                if (mAutoFilter.isSelected() && !pNewValue.equals(mOldFilterText))
                 {
-                    doFilter(text);
+                    doFilter(pNewValue);
                 }
             }
         });
@@ -171,7 +172,7 @@ public class MainPc implements Pc
         // set initial status text line
         updateStatusLabel();
 
-        // TODO see Swing MainPc for misssing stuff
+        // TODO see Swing MainPc for missing stuff
 
         // go live!
         stage.show();

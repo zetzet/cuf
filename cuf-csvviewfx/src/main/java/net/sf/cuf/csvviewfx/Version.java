@@ -8,7 +8,7 @@ public class Version
     /** version string. */
     public static String VERSION= "2.0.0-SNAPSHOT";
     /** build date. */
-    public static String DATE   = "20131231-1231";
+    public static String DATE   = "20131231-1317";
 
     /**
      * We provide only constants.
