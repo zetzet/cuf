@@ -7,4 +7,4 @@
 - the start() and stop() Methods in Application where renamed to doStart() and doStop() to solve the
   conflict with the JavaFX Application class
 
-Jürgen Zeller, jzeller@jzeller.eu, 2013-05-09
+Jürgen Zeller, jzeller@jzeller.eu, 2014-01-02
