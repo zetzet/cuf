@@ -86,7 +86,7 @@ public class OptionPc implements Pc, AppEventSupport
     /** our mapping between input toogle group index and input selection */
     private static final List<String> INPUT_MAPPING= Arrays.asList(AppData.INPUT_SELECTION_FILE, AppData.INPUT_SELECTION_TREE);
 
-    /** {@inheritDoc */
+    /** {@inheritDoc} */
     @Override
     public void init(final Dc pDc, final Map<String, ? super Object> pArgs)
     {

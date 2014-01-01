@@ -65,7 +65,7 @@ public class AboutPc implements Pc
     /** our fade transitions, never null */
     private List<Transition> mTransitions= new ArrayList<Transition>();
 
-    /** {@inheritDoc */
+    /** {@inheritDoc} */
     @Override
     public void init(final Dc pDc, final Map<String, ? super Object> pArgs)
     {

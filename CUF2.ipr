@@ -1586,37 +1586,37 @@
     <mapping directory="" vcs="svn" />
   </component>
   <component name="libraryTable">
-    <library name="Maven: com.jgoodies:jgoodies-common:1.4.0">
+    <library name="Maven: com.jgoodies:jgoodies-common:1.7.0">
       <CLASSES>
-        <root url="jar://$MAVEN_REPOSITORY$/com/jgoodies/jgoodies-common/1.4.0/jgoodies-common-1.4.0.jar!/" />
+        <root url="jar://$MAVEN_REPOSITORY$/com/jgoodies/jgoodies-common/1.7.0/jgoodies-common-1.7.0.jar!/" />
       </CLASSES>
       <JAVADOC>
-        <root url="jar://$MAVEN_REPOSITORY$/com/jgoodies/jgoodies-common/1.4.0/jgoodies-common-1.4.0-javadoc.jar!/" />
+        <root url="jar://$MAVEN_REPOSITORY$/com/jgoodies/jgoodies-common/1.7.0/jgoodies-common-1.7.0-javadoc.jar!/" />
       </JAVADOC>
       <SOURCES>
-        <root url="jar://$MAVEN_REPOSITORY$/com/jgoodies/jgoodies-common/1.4.0/jgoodies-common-1.4.0-sources.jar!/" />
+        <root url="jar://$MAVEN_REPOSITORY$/com/jgoodies/jgoodies-common/1.7.0/jgoodies-common-1.7.0-sources.jar!/" />
       </SOURCES>
     </library>
-    <library name="Maven: com.jgoodies:jgoodies-forms:1.6.0">
+    <library name="Maven: com.jgoodies:jgoodies-forms:1.7.2">
       <CLASSES>
-        <root url="jar://$MAVEN_REPOSITORY$/com/jgoodies/jgoodies-forms/1.6.0/jgoodies-forms-1.6.0.jar!/" />
+        <root url="jar://$MAVEN_REPOSITORY$/com/jgoodies/jgoodies-forms/1.7.2/jgoodies-forms-1.7.2.jar!/" />
       </CLASSES>
       <JAVADOC>
-        <root url="jar://$MAVEN_REPOSITORY$/com/jgoodies/jgoodies-forms/1.6.0/jgoodies-forms-1.6.0-javadoc.jar!/" />
+        <root url="jar://$MAVEN_REPOSITORY$/com/jgoodies/jgoodies-forms/1.7.2/jgoodies-forms-1.7.2-javadoc.jar!/" />
       </JAVADOC>
       <SOURCES>
-        <root url="jar://$MAVEN_REPOSITORY$/com/jgoodies/jgoodies-forms/1.6.0/jgoodies-forms-1.6.0-sources.jar!/" />
+        <root url="jar://$MAVEN_REPOSITORY$/com/jgoodies/jgoodies-forms/1.7.2/jgoodies-forms-1.7.2-sources.jar!/" />
       </SOURCES>
     </library>
-    <library name="Maven: com.jgoodies:jgoodies-looks:2.5.2">
+    <library name="Maven: com.jgoodies:jgoodies-looks:2.5.3">
       <CLASSES>
-        <root url="jar://$MAVEN_REPOSITORY$/com/jgoodies/jgoodies-looks/2.5.2/jgoodies-looks-2.5.2.jar!/" />
+        <root url="jar://$MAVEN_REPOSITORY$/com/jgoodies/jgoodies-looks/2.5.3/jgoodies-looks-2.5.3.jar!/" />
       </CLASSES>
       <JAVADOC>
-        <root url="jar://$MAVEN_REPOSITORY$/com/jgoodies/jgoodies-looks/2.5.2/jgoodies-looks-2.5.2-javadoc.jar!/" />
+        <root url="jar://$MAVEN_REPOSITORY$/com/jgoodies/jgoodies-looks/2.5.3/jgoodies-looks-2.5.3-javadoc.jar!/" />
       </JAVADOC>
       <SOURCES>
-        <root url="jar://$MAVEN_REPOSITORY$/com/jgoodies/jgoodies-looks/2.5.2/jgoodies-looks-2.5.2-sources.jar!/" />
+        <root url="jar://$MAVEN_REPOSITORY$/com/jgoodies/jgoodies-looks/2.5.3/jgoodies-looks-2.5.3-sources.jar!/" />
       </SOURCES>
     </library>
     <library name="Maven: junit:junit:4.11">

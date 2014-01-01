@@ -104,13 +104,13 @@ class VisualBuilderDelegate implements SwingXMLBuilder.BuilderDelegate
     static
     {
         sEmptyBorders= new HashMap();
-        sEmptyBorders.put("dlu2",           Borders.DLU2_BORDER);
-        sEmptyBorders.put("dlu4",           Borders.DLU4_BORDER);
-        sEmptyBorders.put("dlu7",           Borders.DLU7_BORDER);
-        sEmptyBorders.put("dlu14",          Borders.DLU14_BORDER);
-        sEmptyBorders.put("buttonbar_gap",  Borders.BUTTON_BAR_GAP_BORDER);
-        sEmptyBorders.put("dialog",         Borders.DIALOG_BORDER);
-        sEmptyBorders.put("tabbed_dialog",  Borders.TABBED_DIALOG_BORDER);
+        sEmptyBorders.put("dlu2",           Borders.DLU2);
+        sEmptyBorders.put("dlu4",           Borders.DLU4);
+        sEmptyBorders.put("dlu7",           Borders.DLU7);
+        sEmptyBorders.put("dlu14",          Borders.DLU14);
+        sEmptyBorders.put("buttonbar_gap",  Borders.BUTTON_BAR_PAD);
+        sEmptyBorders.put("dialog",         Borders.DIALOG);
+        sEmptyBorders.put("tabbed_dialog",  Borders.TABBED_DIALOG);
     }
 
     /**

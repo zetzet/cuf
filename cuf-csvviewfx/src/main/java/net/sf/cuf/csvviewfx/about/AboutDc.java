@@ -22,7 +22,7 @@ public class AboutDc implements Dc
     {
     }
 
-    /** {@inheritDoc */
+    /** {@inheritDoc} */
     @Override
     public void init(final Dc pParent, final Map<String, ? super Object> pArgs)
     {

@@ -76,7 +76,7 @@ public class MainPc implements Pc
     /** our model containing all data, never null after init was called */
     private FilteredObservableList mModel;
 
-    /** {@inheritDoc */
+    /** {@inheritDoc} */
     @Override
     public void init(final Dc pDc, final Map<String, ? super Object> pArgs)
     {

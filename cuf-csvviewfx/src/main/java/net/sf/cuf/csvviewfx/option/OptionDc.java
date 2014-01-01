@@ -27,7 +27,7 @@ public class OptionDc implements Dc, AppEventSupport
     {
     }
 
-    /** {@inheritDoc */
+    /** {@inheritDoc} */
     @Override
     public void init(final Dc pParent, final Map<String, ? super Object> pArgs)
     {

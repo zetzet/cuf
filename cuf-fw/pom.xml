@@ -6,10 +6,9 @@
     <parent>
         <groupId>net.sf.cuf</groupId>
         <artifactId>cuf-parent</artifactId>
-        <version>2.0-MASTERPOM</version>
+        <version>2.0.0-SNAPSHOT</version>
     </parent>
     <artifactId>cuf-fw</artifactId>
-    <version>${cuf.version}</version>
     <packaging>jar</packaging>
 
     <name>CUF framework interfaces and classes</name>

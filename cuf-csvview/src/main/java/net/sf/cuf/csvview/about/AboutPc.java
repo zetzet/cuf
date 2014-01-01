@@ -90,9 +90,7 @@ public class AboutPc implements Pc, ActionListener, SwingXMLBuilder.Backlink
         JLabel versionLabel = (JLabel) mBuilder.getComponentByName("Frame/AboutDialog/Panel/Version");
         StringBuilder versionText = new StringBuilder(versionLabel.getText());
         versionText.append(", Version ");
-        versionText.append(Version.MAJOR);
-        versionText.append('.');
-        versionText.append(Version.MINOR);
+        versionText.append(Version.VERSION);
         versionText.append(" (");
         versionText.append(Version.DATE);
         versionText.append(" )");

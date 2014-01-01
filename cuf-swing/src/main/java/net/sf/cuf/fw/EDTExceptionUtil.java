@@ -61,7 +61,7 @@ public class EDTExceptionUtil
     
     /**
      * Set backlink to the application.
-     * If an error occurs, {@link Application#stop()} will be called.
+     * If an error occurs, {@link net.sf.cuf.fw.Application#doStop()} will be called.
      * @param pApp the application we are associated
      */
     public static void setApp(final Application pApp)

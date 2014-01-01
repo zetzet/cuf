@@ -17,28 +17,28 @@ public abstract class AbstractFxApplication extends Application implements net.s
     /** Our map for the models, never null. */
     protected Map<String, Object>   mAppModels    = new HashMap<String, Object>();
 
-    /** {@inheritDoc */
+    /** {@inheritDoc} */
     @Override
     public String getProperty(final String pKey, final String pDefault)
     {
         return mAppProperties.getProperty(pKey, pDefault);
     }
 
-    /** {@inheritDoc */
+    /** {@inheritDoc} */
     @Override
     public void setProperty(final String pKey, final String pValue)
     {
         mAppProperties.setProperty(pKey, pValue);
     }
 
-    /** {@inheritDoc */
+    /** {@inheritDoc} */
     @Override
     public Properties getProperties()
     {
         return mAppProperties;
     }
 
-    /** {@inheritDoc */
+    /** {@inheritDoc} */
     @Override
     public Map<String, ? super Object> getAppModel()
     {

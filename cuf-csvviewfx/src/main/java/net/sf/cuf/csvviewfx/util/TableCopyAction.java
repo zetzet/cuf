@@ -38,7 +38,7 @@ public class TableCopyAction implements EventHandler<KeyEvent>
         mCopyRow= pCopyRow;
     }
 
-    /** {@inheritDoc */
+    /** {@inheritDoc} */
     @Override
     public void handle(final KeyEvent pKeyEvent)
     {

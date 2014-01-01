@@ -49,9 +49,7 @@ public class Main extends AbstractSwingApplication
 
         StringBuilder version = new StringBuilder("error report for csvview");
         version.append(", Version ");
-        version.append(Version.MAJOR);
-        version.append('.');
-        version.append(Version.MINOR);
+        version.append(Version.VERSION);
         version.append(" (");
         version.append(Version.DATE);
         version.append(')');
