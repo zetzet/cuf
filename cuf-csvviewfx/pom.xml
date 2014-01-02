@@ -60,7 +60,7 @@ public class Version
                 <executions>
                     <execution>
                         <id>create-fx-jar</id>
-                        <phase>install</phase>
+                        <phase>package</phase>
                         <goals>
                             <goal>jar</goal>
                         </goals>

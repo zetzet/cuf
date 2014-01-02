@@ -2,7 +2,7 @@
 # small script to bundle the stuff for the SF download
 #
 
-VERSION=2.0.0-SNAPSHOT
+VERSION=2.0.0
 RELEASE=CUF-Java-$VERSION-2014-01-02
 
 rm -rf $RELEASE
