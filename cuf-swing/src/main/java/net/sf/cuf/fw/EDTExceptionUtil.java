@@ -1,20 +1,24 @@
 package net.sf.cuf.fw;
 
+import javax.swing.SwingUtilities;
 import java.io.FileOutputStream;
 import java.io.PrintWriter;
 import java.util.Date;
 
 /**
  * Small helper to display unhandled exceptions and abort the application.
+ * Since CUF 2.0 (which requires Java 7) we use the UncaughtExceptionHandler mechanism,
+ * before that we used the sun.awt.exception.handler hack. We ignore all exceptions not
+ * coming out of the EDT.
  * <P>
  * To use, call {@link #install()}, (optionally) provide your application with {@link #setApp(Application)}
  * and (optionally) configure your own error reporter with 
  * {@link #setFatalErrorReporter(FatalErrorReporter)}.
  */
 @SuppressWarnings({"UseOfSystemOutOrSystemErr"})
-public class EDTExceptionUtil
+public class EDTExceptionUtil implements Thread.UncaughtExceptionHandler
 {
-    /** null or the backlink to an application */
+    /** null or the back link to an application */
     private static Application sApplication;
     
     /**
@@ -36,11 +40,11 @@ public class EDTExceptionUtil
     private static final String DUMP_FILE_POSTFIX= "_dump.txt";
 
     /**
-     * installs the exception handler by setting the EDT-Property
+     * installs the exception handler by registering the uncaught exception handler.
      */
     public static void install()
     {
-        System.setProperty("sun.awt.exception.handler", EDTExceptionUtil.class.getName());
+        Thread.setDefaultUncaughtExceptionHandler(new EDTExceptionUtil());
     }
     
     /**
@@ -87,6 +91,16 @@ public class EDTExceptionUtil
     {
     }
 
+    /** {@inheritDoc} */
+    @Override
+    public void uncaughtException(Thread t, Throwable pThrowable)
+    {
+        if(SwingUtilities.isEventDispatchThread())
+        {
+            handle(pThrowable);
+        }
+    }
+
     /**
      * This method gets called when an Exception is caught in the EDT.
      *
@@ -100,8 +114,6 @@ public class EDTExceptionUtil
         {
             sApplication.doStop();
         }
-        // log4j sample, should be used instead of the println() if you use log4j
-        //logger.warn("could not stop application");
         System.err.println("could not stop application");
     }
     
@@ -131,13 +143,7 @@ public class EDTExceptionUtil
          */
         public void reportFatalError(final Throwable pThrowable)
         {
-            String message= "caught an unexpected exception on "+new Date()+
-            " in the EventDispatchThread:";
-            /*
-            // log4j sample, should be used instead of the println() code if you use log4j
-            Logger logger= Logger.getLogger(this.getClass());
-            logger.fatal(message, pThrowable);
-            */
+            String message= "caught an unexpected exception on "+new Date()+" in the EventDispatchThread:";
             System.err.println(message);
             pThrowable.printStackTrace(System.err);
             
