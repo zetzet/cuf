@@ -64,7 +64,7 @@ public class EDTExceptionUtil implements Thread.UncaughtExceptionHandler
     
     
     /**
-     * Set backlink to the application.
+     * Set back link to the application.
      * If an error occurs, {@link net.sf.cuf.fw.Application#doStop()} will be called.
      * @param pApp the application we are associated
      */
@@ -133,8 +133,6 @@ public class EDTExceptionUtil implements Thread.UncaughtExceptionHandler
     /**
      * Default implementation of the error reporter,
      * logs to System.err and tries to write the exception a file in the user directory.
-     * Depending on the logging framework used elsewhere in the application,
-     * the println() calls should be replaced with the proper log calls.
      */
     public static class DefaultFatalErrorReporter implements FatalErrorReporter
     {
