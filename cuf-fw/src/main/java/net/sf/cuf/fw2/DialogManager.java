@@ -42,7 +42,7 @@ public class DialogManager implements Disposable
      * Creates a new dialog manager.
      * @param pApp the application for the init() call if a dialog is created
      */
-    DialogManager(final Application pApp)
+    public DialogManager(final Application pApp)
     {
         if (pApp==null)
             throw new IllegalArgumentException("Application must not be null");
