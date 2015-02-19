@@ -16,6 +16,9 @@ public class GlassPane extends JComponent
 {
 	private static final long serialVersionUID = 1966978502308804795L;
 
+    /**
+     * Create a new pane that eats up all interaction.
+     */
 	public GlassPane()
     {
         // handle all mouse events by ignoring them
@@ -40,8 +43,8 @@ public class GlassPane extends JComponent
                 {
                     if (e.getOppositeComponent()!=null)
                     {
-                        if (SwingUtilities.getRoot( GlassPane.this) ==
-                            SwingUtilities.getRoot( e.getOppositeComponent()))
+                        if (SwingUtilities.getRoot(GlassPane.this) ==
+                            SwingUtilities.getRoot(e.getOppositeComponent()))
                         {
                             requestFocus();
                         }
@@ -54,7 +57,8 @@ public class GlassPane extends JComponent
         // done through the JComponent.requestFocus().
         // Having an InputVerifier return false when the component is visible
         // denies the focus change.
-        setInputVerifier( new InputVerifier() {
+        setInputVerifier( new InputVerifier()
+        {
 
             public boolean verify(JComponent input)
             {

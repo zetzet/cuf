@@ -1,12 +1,10 @@
 package net.sf.cuf.state.ui;
 
+import net.sf.cuf.fw2.GlassPane;
 import net.sf.cuf.state.AbstractStateAdapter;
 import net.sf.cuf.state.State;
 
-import javax.swing.JComponent;
 import javax.swing.RootPaneContainer;
-import java.awt.event.MouseAdapter;
-import java.awt.event.KeyEvent;
 import java.awt.Cursor;
 import java.awt.Window;
 import java.awt.Component;
@@ -19,6 +17,11 @@ import java.awt.Component;
  */
 public class SwingGlassPaneAdapter extends AbstractStateAdapter
 {
+    /**  null or the last focus owner of the window before this glass pane was switched on. */
+    private Component mLastFocusOwner;
+    /** the cursor used in the window before this glass pane was switched on. */
+    private Cursor    mLastCursor;
+
     /**
      * Create a new adapter with no state associated.
      */
@@ -73,55 +76,23 @@ public class SwingGlassPaneAdapter extends AbstractStateAdapter
         Window    target   = (Window)pTarget;
         if (pEnabled && !glassPane.isVisible())
         {
-            glassPane.mLastFocusOwner= target.getFocusOwner();
-            glassPane.mLastCursor    = target.getCursor();
+            mLastFocusOwner= target.getFocusOwner();
+            mLastCursor    = target.getCursor();
             target.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
             glassPane.setVisible(true);
             glassPane.requestFocus();
         }
         else if (!pEnabled && glassPane.isVisible())
         {
-            target.setCursor(glassPane.mLastCursor);
-            glassPane.setVisible(false);
-            if (glassPane.mLastFocusOwner != null)
+            if (mLastCursor!=null)
             {
-                glassPane.mLastFocusOwner.requestFocus();
+                target.setCursor(mLastCursor);
             }
-        }
-    }
-
-    /**
-     * Small helper class for the block/unblock stuff.
-     */
-    private static class GlassPane extends JComponent
-    {
-        /** null or the last focus owner of the window before this
-           glass pane was switched on. */
-        private Component mLastFocusOwner;
-        /** the cursor used in the window before this glass pane was switched on. */
-        private Cursor    mLastCursor;
-
-        /**
-         * Make an new class plane
-         */
-        public GlassPane()
-        {
-            // handle all mouse events by ignoring them
-            //noinspection EmptyClass
-            addMouseListener(new MouseAdapter() { });
-            // disable tab handling
-            //noinspection deprecation
-            setNextFocusableComponent(this);
-            
-            // TODO: This is a lot more simple than AbstractSwingAppPc.GlassPane. Why? Should the two solutions be unified?
-        }
-
-        /**
-         *  Consume all key events.
-         */
-        protected void processKeyEvent(final KeyEvent pEvent)
-        {
-            pEvent.consume();
+            glassPane.setVisible(false);
+            if (mLastFocusOwner != null)
+            {
+                mLastFocusOwner.requestFocus();
+            }
         }
     }
 }
