@@ -80,6 +80,16 @@ public class SwingTableModelFillState extends AbstractSwingState implements Stat
     }
 
     /**
+     * Sets the threshold we compare again.
+     * @param pThreshold threshold of rows in the table
+     */
+    public void setCompareContent(final int pThreshold)
+    {
+        mThreshold = pThreshold;
+        checkStateChange();
+    }
+
+    /**
      * Callback method for our table model.
      * @param pEvent not used
      */

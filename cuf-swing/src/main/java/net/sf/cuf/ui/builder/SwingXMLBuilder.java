@@ -942,13 +942,26 @@ public class SwingXMLBuilder
     /**
      * Returns a non-visual object that was in the description.
      *
-     * @param pName (hierarchical) name of the non-visual object
+     * @param pName (hierarchical) name of the non-visual object, may be null
      * @return null if the object is unknown
      */
     public Object getNonVisualObject(final String pName)
     {
         if (mIsDisposed) throw new IllegalStateException("SwingXMLBuilder was disposed");
         return mNameToNonVisual.get(pName);
+    }
+
+    /**
+     * Returns a non-visual object that was in the description.
+     *
+     * @param pName (hierarchical) name of the non-visual object, may be null
+     * @param pType the type we should return, must not be null
+     * @return null if the object is unknown
+     */
+    public <T>T getNonVisualObject(final String pName, Class<T> pType)
+    {
+        if (mIsDisposed) throw new IllegalStateException("SwingXMLBuilder was disposed");
+        return pType.cast(mNameToNonVisual.get(pName));
     }
 
     /**

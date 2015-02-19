@@ -80,6 +80,16 @@ public class SwingListModelFillState extends AbstractSwingState implements State
     }
 
     /**
+     * Sets the threshold we compare again.
+     * @param pThreshold threshold of items in the list
+     */
+    public void setCompareContent(final int pThreshold)
+    {
+        mThreshold = pThreshold;
+        checkStateChange();
+    }
+
+    /**
      * Callback method for our list model.
      * @param pEvent not used
      */

@@ -2,10 +2,16 @@ package net.sf.cuf.state.ui;
 
 import javax.swing.JList;
 import javax.swing.JTable;
+import javax.swing.ListModel;
 import javax.swing.ListSelectionModel;
 import javax.swing.JComboBox;
+import javax.swing.event.ListDataEvent;
+import javax.swing.event.ListDataListener;
 import javax.swing.event.ListSelectionEvent;
 import javax.swing.event.ListSelectionListener;
+import javax.swing.event.TableModelEvent;
+import javax.swing.event.TableModelListener;
+import javax.swing.table.TableModel;
 import java.awt.event.ActionListener;
 import java.awt.event.ActionEvent;
 
@@ -16,8 +22,10 @@ import java.awt.event.ActionEvent;
  * selection with a user-defined selection index.
  * If the user-defined index is contained in the ListSelectionModel's
  * selection, the state is true.
+ * The state also supports "reverse index" match so you can can not only check e.g.
+ * if the first row is selected but also if the last row is selected.
  */
-public class SwingListSelectionState extends AbstractSwingState implements ListSelectionListener, ActionListener
+public class SwingListSelectionState extends AbstractSwingState implements ListSelectionListener, ActionListener, TableModelListener, ListDataListener
 {
     /** The marker for no selection. */
     public static final int NO_SELECTION = -1;
@@ -26,9 +34,14 @@ public class SwingListSelectionState extends AbstractSwingState implements ListS
     private ListSelectionModel mListSelectionModel;
     /** the combo box we monitor, only null when mListSelectionModel is not null */
     private JComboBox          mComboBox;
+    /** null or the table model if we were constructed by a JTable */
+    private TableModel         mTableModel;
+    /** null or the list model if we were constructed by a JList */
+    private ListModel          mListModel;
     /** user provided index we check against, the default is NO_SELECTION */
     private int                mListIndex;
-
+    /** flag if we should do look on the reverse index, the default is false */
+    private boolean            mReverseIndex;
 
     /**
      * Creates a new state, using the selection model of the handed list
@@ -51,12 +64,25 @@ public class SwingListSelectionState extends AbstractSwingState implements ListS
      */
     public SwingListSelectionState(final JList pList, final int pIndex)
     {
+        this(pList, pIndex, false);
+    }
+
+    /**
+     * Creates a new state, using the selection model of the handed list
+     * as its state source.
+     * If the selection contains pIndex, then the state is true.
+     * @param pList list we take the selection model from, must not be null
+     * @param pIndex user-provided index we check the selection against
+     * @param pReverseIndex flag if we should take the index as a reverse index
+     */
+    public SwingListSelectionState(final JList pList, final int pIndex, final boolean pReverseIndex)
+    {
         super();
         if (pList == null)
         {
             throw new IllegalArgumentException("JList must not be null");
         }
-        init(pList.getSelectionModel(), pIndex);
+        init(pList.getSelectionModel(), pList.getModel(), pIndex, pReverseIndex);
     }
 
     /**
@@ -80,12 +106,25 @@ public class SwingListSelectionState extends AbstractSwingState implements ListS
      */
     public SwingListSelectionState(final JTable pTable, final int pIndex)
     {
+        this(pTable, pIndex, false);
+    }
+
+    /**
+     * Creates a new state, using the selection model of the handed table
+     * as its state source.
+     * If the selection contains pIndex, then the state is true.
+     * @param pTable table we take the selection model from.
+     * @param pIndex user-provided index we check the selection against
+     * @param pReverseIndex flag if we should take the index as a reverse index
+     */
+    public SwingListSelectionState(final JTable pTable, final int pIndex, final boolean pReverseIndex)
+    {
         super();
         if (pTable == null)
         {
             throw new IllegalArgumentException("JTable must not be null");
         }
-        init(pTable.getSelectionModel(), pIndex);
+        init(pTable.getSelectionModel(), pTable.getModel(), pIndex, pReverseIndex);
     }
 
     /**
@@ -121,13 +160,65 @@ public class SwingListSelectionState extends AbstractSwingState implements ListS
      */
     public SwingListSelectionState(final JComboBox pComboBox, final int pIndex)
     {
+        this(pComboBox, pIndex, false);
+    }
+
+    /**
+     * Creates a new state, using the selection model of the handed table
+     * as its state source.
+     * If the selection is pIndex, then the state is true.
+     * @param pComboBox combobox we take the model from, must not be null
+     * @param pIndex user-provided index we check the selection against
+     * @param pReverseIndex flag if we should take the index as a reverse index
+     */
+    public SwingListSelectionState(final JComboBox pComboBox, final int pIndex, final boolean pReverseIndex)
+    {
         super();
         if (pComboBox == null)
         {
             throw new IllegalArgumentException("JComboBox must not be null");
         }
-        init(pComboBox, pIndex);
+        init(pComboBox, pIndex, pReverseIndex);
     }
+
+    /**
+     * Common init stuff of the constructors.
+     * @param pSelectionModel the selection we monitor, must not be null
+     * @param pTableModel the table model we monitor, must not be null
+     * @param pIndex index we check the selection against
+     * @param pReverseIndex flag if we should take the index as a reverse index
+     */
+    private void init(final ListSelectionModel pSelectionModel, final TableModel pTableModel, final int pIndex, final boolean pReverseIndex)
+    {
+        if (pTableModel == null)
+        {
+            throw new IllegalArgumentException("table model must not be null");
+        }
+        mReverseIndex= pReverseIndex;
+        mTableModel= pTableModel;
+        init(pSelectionModel, pIndex);
+        mTableModel.addTableModelListener(this);
+    }
+
+    /**
+     * Common init stuff of the constructors.
+     * @param pSelectionModel the selection we monitor, must not be null
+     * @param pListModel the list model we monitor, must not be null
+     * @param pIndex index we check the selection against
+     * @param pReverseIndex flag if we should take the index as a reverse index
+     */
+    private void init(final ListSelectionModel pSelectionModel, final ListModel pListModel, final int pIndex, final boolean pReverseIndex)
+    {
+        if (pListModel == null)
+        {
+            throw new IllegalArgumentException("list model must not be null");
+        }
+        mReverseIndex= pReverseIndex;
+        mListModel= pListModel;
+        init(pSelectionModel, pIndex);
+        mListModel.addListDataListener(this);
+    }
+
 
     /**
      * Common init stuff of the constructors.
@@ -155,10 +246,12 @@ public class SwingListSelectionState extends AbstractSwingState implements ListS
      * Common init stuff of the constructors.
      * @param pComboBox the combobox we monitor, must not be null
      * @param pIndex index we check the selection against
+     * @param pReverseIndex flag if we should take the index as a reverse index
      */
-    private void init(final JComboBox pComboBox, final int pIndex)
+    private void init(final JComboBox pComboBox, final int pIndex, final boolean pReverseIndex)
     {
         checkIndex(pIndex);
+        mReverseIndex      = pReverseIndex;
         mListIndex         = pIndex;
         mListSelectionModel= null;
         mComboBox          = pComboBox;
@@ -167,6 +260,7 @@ public class SwingListSelectionState extends AbstractSwingState implements ListS
         mIsEnabled= getInternalState();
 
         mComboBox.addActionListener(this);
+        mComboBox.getModel().addListDataListener(this);
     }
 
 
@@ -198,6 +292,7 @@ public class SwingListSelectionState extends AbstractSwingState implements ListS
      * Called whenever the value of the selection changes.
      * @param pEvent the event that characterizes the change.
      */
+    @Override
     public void valueChanged(final ListSelectionEvent pEvent)
     {
         // ignore intermediate events
@@ -209,10 +304,52 @@ public class SwingListSelectionState extends AbstractSwingState implements ListS
         checkStateChange();
     }
 
+
+    /**
+     * Called whenever our table model changes.
+     * @param pEvent the event that characterizes the change.
+     */
+    @Override
+    public void tableChanged(final TableModelEvent pEvent)
+    {
+        checkStateChange();
+    }
+
+    /**
+     * Called whenever our combo box or list data data changes.
+     * @param pEvent the event that characterizes the change.
+     */
+    @Override
+    public void intervalAdded(final ListDataEvent pEvent)
+    {
+        checkStateChange();
+    }
+
+    /**
+     * Called whenever our combo box or list data data changes.
+     * @param pEvent the event that characterizes the change.
+     */
+    @Override
+    public void intervalRemoved(final ListDataEvent pEvent)
+    {
+        checkStateChange();
+    }
+
+    /**
+     * Called whenever our combo box or list data data changes.
+     * @param pEvent the event that characterizes the change.
+     */
+    @Override
+    public void contentsChanged(final ListDataEvent pEvent)
+    {
+        checkStateChange();
+    }
+
     /**
      * Handler for combobox callbacks.
      * @param pEvent not used
      */
+    @Override
     public void actionPerformed(final ActionEvent pEvent)
     {
         checkStateChange();
@@ -222,30 +359,75 @@ public class SwingListSelectionState extends AbstractSwingState implements ListS
      * Check if mListIndex is selected, if mListIndex is NO_SELECTION, check if there is no selection.
      * @return the state, true if the user provided index is contained in the list/combobox selection
      */
+    @Override
     protected boolean getInternalState()
     {
         if (mListSelectionModel!=null)
         {
-            // we monitor a list
+            // we monitor a JTable or JList
             if ((mListIndex == NO_SELECTION) && mListSelectionModel.isSelectionEmpty())
             {
                 return true;
             }
             else
             {
-                return mListSelectionModel.isSelectedIndex(mListIndex);
+                int index= calcIndex();
+                return (index >= 0) && mListSelectionModel.isSelectedIndex(index);
             }
         }
         else
         {
-            // we monitor a combobox
-            return (mListIndex==mComboBox.getSelectedIndex());
+            // we monitor a JComboBox
+            if (mListIndex == NO_SELECTION)
+            {
+                return (NO_SELECTION==mComboBox.getSelectedIndex());
+            }
+            else
+            {
+                int index= calcIndex();
+                return (index >= 0) && (mComboBox.getSelectedIndex()==index);
+            }
+        }
+    }
+
+    /**
+     * Helper to calculate the index we want to check.
+     * @return the index, may be <0 if we have a reverse index.
+     */
+    private int calcIndex()
+    {
+        if (mReverseIndex)
+        {
+            int size;
+            if (mComboBox!=null)
+            {
+                size= mComboBox.getModel().getSize();
+            }
+            else if (mTableModel!=null)
+            {
+                size= mTableModel.getRowCount();
+            }
+            else if (mListModel!=null)
+            {
+                size= mListModel.getSize();
+            }
+            else
+            {
+                throw new IllegalStateException("could not calc size for reverse index");
+            }
+
+            return size-1-mListIndex;
+        }
+        else
+        {
+            return mListIndex;
         }
     }
 
     /**
      * Set the source of the state as the reason for a change.
      */
+    @Override
     protected void setReason()
     {
         mReason= mListSelectionModel;

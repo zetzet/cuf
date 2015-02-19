@@ -240,7 +240,28 @@ class StateHandlingBuilderDelegate implements SwingXMLBuilder.BuilderDelegate
         }
         else if ("listSelection".equals(type))
         {
-            Object ref= pBuilder.getComponentByAnyName(refId);
+            Object  ref         = pBuilder.getComponentByAnyName(refId);
+            int     index       = SwingListSelectionState.NO_SELECTION;
+            boolean reverseIndex= false;
+            String  refId2      = pElement.getAttributeValue(SwingXMLBuilder.REF2_ATTRIBUTE);
+            if (refId2!=null)
+            {
+                String stringIndex= refId2;
+                if (refId2.startsWith("r"))
+                {
+                    reverseIndex= true;
+                    stringIndex= refId2.substring(1);
+                }
+                try
+                {
+                    index= Integer.parseInt(stringIndex);
+                }
+                catch (NumberFormatException e)
+                {
+                    throw SwingXMLBuilder.createException("ref2 index ("+refId2+") is not an integer",
+                                                          pElement);
+                }
+            }
             if (ref==null)
             {
                 throw SwingXMLBuilder.createException("selected state ref ("+refId+") is not known",
@@ -248,15 +269,15 @@ class StateHandlingBuilderDelegate implements SwingXMLBuilder.BuilderDelegate
             }
             else if (ref instanceof JList)
             {
-                state= new SwingListSelectionState((JList)ref);
+                state= new SwingListSelectionState((JList)ref, index, reverseIndex);
             }
             else if (ref instanceof JTable)
             {
-                state= new SwingListSelectionState((JTable)ref);
+                state= new SwingListSelectionState((JTable)ref, index, reverseIndex);
             }
             else if (ref instanceof JComboBox)
             {
-                state= new SwingListSelectionState((JComboBox)ref);
+                state= new SwingListSelectionState((JComboBox)ref, index, reverseIndex);
             }
             else
             {
@@ -267,9 +288,10 @@ class StateHandlingBuilderDelegate implements SwingXMLBuilder.BuilderDelegate
         else if ("listFill".equals(type))
         {
             Object ref= pBuilder.getComponentByAnyName(refId);
+            int threshold = getThreshold(pElement);
             if (ref instanceof JList)
             {
-                state= new SwingListModelFillState((JList)ref);
+                state= new SwingListModelFillState((JList)ref, threshold);
             }
             else
             {
@@ -280,9 +302,10 @@ class StateHandlingBuilderDelegate implements SwingXMLBuilder.BuilderDelegate
         else if ("tableFill".equals(type))
         {
             Object ref= pBuilder.getComponentByAnyName(refId);
+            int threshold = getThreshold(pElement);
             if (ref instanceof JTable)
             {
-                state= new SwingTableModelFillState((JTable)ref);
+                state= new SwingTableModelFillState((JTable)ref, threshold);
             }
             else
             {
@@ -293,9 +316,10 @@ class StateHandlingBuilderDelegate implements SwingXMLBuilder.BuilderDelegate
         else if ("treeFill".equals(type))
         {
             Object ref= pBuilder.getComponentByAnyName(refId);
+            int threshold = getThreshold(pElement);
             if (ref instanceof JTree)
             {
-                state= new SwingTreeModelFillState((JTree)ref);
+                state= new SwingTreeModelFillState(((JTree)ref).getModel(), false, threshold);
             }
             else
             {
@@ -390,6 +414,30 @@ class StateHandlingBuilderDelegate implements SwingXMLBuilder.BuilderDelegate
         }
         state.setName(pId);
         return state;
+    }
+
+    /**
+     * Small helper to extract the threshold from the REF2 attribute.
+     * @param pElement the element we check, must not be null
+     * @return the threshold or 1 if no one is defined
+     */
+    private int getThreshold(Element pElement)
+    {
+        int threshold= 1;
+        String refId2 = pElement.getAttributeValue(SwingXMLBuilder.REF2_ATTRIBUTE);
+        if (refId2!=null)
+        {
+            try
+            {
+                threshold= Integer.parseInt(refId2);
+            }
+            catch (NumberFormatException e)
+            {
+                throw SwingXMLBuilder.createException("ref2 threshold ("+refId2+") is not an integer",
+                                                      pElement);
+            }
+        }
+        return threshold;
     }
 
     /**

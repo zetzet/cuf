@@ -90,6 +90,16 @@ public class SwingTreeModelFillState extends AbstractSwingState implements State
     }
 
     /**
+     * Sets the threshold we compare again.
+     * @param pThreshold threshold of items in the tree
+     */
+    public void setCompareContent(final int pThreshold)
+    {
+        mThreshold = pThreshold;
+        checkStateChange();
+    }
+
+    /**
      * Callback method for our tree model.
      * @param pEvent not used
      */
