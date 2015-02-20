@@ -1,10 +1,17 @@
 package net.sf.cuf.model;
 
+import java.io.ByteArrayInputStream;
+import java.io.ByteArrayOutputStream;
+import java.io.IOException;
+import java.io.ObjectInputStream;
+import java.io.ObjectOutputStream;
+import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
 import java.util.SortedSet;
+import java.util.TreeSet;
 
 import junit.framework.TestCase;
 
@@ -391,7 +398,7 @@ public class MultiSelectionInListTest extends TestCase
         // TODO
     }
     
-    /**
+	/**
      * checks if the given selection is empty
      * @param pMultiSIL the selection VM
      */
@@ -468,7 +475,64 @@ public class MultiSelectionInListTest extends TestCase
         assertSame( "list value 2 must be correct", pObj2, valueList.get(2));
     }
 
-    private static class NamedObject {
+    /**
+     * tests if the selected values and indexes can be serialized
+     */
+    public void testSerializationOfSelection()
+    {
+        ValueHolder baseListVM = new ValueHolder();
+        Object obj0 = new NamedObject("obj0");
+        Object obj1 = new NamedObject("obj1");
+        Object obj2 = new NamedObject("obj2");
+        List baseList = new ArrayList(Arrays.asList(obj0, obj1, obj2));
+        baseListVM.setValue(baseList);
+
+        MultiSelectionInList multiSIL = new MultiSelectionInList(baseListVM);
+        ((List) multiSIL.getSelectedValuesHolder().getValue()).add(obj0);
+        ((List) multiSIL.getSelectedValuesHolder().getValue()).add(obj1);
+        ((List) multiSIL.getSelectedValuesHolder().getValue()).add(obj2);
+
+        List serializedValues = (List) attemptSerializationAndCheck(multiSIL
+                .getSelectedValuesHolder().getValue());
+        assertEquals(Arrays.asList(obj0, obj1, obj2), serializedValues);
+        SortedSet serializedIndexes = (SortedSet) attemptSerializationAndCheck(multiSIL
+                .getSelectedIndexSetValueModel().getValue());
+        assertEquals(new TreeSet(Arrays.asList(0, 1, 2)), serializedIndexes);
+    }
+
+    /**
+     * serializes and deserializes the given object
+     * 
+     * @param pValue the object to test 
+     * @return the object after serialization and deserialization
+     */
+    private Object attemptSerializationAndCheck(Object pValue)
+    {
+        Object result;
+        try
+        {
+            ByteArrayOutputStream bOut = new ByteArrayOutputStream();
+            ObjectOutputStream oOut = new ObjectOutputStream(bOut);
+            oOut.writeObject(pValue);
+            oOut.close();
+            ByteArrayInputStream bIn = new ByteArrayInputStream(bOut.toByteArray());
+            ObjectInputStream oIn = new ObjectInputStream(bIn);
+            result = oIn.readObject();
+            oIn.close();
+        }
+        catch (ClassNotFoundException e)
+        {
+            throw new RuntimeException("Error in serialization: "+e,e);
+        }
+        catch (IOException e)
+        {
+            throw new RuntimeException("Error in serialization: "+e,e);
+        }
+        return result;
+    }
+
+    private static class NamedObject implements Serializable 
+    {
         private String mName;
         public NamedObject( final String pName)
         {

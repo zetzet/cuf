@@ -1,5 +1,6 @@
 package net.sf.cuf.model;
 
+import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Collections;
@@ -729,9 +730,12 @@ public class MultiSelectionInList extends AbstractValueModel
      * It checks that only values that are in our base list
      * can be added and that the index set is updated consistently.
      * Otherwise it delegates to the internally used list of selected values.
+     * Instances of this class serialize to an {@link ArrayList}.
      */
-    private class SelectedValuesListAdapter implements List
+    private class SelectedValuesListAdapter implements List, Serializable
     {
+
+        private static final long serialVersionUID = 1250229061027889954L;
 
         /**
          * Sets the selection to be exactly as the given values.
@@ -1198,6 +1202,15 @@ public class MultiSelectionInList extends AbstractValueModel
             return mSelectedValuesList.toString();
         }
         
+        /**
+         * Serialize as {@link ArrayList}
+         * @return the {@link ArrayList} to serialize
+         */
+        private Object writeReplace()
+        {
+            return new ArrayList(this);
+        }
+        
     }
     
     /**
@@ -1207,9 +1220,12 @@ public class MultiSelectionInList extends AbstractValueModel
      * It checks that only valid indexes can be added
      * and that the selected values list is updated consistently.
      * Otherwise it delegates to the internally used set of selected indexes.
+     * Instances of this class serialize to an {@link TreeSet}.
      */
-    private class SelectedIndexSetAdapter implements SortedSet
+    private class SelectedIndexSetAdapter implements SortedSet, Serializable
     {
+
+        private static final long serialVersionUID = 6728079508990733354L;
 
         /**
          * delegates to {@link MultiSelectionInList#mSelectedIndexSet}
@@ -1631,6 +1647,15 @@ public class MultiSelectionInList extends AbstractValueModel
         public String toString()
         {
             return mSelectedIndexSet.toString();
+        }
+        
+        /**
+         * Serialize as {@link TreeSet}
+         * @return the {@link TreeSet} to serialize
+         */
+        private Object writeReplace()
+        {
+            return new TreeSet(this);
         }
         
     }
