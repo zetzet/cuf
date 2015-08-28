@@ -25,15 +25,16 @@ import javax.swing.event.ChangeListener;
  * AspectAdapter maps (parts of) the same data, because those
  * two adapters won't notice each other changes.<br/>
  * @param <T> the type we contain as our value
+ * @param <S> the type the source is from
  */
-public class AspectAdapter<T> extends AbstractValueModel<T>
+public class AspectAdapter<T, S> extends AbstractValueModel<T>
         implements ValueModel<T>, ChangeListener, DelegateAccess, ExternalUpdate
 {
     /** The separator between attributes. */
     public static final String  SEPARATOR= ".";
 
     /** null or the trigger */
-    private ValueModel<? extends T> mTrigger;
+    private ValueModel<? extends S> mTrigger;
     /** null or mTrigger if the trigger supports an external update propagation */
     private ExternalUpdate      mTriggerUpdate;
     /** null or our source */
@@ -41,7 +42,7 @@ public class AspectAdapter<T> extends AbstractValueModel<T>
     /** the aspect the adapter was initialized with, never null */
     private String              mAspectName;
     /** our (base) source class (or interface), may be null */
-    private Class<T>            mSourceClass;
+    private Class<S>            mSourceClass;
     /** our strategy to get/set the values */
     private AspectAccessAdapter mAccessAdapter;
 
@@ -59,11 +60,11 @@ public class AspectAdapter<T> extends AbstractValueModel<T>
      * @param pAspectName string describing the attributes (seperated by SEPARATOR) to our aspect
      * @return a new or shared aspect adapter
      */
-    public static AspectAdapter<?> getShared(final ValueModel<?> pTrigger, final String pAspectName)
+    public static AspectAdapter<?,?> getShared(final ValueModel<?> pTrigger, final String pAspectName)
     {
         if (pTrigger==null)
             throw new IllegalArgumentException("trigger must not be null");
-        AspectAdapter<?> back= null;
+        AspectAdapter<?,?> back= null;
 
         // search existing one
         if (pTrigger instanceof AbstractValueModel)
@@ -74,7 +75,7 @@ public class AspectAdapter<T> extends AbstractValueModel<T>
             {
                 if (dependent instanceof AspectAdapter)
                 {
-                    AspectAdapter<?> aspectAdapter= (AspectAdapter<?>)dependent;
+                    AspectAdapter<?,?> aspectAdapter= (AspectAdapter<?,?>)dependent;
                     if (aspectAdapter.getAspectName().equals(pAspectName))
                     {
                         back= aspectAdapter;
@@ -100,7 +101,7 @@ public class AspectAdapter<T> extends AbstractValueModel<T>
      * @throws IllegalArgumentException if pTrigger is null
      *         or pAspectName doesn't map to valid methods
      */
-    public AspectAdapter(final ValueModel<T> pTrigger, final String pAspectName)
+    public AspectAdapter(final ValueModel<S> pTrigger, final String pAspectName)
     {
         this(pTrigger, pAspectName, GET, SET);
     }
@@ -115,14 +116,14 @@ public class AspectAdapter<T> extends AbstractValueModel<T>
      * @throws IllegalArgumentException if pTrigger is null
      *         or pAspectName doesn't map to valid methods
      */
-    public AspectAdapter(final ValueModel<T> pTrigger, final String pAspectName, final String pGetterPrefix, final String pSetterPrefix)
+    public AspectAdapter(final ValueModel<S> pTrigger, final String pAspectName, final String pGetterPrefix, final String pSetterPrefix)
     {
         super();
         if (pTrigger==null)
             throw new IllegalArgumentException("trigger must not be null");
-        T source= pTrigger.getValue();
+        S source= pTrigger.getValue();
 
-        init(source, (source==null)? null : (Class<T>)source.getClass(), null, pTrigger, pAspectName, pGetterPrefix, pSetterPrefix);
+        init(source, (source==null)? null : (Class<S>)source.getClass(), null, pTrigger, pAspectName, pGetterPrefix, pSetterPrefix);
     }
 
     /**
@@ -135,7 +136,7 @@ public class AspectAdapter<T> extends AbstractValueModel<T>
      * @throws IllegalArgumentException if pTrigger is null
      *         or pAspectName doesn't map to valid methods
      */
-    public AspectAdapter(final ValueModel<T> pTrigger, final Class<T> pSourceClass, final String pAspectName)
+    public AspectAdapter(final ValueModel<S> pTrigger, final Class<S> pSourceClass, final String pAspectName)
     {
         this(pTrigger, pSourceClass, null, pAspectName, GET, SET);
     }
@@ -152,7 +153,7 @@ public class AspectAdapter<T> extends AbstractValueModel<T>
      * @throws IllegalArgumentException if pTrigger is null
      *         or pAspectName doesn't map to valid methods
      */
-    public AspectAdapter(final ValueModel<T> pTrigger, final Class<T> pSourceClass, final String pAspectName, final String pGetterPrefix, final String pSetterPrefix)
+    public AspectAdapter(final ValueModel<S> pTrigger, final Class<S> pSourceClass, final String pAspectName, final String pGetterPrefix, final String pSetterPrefix)
     {
         this(pTrigger, pSourceClass, null, pAspectName, pGetterPrefix, pSetterPrefix);
     }
@@ -168,7 +169,7 @@ public class AspectAdapter<T> extends AbstractValueModel<T>
      * @throws IllegalArgumentException if pTrigger is null
      *         or pAspectName doesn't map to valid methods
      */
-    public AspectAdapter(final ValueModel<T> pTrigger, final Class<T> pSourceClass,
+    public AspectAdapter(final ValueModel<S> pTrigger, final Class<S> pSourceClass,
                          final AspectAccessAdapter pAccessAdapter,
                          final String pAspectName)
     {
@@ -188,7 +189,7 @@ public class AspectAdapter<T> extends AbstractValueModel<T>
      * @throws IllegalArgumentException if pTrigger is null
      *         or pAspectName doesn't map to valid methods
      */
-    public AspectAdapter(final ValueModel<T> pTrigger, final Class<T> pSourceClass,
+    public AspectAdapter(final ValueModel<S> pTrigger, final Class<S> pSourceClass,
                          final AspectAccessAdapter pAccessAdapter,
                          final String pAspectName, final String pGetterPrefix, final String pSetterPrefix)
     {
@@ -207,13 +208,13 @@ public class AspectAdapter<T> extends AbstractValueModel<T>
      * @throws IllegalArgumentException if pSource or pAspectName is null
      *         or pAspectName doesn't map to valid methods
      */
-    public AspectAdapter(final T pSource, final String pAspectName)
+    public AspectAdapter(final S pSource, final String pAspectName)
     {
         super();
         if (pSource==null)
             throw new IllegalArgumentException("source must not be null");
 
-        init(pSource, (Class<T>)pSource.getClass(), null, null, pAspectName, GET, SET);
+        init(pSource, (Class<S>)pSource.getClass(), null, null, pAspectName, GET, SET);
     }
 
     /**
@@ -226,13 +227,13 @@ public class AspectAdapter<T> extends AbstractValueModel<T>
      * @throws IllegalArgumentException if pSource or pAspectName is null
      *         or pAspectName doesn't map to valid methods
      */
-    public AspectAdapter(final T pSource, final String pAspectName, final String pGetterPrefix, final String pSetterPrefix)
+    public AspectAdapter(final S pSource, final String pAspectName, final String pGetterPrefix, final String pSetterPrefix)
     {
         super();
         if (pSource==null)
             throw new IllegalArgumentException("source must not be null");
 
-        init(pSource, (Class<T>)pSource.getClass(), null, null, pAspectName, pGetterPrefix, pSetterPrefix);
+        init(pSource, (Class<S>)pSource.getClass(), null, null, pAspectName, pGetterPrefix, pSetterPrefix);
     }
 
     /**
@@ -245,9 +246,9 @@ public class AspectAdapter<T> extends AbstractValueModel<T>
      * @param pGetterPrefix     the prefix we use for the "getter", must not be null nor empty
      * @param pSetterPrefix     the prefix we use for the "getter", must not be null nor empty nor the getter prefix
      */
-    private void init(final Object pSource, final Class<T> pSourceClass,
+    private void init(final Object pSource, final Class<S> pSourceClass,
                       final AspectAccessAdapter pAccessAdapter,
-                      final ValueModel<? extends T> pTrigger, final String pAspectName,
+                      final ValueModel<? extends S> pTrigger, final String pAspectName,
                       final String pGetterPrefix, final String pSetterPrefix)
     {
         if ((pAspectName==null) || (pAspectName.length()==0))
@@ -325,7 +326,7 @@ public class AspectAdapter<T> extends AbstractValueModel<T>
      * Returns null or the trigger ValueModel of this aspect adapter.
      * @return null or a ValueModel
      */
-    public ValueModel<? extends T> getTrigger()
+    public ValueModel<? extends S> getTrigger()
     {
         return mTrigger;
     }

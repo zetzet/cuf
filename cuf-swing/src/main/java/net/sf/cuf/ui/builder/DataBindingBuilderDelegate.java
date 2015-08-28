@@ -263,7 +263,7 @@ class DataBindingBuilderDelegate implements SwingXMLBuilder.BuilderDelegate
     {
         if (pId==null)
             throw SwingXMLBuilder.createException("id of "+pElement.getName()+" must not be null", pElement);
-        AspectAdapter<?> aspectAdapter;
+        AspectAdapter<?,?> aspectAdapter;
 
         // get needed attributes
         String  triggerId       = pElement.getAttributeValue(SwingXMLBuilder.TRIGGER_ATTRIBUTE);
