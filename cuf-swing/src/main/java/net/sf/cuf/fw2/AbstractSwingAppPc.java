@@ -1,18 +1,11 @@
 package net.sf.cuf.fw2;
 
-import java.awt.Component;
-import java.awt.Cursor;
-import java.awt.event.FocusEvent;
-import java.awt.event.FocusListener;
-import java.awt.event.KeyEvent;
-import java.awt.event.MouseAdapter;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.Iterator;
-import java.util.List;
-import java.util.Map;
+import net.sf.cuf.appevent.AppEvent;
+import net.sf.cuf.appevent.AppEventSupport;
+import net.sf.cuf.appevent.AppEventUtil;
+import net.sf.cuf.appevent.BindEvent;
+import net.sf.cuf.fw.Dc;
 
-import javax.swing.InputVerifier;
 import javax.swing.JComponent;
 import javax.swing.JDialog;
 import javax.swing.JFrame;
@@ -21,13 +14,12 @@ import javax.swing.JMenu;
 import javax.swing.JMenuBar;
 import javax.swing.JMenuItem;
 import javax.swing.JToolBar;
-import javax.swing.SwingUtilities;
-
-import net.sf.cuf.appevent.AppEvent;
-import net.sf.cuf.appevent.AppEventSupport;
-import net.sf.cuf.appevent.AppEventUtil;
-import net.sf.cuf.appevent.BindEvent;
-import net.sf.cuf.fw.Dc;
+import java.awt.Component;
+import java.awt.Cursor;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
 
 /**
  * The AbstractSwingAppPc implements the common stuff of the AppPc interface.
@@ -64,7 +56,7 @@ public abstract class AbstractSwingAppPc implements AppPc
     /** Maps between a menu name (this is the component name, not the displayed text!)
      * and the actual menu.
      * key: hierarchical menu name as String, value: MenuElement object */
-    protected Map<String,JMenuItem> mMenuMap= new HashMap<String,JMenuItem>();
+    protected Map<String,JMenuItem> mMenuMap= new HashMap<>();
 
     /** Null or the JFrame/JDialog container to manage for block/unblock events
      * (must be set by the derived class). */
@@ -131,10 +123,9 @@ public abstract class AbstractSwingAppPc implements AppPc
          */
         if (mToolBar!=null)
         {
-            List toolBarButtons= pEvent.getToolBarButtons();
-            for (int i= 0, n= toolBarButtons.size(); i < n; i++)
+            List<Component> toolBarButtons= pEvent.getToolBarButtons();
+            for (Component component : toolBarButtons)
             {
-                Component  component= (Component) toolBarButtons.get(i);
                 if (delete)
                 {
                     mToolBar.remove(component);
@@ -159,27 +150,20 @@ public abstract class AbstractSwingAppPc implements AppPc
          */
         if (mMenuBar!=null)
         {
-            Map insertionMap = pEvent.getMenuInsertionIndeces();
+            Map<String, Integer> insertionMap = pEvent.getMenuInsertionIndeces();
 
             // loop over all menus to be added/removed
-            Iterator it = pEvent.getMenus().entrySet().iterator();
-            while (it.hasNext())
+            for (Map.Entry<String, Object> entry : pEvent.getMenus().entrySet())
             {
-                Map.Entry entry = (Map.Entry) it.next();
-                Object    key   = entry.getKey();
-                Object    value = entry.getValue();
+                String fullParentMenuName = entry.getKey();
+                Object value              = entry.getValue();
 
-                // check key/value
-                if (!(key instanceof String))
-                {
-                    throw new IllegalArgumentException("menuItem key is not a string but "+ key);
-                }
+                // check value
                 if (!((value instanceof List) || (value instanceof JMenuItem)))
                 {
                     throw new IllegalArgumentException("menuItem value is not a List/JMenuItem but "
-                                                       + value+", the key was "+key);
+                                                       + value + ", the key was " + fullParentMenuName);
                 }
-                String fullParentMenuName= (String)key;
                 if (!fullParentMenuName.startsWith(SEPARATOR))
                 {
                     throw new IllegalArgumentException("menuItem name must start with a "
@@ -190,38 +174,36 @@ public abstract class AbstractSwingAppPc implements AppPc
                 List<JMenuItem> menuItems;
                 if (value instanceof JMenuItem)
                 {
-                    menuItems= new ArrayList<JMenuItem>(1);
-                    menuItems.add((JMenuItem)value);
+                    menuItems = new ArrayList<>(1);
+                    menuItems.add((JMenuItem) value);
                 }
                 else
                 {
-                    menuItems= (List<JMenuItem>)value;
+                    menuItems = (List<JMenuItem>) value;
                 }
 
                 // iterate over all items to be added/removed
-                for (int i = 0, n = menuItems.size(); i < n; i++)
+                for (final JMenuItem menuItem : menuItems)
                 {
-                    JMenuItem menuItem = menuItems.get(i);
-
                     // search our parent menuItem
                     if (!mMenuMap.containsKey(fullParentMenuName) &&
-                        !fullParentMenuName.equals(SEPARATOR)        )
+                        !fullParentMenuName.equals(SEPARATOR))
                     {
                         throw new IllegalArgumentException(
                                 "could not add/delete menuItem for parent " + fullParentMenuName);
                     }
 
                     // update our menuItem map if we add a named menu
-                    if ((menuItem instanceof JMenu) && (menuItem.getName()!=null))
+                    if ((menuItem instanceof JMenu) && (menuItem.getName() != null))
                     {
                         String menuName;
                         if (fullParentMenuName.endsWith(SEPARATOR))
                         {
-                            menuName= fullParentMenuName + menuItem.getName();
+                            menuName = fullParentMenuName + menuItem.getName();
                         }
                         else
                         {
-                            menuName= fullParentMenuName + SEPARATOR + menuItem.getName();
+                            menuName = fullParentMenuName + SEPARATOR + menuItem.getName();
                         }
                         if (delete)
                         {
@@ -229,7 +211,7 @@ public abstract class AbstractSwingAppPc implements AppPc
                         }
                         else
                         {
-                            if (mMenuMap.containsKey( menuName))
+                            if (mMenuMap.containsKey(menuName))
                             {
                                 // the menu to add is already known - we ignore the add request.
                                 // At some later point in time we could try an intelligent merge between
@@ -251,21 +233,21 @@ public abstract class AbstractSwingAppPc implements AppPc
                         }
                         else
                         {
-                            int index= 0;
+                            int index = 0;
                             if (insertionMap.containsKey(fullParentMenuName))
                             {
-                                index= ((Integer)insertionMap.get(fullParentMenuName)).intValue();
+                                index = insertionMap.get(fullParentMenuName);
                             }
-                            if (index>0)
+                            if (index > 0)
                             {
                                 // adjust the logical to the real index
                                 index--;
                                 mMenuBar.add(menuItem, index);
                             }
-                            else if (index<0)
+                            else if (index < 0)
                             {
                                 // adjust the logical to the real index
-                                index= mMenuBar.getComponentCount()+index+1;
+                                index = mMenuBar.getComponentCount() + index + 1;
                                 mMenuBar.add(menuItem, index);
                             }
                             else
@@ -285,21 +267,21 @@ public abstract class AbstractSwingAppPc implements AppPc
                         }
                         else
                         {
-                            int index= 0;
+                            int index = 0;
                             if (insertionMap.containsKey(fullParentMenuName))
                             {
-                                index= ((Integer)insertionMap.get(fullParentMenuName)).intValue();
+                                index = insertionMap.get(fullParentMenuName);
                             }
-                            if (index>0)
+                            if (index > 0)
                             {
                                 // adjust the logical to the real index
                                 index--;
                                 parentMenu.add(menuItem, index);
                             }
-                            else if (index<0)
+                            else if (index < 0)
                             {
                                 // adjust the logical to the real index
-                                index= parentMenu.getComponentCount()+index+1;
+                                index = parentMenu.getItemCount() + index + 1;
                                 parentMenu.add(menuItem, index);
                             }
                             else
