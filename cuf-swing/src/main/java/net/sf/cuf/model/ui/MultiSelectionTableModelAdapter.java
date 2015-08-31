@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Comparator;
 import java.util.Date;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 
@@ -438,7 +439,9 @@ public class MultiSelectionTableModelAdapter implements TableModel, ListSelectio
         mInSelectionChange= true;
         try
         {
-            Set selectionIndexSet = (Set) mMultiSelectionInList.getSelectedIndexSetValueModel().getValue();
+            // copy the current selection
+            Set<Integer> selectionIndexSet = new HashSet<>((Set<Integer>) mMultiSelectionInList.getSelectedIndexSetValueModel().getValue());
+
             // try to determine the range to check
             int fromViewIndex = Math.max( 0, pEvent.getFirstIndex());
             int toViewIndex = Math.min( mTable.getRowCount()-1, pEvent.getLastIndex());
@@ -456,16 +459,18 @@ public class MultiSelectionTableModelAdapter implements TableModel, ListSelectio
             {
                 boolean selected = mTable.isRowSelected( checkIndex);
                 int modelIndex = mIndexConverter.convert2ModelIndex( checkIndex);
-                Integer index = modelIndex;
                 if (selected)
                 {
-                    selectionIndexSet.add( index);
+                    selectionIndexSet.add( modelIndex);
                 }
                 else
                 {
-                    selectionIndexSet.remove( index);
+                    selectionIndexSet.remove( modelIndex);
                 }
             }
+
+            // now update in one call
+            mMultiSelectionInList.setSelectedIndexes(selectionIndexSet);
         }
         finally
         {
