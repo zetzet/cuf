@@ -1003,6 +1003,7 @@
     <file url="file://$PROJECT_DIR$/cuf-swing/src/main/resources/xml2swing-1.7.dtd" charset="ISO-8859-1" />
     <file url="file://$PROJECT_DIR$/cuf-swing/src/main/resources/xml2swing-1.8.dtd" charset="ISO-8859-1" />
     <file url="file://$PROJECT_DIR$/cuf-swing/src/main/resources/xml2swing-1.9.dtd" charset="ISO-8859-1" />
+    <file url="file://$PROJECT_DIR$/cuf-swing/src/main/resources/xml2swing-2.0.dtd" charset="ISO-8859-1" />
   </component>
   <component name="EntryPointsManager">
     <entry_points version="2.0" />

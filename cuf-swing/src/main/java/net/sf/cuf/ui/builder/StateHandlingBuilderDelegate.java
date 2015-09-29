@@ -1,5 +1,6 @@
 package net.sf.cuf.ui.builder;
 
+import net.sf.cuf.model.state.MinMaxState;
 import org.jdom2.Element;
 
 import java.util.List;
@@ -68,26 +69,23 @@ class StateHandlingBuilderDelegate implements SwingXMLBuilder.BuilderDelegate
             String id = element.getAttributeValue(SwingXMLBuilder.ID_ATTRIBUTE);
 
             // <!ELEMENT statehandling (state|expression|stateAdapter|setstate)*>
-            if (objectType.equals(SwingXMLBuilder.STATE_ELEMENT))
+            switch (objectType)
             {
-                object = createState(element, id, pBuilder);
-            }
-            else if (objectType.equals(SwingXMLBuilder.EXPRESSION_ELEMENT))
-            {
-                object = createStateExpression(element, id, pBuilder);
-            }
-            else if (objectType.equals(SwingXMLBuilder.STATEADAPTER_ELEMENT))
-            {
-                object = createStateAdapter(element, id, pBuilder);
-            }
-            else if (objectType.equals(SwingXMLBuilder.SETSTATE_ELEMENT))
-            {
-                setState(element, id, pBuilder);
-            }
-            else
-            {
-                throw SwingXMLBuilder.createException("unknown state handling " + objectType,
-                                                      element);
+                case SwingXMLBuilder.STATE_ELEMENT:
+                    object = createState(element, id, pBuilder);
+                    break;
+                case SwingXMLBuilder.EXPRESSION_ELEMENT:
+                    object = createStateExpression(element, id, pBuilder);
+                    break;
+                case SwingXMLBuilder.STATEADAPTER_ELEMENT:
+                    object = createStateAdapter(element, id, pBuilder);
+                    break;
+                case SwingXMLBuilder.SETSTATE_ELEMENT:
+                    setState(element, id, pBuilder);
+                    break;
+                default:
+                    throw SwingXMLBuilder.createException("unknown state handling " + objectType,
+                                                          element);
             }
 
             // put it in our builder's map
@@ -392,20 +390,59 @@ class StateHandlingBuilderDelegate implements SwingXMLBuilder.BuilderDelegate
             {
                 state = new EqualsState( (ValueModel<?>)ref, value);
             }
-        } else if ("regexp".equals(type))
+        }
+        else if ("regexp".equals(type))
         {
             Object ref    = pBuilder.getNonVisualObject(refId);
             String value  = pElement.getAttributeValue(SwingXMLBuilder.VALUE_ATTRIBUTE);
             if (!(ref instanceof ValueModel))
             {
                 throw SwingXMLBuilder.createException("selected state ref ("+refId+") is not a ValueModel",
-                                                                  pElement);
+                                                      pElement);
             }
             if (value==null)
             {
                 throw SwingXMLBuilder.createException("selected state value must not be null", pElement);
             }
             state = new RegExpState( (ValueModel<?>)ref, value);
+        }
+        else if ("minmax".equals(type))
+        {
+            Object ref     = pBuilder.getNonVisualObject(refId);
+            String minValue= pElement.getAttributeValue(SwingXMLBuilder.MIN_ATTRIBUTE);
+            String maxValue= pElement.getAttributeValue(SwingXMLBuilder.MAX_ATTRIBUTE);
+            String inverted= pElement.getAttributeValue(SwingXMLBuilder.INVERT_ATTRIBUTE);
+            if (!(ref instanceof ValueModel))
+            {
+                throw SwingXMLBuilder.createException("selected state ref ("+refId+") is not a ValueModel",
+                                                      pElement);
+            }
+            if (minValue==null && maxValue==null)
+            {
+                throw SwingXMLBuilder.createException("either min or max must be set", pElement);
+            }
+            Integer minIntValue;
+            try
+            {
+                minIntValue= (minValue!=null?Integer.parseInt(minValue):null);
+            }
+            catch (NumberFormatException e)
+            {
+                throw SwingXMLBuilder.createException("min value ("+minValue+") is not an integer",
+                                                      pElement);
+            }
+            Integer maxIntValue;
+            try
+            {
+                maxIntValue= (maxValue!=null?Integer.parseInt(maxValue):null);
+            }
+            catch (NumberFormatException e)
+            {
+                throw SwingXMLBuilder.createException("max value ("+maxValue+") is not an integer",
+                                                      pElement);
+            }
+
+            state = new MinMaxState( (ValueModel<?>)ref, minIntValue, maxIntValue, Boolean.valueOf(inverted));
         }
 
         if (state==null)

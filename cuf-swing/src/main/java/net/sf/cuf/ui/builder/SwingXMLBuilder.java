@@ -111,6 +111,10 @@ public class SwingXMLBuilder
     public static final String SYSTEM_ID_1_9         = "http://www.sdm.com/dtd/xml2swing-1.9.dtd";
     /** file where expect the DTD for version 1.9 */
     private static final String SYSTEM_ID_1_9_FILE   = "xml2swing-1.9.dtd";
+    /** our DTD SYSTEM ID for version 2.0 */
+    public static final String SYSTEM_ID_2_0         = "http://www.sdm.com/dtd/xml2swing-2.0.dtd";
+    /** file where expect the DTD for version 2.0 */
+    private static final String SYSTEM_ID_2_0_FILE   = "xml2swing-2.0.dtd";
 
     /** flag if we validate XML input (false: no validation, faster!) */
     private static final      boolean XML_VALIDATE   = true;
@@ -244,6 +248,8 @@ public class SwingXMLBuilder
     public static final String REF_ATTRIBUTE         = "ref";
     public static final String REF2_ATTRIBUTE        = "ref2";
     public static final String ID_ATTRIBUTE          = "id";
+    public static final String MIN_ATTRIBUTE         = "min";
+    public static final String MAX_ATTRIBUTE         = "max";
     public static final String ACTIONREF_ATTRIBUTE   = "actionref";
     public static final String CLOSEACTION_ATTRIBUTE = "closeAction";
     public static final String ESCAPEACTION_ATTRIBUTE= "escapeAction";
@@ -1199,29 +1205,22 @@ public class SwingXMLBuilder
          */
         public InputSource resolveEntity (final String pPublicId, final String pSystemId)
         {
-            if (pSystemId.equals(SYSTEM_ID_1_9))
+            switch (pSystemId)
             {
-                return loadDtd(SYSTEM_ID_1_9_FILE);
-            }
-            else if (pSystemId.equals(SYSTEM_ID_1_8))
-            {
-                return loadDtd(SYSTEM_ID_1_8_FILE);
-            }
-            else if (pSystemId.equals(SYSTEM_ID_1_7))
-            {
-                return loadDtd(SYSTEM_ID_1_7_FILE);
-            }
-            else if (pSystemId.equals(SYSTEM_ID_1_6))
-            {
-                return loadDtd(SYSTEM_ID_1_6_FILE);
-            }
-            else if (pSystemId.equals(SYSTEM_ID_1_5))
-            {
-                return loadDtd(SYSTEM_ID_1_5_FILE);
-            }
-            else if (pSystemId.equals(SYSTEM_ID_1_4))
-            {
-                return loadDtd(SYSTEM_ID_1_4_FILE);
+                case SYSTEM_ID_2_0:
+                    return loadDtd(SYSTEM_ID_2_0_FILE);
+                case SYSTEM_ID_1_9:
+                    return loadDtd(SYSTEM_ID_1_9_FILE);
+                case SYSTEM_ID_1_8:
+                    return loadDtd(SYSTEM_ID_1_8_FILE);
+                case SYSTEM_ID_1_7:
+                    return loadDtd(SYSTEM_ID_1_7_FILE);
+                case SYSTEM_ID_1_6:
+                    return loadDtd(SYSTEM_ID_1_6_FILE);
+                case SYSTEM_ID_1_5:
+                    return loadDtd(SYSTEM_ID_1_5_FILE);
+                case SYSTEM_ID_1_4:
+                    return loadDtd(SYSTEM_ID_1_4_FILE);
             }
 
             // if not one of our special SYSTEMID's, use the default behaviour
@@ -1253,25 +1252,25 @@ public class SwingXMLBuilder
      * Helper interface that classes can implement to signal that the
      * SwingXMLBuilder that created objects of that class will set a back link.
      */
-    public static interface Backlink
+    public interface Backlink
     {
         /**
          * Callback method for the Builder.
          * @param pBuilder the builder that created that object
          */
-        public void setSwingXMLBuilder(SwingXMLBuilder pBuilder);
+        void setSwingXMLBuilder(SwingXMLBuilder pBuilder);
     }
 
     /**
      * Helper interface that delegate builder classes must implement.
      */
-    public static interface BuilderDelegate
+    public interface BuilderDelegate
     {
         /**
          * Build the specific part of the delegate.
          * @param pBuilder the builder that controls the creation process
          * @param pElement the JDOM element the delegate should handle
          */
-        public void build(SwingXMLBuilder pBuilder, Element pElement);
+        void build(SwingXMLBuilder pBuilder, Element pElement);
     }
 }
