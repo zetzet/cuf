@@ -308,6 +308,7 @@ public class SwingXMLBuilder
     public static final String KEYS_ATTRIBUTE        = "keys";
     public static final String UNSELECTED_ATTRIBUTE  = "unselected";
     public static final String IMPORTNAMES_ATTRIBUTE = "importNames";
+    public static final String EXT_UPD_REF_ATTRIBUTE = "extUpdRef";
 
     // to make the handling of jgoodies form builders easy, we store the
     // builder in the properties of the component it operates on
@@ -424,7 +425,7 @@ public class SwingXMLBuilder
         {
             mSwingDecoratorCreated = true;
             // look for ResourceBundles with the right id
-            List<ResourceBundle> rbs = new ArrayList<ResourceBundle>();
+            List<ResourceBundle> rbs = new ArrayList<>();
             for (final Object o : getNameToNonVisual().keySet())
             {
                 String name = (String) o;
@@ -487,10 +488,10 @@ public class SwingXMLBuilder
             pLocale = Locale.getDefault();
         }
 
-        mNameToVisual     = new HashMap<String, Component>();
-        mShortNameToVisual= new HashMap<String, Component>();
-        mVisualToName     = new HashMap<Component, String>();
-        mNameToNonVisual  = new HashMap<String, Object>();
+        mNameToVisual     = new HashMap<>();
+        mShortNameToVisual= new HashMap<>();
+        mVisualToName     = new HashMap<>();
+        mNameToNonVisual  = new HashMap<>();
         mIconCache        = new IconCache();
         mLocale           = pLocale;
     }
@@ -895,7 +896,7 @@ public class SwingXMLBuilder
         {
             // the following code does the ".." resolving
             StringTokenizer tokenizer = new StringTokenizer(pName, SEPARATOR);
-            List<String>    list      = new ArrayList<String>(tokenizer.countTokens());
+            List<String>    list      = new ArrayList<>(tokenizer.countTokens());
             int             stackCount= 0;
             while (tokenizer.hasMoreTokens())
             {
@@ -1058,7 +1059,7 @@ public class SwingXMLBuilder
         if (pElement!=null)
         {
             // handle pElement
-            List<Parent> elementBacktrace= new ArrayList<Parent>();
+            List<Parent> elementBacktrace= new ArrayList<>();
             Parent       current         = pElement;
             do
             {

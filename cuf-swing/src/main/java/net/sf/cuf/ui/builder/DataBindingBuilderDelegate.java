@@ -15,6 +15,7 @@ import javax.swing.JList;
 import javax.swing.JTable;
 import javax.swing.text.JTextComponent;
 
+import net.sf.cuf.model.ExternalUpdate;
 import net.sf.cuf.model.ui.FilteringListModelAdapter;
 import org.jdom2.Element;
 
@@ -188,6 +189,7 @@ class DataBindingBuilderDelegate implements SwingXMLBuilder.BuilderDelegate
                 throw SwingXMLBuilder.createException("unknown data binding " + objectType,
                                                       element);
             }
+
             // put it in our builder's map
             if ((id != null) && (object != null))
             {
@@ -204,8 +206,20 @@ class DataBindingBuilderDelegate implements SwingXMLBuilder.BuilderDelegate
                     pBuilder.getNameToNonVisual().put(id, object);
                 }
             }
-        }
 
+            // check if we should connect the value model to another
+            String externalUpdateRef = element.getAttributeValue(SwingXMLBuilder.EXT_UPD_REF_ATTRIBUTE);
+            if (externalUpdateRef!=null && object instanceof ValueModel)
+            {
+                Object externalUpdateVM = pBuilder.getNameToNonVisual().get(externalUpdateRef);
+                if (!(externalUpdateVM instanceof ExternalUpdate))
+                {
+                    throw SwingXMLBuilder.createException("external update ref with id " + externalUpdateRef + " supports no external update", element);
+                }
+
+                ((ValueModel<?>) object).addChangeListener(new ExternalUpdateAdapter((ExternalUpdate)externalUpdateVM));
+            }
+        }
     }
 
     /**

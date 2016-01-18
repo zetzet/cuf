@@ -6,9 +6,9 @@ package net.sf.cuf.csvviewfx;
 public class Version
 {
     /** version string. */
-    public static String VERSION= "2.0.5";
+    public static String VERSION= "2.0.6";
     /** build date. */
-    public static String DATE   = "20150929-1420";
+    public static String DATE   = "2016-01-18T15:08:42Z";
 
     /**
      * We provide only constants.

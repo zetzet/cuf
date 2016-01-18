@@ -11,7 +11,7 @@
 <!ELEMENT xml2swing (nonvisual?,visual?,connect?,databinding?,statehandling?)>
 
 <!--
-    A) nonvisual stuff (object's, resource bundle's and action's)
+    A) non visual stuff (object's, resource bundle's and action's)
   -->
 <!ELEMENT nonvisual (object|resource|action)*>
 <!ELEMENT object    EMPTY>
@@ -36,7 +36,7 @@
 <!ELEMENT frame         (dialog|panel|any|button|label|togglebutton|checkbox|textfield|passwordfield|textarea|combobox|slider|splitpane|scrollpane|list|table|tree|separator|separatorpanel|menubar|toolbar|title|icon|layoutmanager|minsize|maxsize|prefsize)*>
 <!ELEMENT dialog        (panel|any|button|label|togglebutton|checkbox|textfield|passwordfield|textarea|combobox|slider|splitpane|scrollpane|list|table|tree|separator|separatorpanel|title|layoutmanager|minsize|maxsize|prefsize)*>
 <!ELEMENT panel         (panel|any|button|label|radiobutton|togglebutton|checkbox|textfield|passwordfield|textarea|combobox|slider|splitpane|scrollpane|tabbedpane|list|table|tree|separator|separatorpanel|title|tooltip|layoutmanager|builder|constraint|border|property|shortcut|minsize|maxsize|prefsize)*>
-<!ELEMENT any           ANY> <!-- decorations that fit due to inheritence are applied-->
+<!ELEMENT any           ANY> <!-- decorations that fit due to inheritance are applied-->
 <!ELEMENT button        (text|property|title|mnemonic|tooltip|icon|constraint|border|minsize|maxsize|prefsize)*>
 <!ELEMENT label         (text|property|title|mnemonic|tooltip|icon|constraint|border|minsize|maxsize|prefsize)*>
 <!ELEMENT radiobutton   (text|property|title|mnemonic|tooltip|icon|constraint|border|minsize|maxsize|prefsize)*>
@@ -307,43 +307,55 @@
 <!ELEMENT tooltipadapter    EMPTY>
 <!ELEMENT labeladapter      EMPTY>
 <!ELEMENT lovadapter        EMPTY>
-<!ATTLIST valueholder       id          CDATA   #REQUIRED>
+<!ATTLIST valueholder       id          CDATA   #REQUIRED
+                            extUpdRef   CDATA   #IMPLIED>
 <!ATTLIST bufferedholder    id          CDATA   #REQUIRED
                             subject     CDATA   #REQUIRED
                             trigger     CDATA   #REQUIRED
-                            deepcopy    CDATA   #IMPLIED>
+                            deepcopy    CDATA   #IMPLIED
+                            extUpdRef   CDATA   #IMPLIED>
 <!ATTLIST aspectadapter     id          CDATA   #REQUIRED
                             trigger     CDATA   #REQUIRED
                             class       CDATA   #IMPLIED
                             setprefix   CDATA   #IMPLIED
                             getprefix   CDATA   #IMPLIED
-                            access      CDATA   #REQUIRED>
+                            access      CDATA   #REQUIRED
+                            extUpdRef   CDATA   #IMPLIED>
 <!ATTLIST propertiesadapter id          CDATA   #REQUIRED
                             ref         CDATA   #REQUIRED
                             key         CDATA   #REQUIRED
-                            default     CDATA   #REQUIRED>
+                            default     CDATA   #REQUIRED
+                            extUpdRef   CDATA   #IMPLIED>
 <!ATTLIST typeconverter     id          CDATA   #REQUIRED
                             trigger     CDATA   #REQUIRED
-                            class       CDATA   #REQUIRED>
+                            class       CDATA   #REQUIRED
+                            extUpdRef   CDATA   #IMPLIED>
 <!ATTLIST formatconverter   id          CDATA   #REQUIRED
                             trigger     CDATA   #REQUIRED
                             class       CDATA   #REQUIRED
                             format      CDATA   #IMPLIED
-                            invert (true|false) #IMPLIED>
+                            invert (true|false) #IMPLIED
+                            extUpdRef   CDATA   #IMPLIED>
 <!ATTLIST regexpconverter   id          CDATA   #REQUIRED
                             trigger     CDATA   #REQUIRED
                             format      CDATA   #IMPLIED
-                            block  (true|false) #IMPLIED>
+                            block  (true|false) #IMPLIED
+                            extUpdRef   CDATA   #IMPLIED>
 <!ATTLIST converterinsync   id          CDATA   #REQUIRED
-                            ref         CDATA   #REQUIRED>
+                            ref         CDATA   #REQUIRED
+                            extUpdRef   CDATA   #IMPLIED>
 <!ATTLIST indexedadapter    id          CDATA   #REQUIRED
-                            trigger     CDATA   #REQUIRED>
+                            trigger     CDATA   #REQUIRED
+                            extUpdRef   CDATA   #IMPLIED>
 <!ATTLIST indexinlist       id          CDATA   #REQUIRED
-                            ref         CDATA   #REQUIRED>
+                            ref         CDATA   #REQUIRED
+                            extUpdRef   CDATA   #IMPLIED>
 <!ATTLIST selectioninlist   id          CDATA   #REQUIRED
-                            modelref    CDATA   #REQUIRED>
+                            modelref    CDATA   #REQUIRED
+                            extUpdRef   CDATA   #IMPLIED>
 <!ATTLIST multiselectioninlist   id          CDATA   #REQUIRED
-                                 modelref    CDATA   #REQUIRED>
+                                 modelref    CDATA   #REQUIRED
+                            extUpdRef   CDATA   #IMPLIED>
 <!ATTLIST setvalue          modelref    CDATA   #IMPLIED
                             ref         CDATA   #IMPLIED
                             access      CDATA   #IMPLIED
