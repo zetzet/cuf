@@ -12,7 +12,7 @@ import java.io.InputStream;
 /**
  * A LoadFileRequest creates a CSVTableModel.
  */
-public class LoadFileRequest extends AbstractLoadRequest implements LoadDataRequest
+public class LoadFileRequest<T> extends AbstractLoadRequest<T> implements LoadDataRequest<T>
 {
     /** file we should load the data from, never null */
     private File        mFile;
@@ -41,9 +41,9 @@ public class LoadFileRequest extends AbstractLoadRequest implements LoadDataRequ
      * @return a DefaultResponse with a FilteredTableModel as its result if
      *         everything worked, or an Exception as its error if we got problems
      */
-    public Response execute()
+    public Response<T> execute()
     {
-        DefaultResponse response= new DefaultResponse();
+        DefaultResponse<T> response= new DefaultResponse<>();
         try
         {
             InputStream   input= new FileInputStream(mFile);

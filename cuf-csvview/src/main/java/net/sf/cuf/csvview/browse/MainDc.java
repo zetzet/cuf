@@ -84,12 +84,12 @@ public class MainDc implements Dc, AppEventSupport, SwingXMLBuilder.Backlink
         dc.init(this, pArgs);
 
         // load first data
-        LoadDataRequest    loadDataRequest= getCurrentRequest();
-        Response           response       = mDispatcher.syncExecute(loadDataRequest);
+        LoadDataRequest<FilteredTableModel>    loadDataRequest= getCurrentRequest();
+        Response<FilteredTableModel>           response       = mDispatcher.syncExecute(loadDataRequest);
         FilteredTableModel tableModel;
         if (response.isValid())
         {
-            tableModel= (FilteredTableModel) response.getResult();
+            tableModel= response.getResult();
         }
         else
         {
@@ -98,7 +98,7 @@ public class MainDc implements Dc, AppEventSupport, SwingXMLBuilder.Backlink
 
         // now initialize our Pc
         mPc= (MainPc)mBuilder.getNonVisualObject("MainPc");
-        Map<String, ? super Object> map= new HashMap<String, Object>(pArgs);
+        Map<String, ? super Object> map= new HashMap<>(pArgs);
         map.put(MainPc.TABLE_ARG, tableModel);
         mPc.init(this, map);
     }
@@ -107,7 +107,7 @@ public class MainDc implements Dc, AppEventSupport, SwingXMLBuilder.Backlink
      * Small helper to generate the load request depending on the current input selection.
      * @return the current load request, never null
      */
-    private LoadDataRequest getCurrentRequest()
+    private LoadDataRequest<FilteredTableModel> getCurrentRequest()
     {
         ValueModel<?> firstRowIsHeaderModel = (ValueModel<?>)mApp.getAppModel().get(AppData.FIRST_ROW_IS_HEADER_VM);
         boolean    firstRowIsHeader         = firstRowIsHeaderModel.booleanValue();
@@ -119,24 +119,24 @@ public class MainDc implements Dc, AppEventSupport, SwingXMLBuilder.Backlink
         String     csvSource                = inputSelection.getValue();
 
         // generate request depending on the chosen csv source
-        LoadDataRequest loadDataRequest;
+        LoadDataRequest<FilteredTableModel> loadDataRequest;
         if (csvSource.equals(AppData.CSV_SOURCE_URL))
         {
             String urlName = mApp.getProperty(AppData.DEFAULT_URL_NAME_KEY,
                                               AppData.DEFAULT_URL_NAME);
-            loadDataRequest= new LoadURLRequest(urlName, firstRowIsHeader, csvSeparator, encoding);
+            loadDataRequest= new LoadURLRequest<>(urlName, firstRowIsHeader, csvSeparator, encoding);
         }
         else if (csvSource.equals(AppData.CSV_SOURCE_TREE))
         {
             String treeName = mApp.getProperty(AppData.DEFAULT_TREE_NAME_KEY,
                                                AppData.DEFAULT_TREE_NAME);
-            loadDataRequest= new LoadTreeRequest(treeName);
+            loadDataRequest= new LoadTreeRequest<>(treeName);
         }
         else
         {
             String fileName= mApp.getProperty(AppData.DEFAULT_FILE_NAME_KEY,
                                               AppData.DEFAULT_FILE_NAME);
-            loadDataRequest = new LoadFileRequest(new File(fileName), firstRowIsHeader, csvSeparator, encoding);
+            loadDataRequest = new LoadFileRequest<>(new File(fileName), firstRowIsHeader, csvSeparator, encoding);
         }
         return loadDataRequest;
     }
@@ -181,11 +181,11 @@ public class MainDc implements Dc, AppEventSupport, SwingXMLBuilder.Backlink
      * @param pResponse the response, containing either a FilteredTableModel as result
      *                  or an Exception as an error.
      */
-    public void loadResponse(final Response pResponse)
+    public void loadResponse(final Response<FilteredTableModel> pResponse)
     {
         if (pResponse.isValid())
         {
-            FilteredTableModel newModel= (FilteredTableModel)pResponse.getResult();
+            FilteredTableModel newModel = pResponse.getResult();
             mPc.setModel(newModel);
         }
         else

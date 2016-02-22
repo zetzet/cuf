@@ -20,7 +20,8 @@ public abstract class AbstractDispatcher implements Dispatch
      * Generate a response and and dispatch it in a new (separate) thread.
      * @param pRequest the request
      */
-    public void asyncDispatch(final Request pRequest)
+    @Override
+    public <T> void asyncDispatch(final Request<T> pRequest)
     {
         Thread load= new Thread() {
             public void run()
@@ -36,9 +37,10 @@ public abstract class AbstractDispatcher implements Dispatch
      * response in the EDT (event dispatch thread).
      * @param pRequest the request
      */
-    public void asyncDispatchInEDT(final Request pRequest)
+    @Override
+    public <T> void asyncDispatchInEDT(final Request<T> pRequest)
     {
-        Thread load= new Thread(new DispatchRunnable(pRequest));
+        Thread load= new Thread(new DispatchRunnable<>(pRequest));
         load.start();
     }
 
@@ -47,10 +49,11 @@ public abstract class AbstractDispatcher implements Dispatch
      * @param pRequest the request
      * @return the response
      */
-    public Response syncExecute(final Request pRequest)
+    @Override
+    public <T> Response<T> syncExecute(final Request<T> pRequest)
     {
-        RequestDelegate delegate= pRequest.getDelegate();
-        Response        response;
+        RequestDelegate<T> delegate= pRequest.getDelegate();
+        Response<T>        response;
         if (delegate!=null)
         {
             response= delegate.execute(pRequest);
@@ -66,10 +69,11 @@ public abstract class AbstractDispatcher implements Dispatch
      * Generate a response and and dispatch it in the current thread.
      * @param pRequest the request
      */
-    public void syncDispatch(final Request pRequest)
+    @Override
+    public <T> void syncDispatch(final Request<T> pRequest)
     {
-        DispatchTarget target  = pRequest.getDispatchTarget();
-        Response       response= syncExecute(pRequest);
+        DispatchTarget target = pRequest.getDispatchTarget();
+        Response<T> response = syncExecute(pRequest);
         syncDispatch(target, response);
     }
 
@@ -78,7 +82,7 @@ public abstract class AbstractDispatcher implements Dispatch
      * @param pTarget the target for dispatching
      * @param pResponse the response to dispatch
      */
-    private void syncDispatch(final DispatchTarget pTarget, final Response pResponse)
+    private <T> void syncDispatch(final DispatchTarget pTarget, final Response<T> pResponse)
     {
         try
         {
@@ -120,10 +124,10 @@ public abstract class AbstractDispatcher implements Dispatch
     /**
      * The runnable handling the dispatch.
      */
-    protected class DispatchRunnable implements Runnable
+    protected class DispatchRunnable<T> implements Runnable
     {
         /** the target, never null */
-        private final Request mRequest;
+        private final Request<T> mRequest;
         /** the target, never null */
         private final DispatchTarget mTarget;
         /** the response, initially null */
@@ -133,7 +137,7 @@ public abstract class AbstractDispatcher implements Dispatch
          * Create a new runnable for dispatching the request
          * @param pRequest the request, must not be null, must have a target
          */
-        public DispatchRunnable(final Request pRequest)
+        public DispatchRunnable(final Request<T> pRequest)
         {
             mRequest= pRequest;
             mTarget = pRequest.getDispatchTarget();

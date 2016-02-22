@@ -2,9 +2,9 @@ package net.sf.cuf.xfer;
 
 /**
  * DefaultResponse is a default implementation for the Response interface.
- * In allmost all cases this implementation is suffient.
+ * In almost all cases this implementation is sufficient.
  */
-public class DefaultResponse implements Response
+public class DefaultResponse<T> implements Response<T>
 {
     /** our error or result */
     private Object  mErrorOrResult;
@@ -32,22 +32,26 @@ public class DefaultResponse implements Response
         mErrorOrResult= null;
     }
 
+    @Override
     public boolean isValid()
     {
         return mIsValid;
     }
 
+    @Override
     public boolean wasCancelled()
     {
         return mWasCancelled;
     }
 
+    @Override
     public synchronized void setError(final Object pError)
     {
         mErrorOrResult= pError;
         mIsValid      = false;
     }
 
+    @Override
     public Object getError()
     {
         if (mIsValid)
@@ -56,20 +60,23 @@ public class DefaultResponse implements Response
             return mErrorOrResult;
     }
 
+    @Override
     public synchronized void setResult(final Object pResponse)
     {
         mErrorOrResult= pResponse;
         mIsValid      = true;
     }
 
-    public Object getResult()
+    @Override
+    public T getResult()
     {
         if (mIsValid)
-            return mErrorOrResult;
+            return (T) mErrorOrResult;
         else
             return null;
     }
 
+    @Override
     public boolean equals(final Object pOther)
     {
         if (!(pOther instanceof DefaultResponse))
@@ -86,6 +93,7 @@ public class DefaultResponse implements Response
 
     }
 
+    @Override
     public int hashCode()
     {
         int result= 0;
@@ -95,6 +103,7 @@ public class DefaultResponse implements Response
         return result;
     }
 
+    @Override
     public String toString()
     {
         StringBuilder sb = new StringBuilder(super.toString());

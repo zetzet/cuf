@@ -21,7 +21,7 @@ import java.text.DateFormat;
  * the command line with
  *   java -Dnet.sf.cuf.examples.model.uc1.LoadDataRequest.delegate=<some class implementing RequestDelegate>
  */
-public class LoadDataRequest extends AbstractRequest implements RequestDelegate
+public class LoadDataRequest<T> extends AbstractRequest<T> implements RequestDelegate<T>
 {
     private int mDummyDataCounter;
 
@@ -35,9 +35,9 @@ public class LoadDataRequest extends AbstractRequest implements RequestDelegate
      * Generate a response for the current request state.
      * @return the response (must not be null)
      */
-    public Response execute()
+    public Response<T> execute()
     {
-        DefaultResponse back= new DefaultResponse();
+        DefaultResponse<T> back= new DefaultResponse<>();
         try
         {
             Properties p= new Properties();
@@ -82,9 +82,9 @@ public class LoadDataRequest extends AbstractRequest implements RequestDelegate
      * @param pRequest the request, never null
      * @return a response for the request
      */
-    public Response execute(final Request pRequest)
+    public Response<T> execute(final Request<T> pRequest)
     {
-        DefaultResponse back= new DefaultResponse();
+        DefaultResponse<T> back= new DefaultResponse<>();
 
         List dummyData= new ArrayList();
         for (int i= 0; i< 10; i++)

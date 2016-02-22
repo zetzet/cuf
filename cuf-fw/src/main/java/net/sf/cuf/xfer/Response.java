@@ -5,8 +5,9 @@ package net.sf.cuf.xfer;
  * A response is either valid or not: if it is valid, getResult() will
  * return the valid result, if it is not valid, getError will return the
  * error.
+ * @param <T> Type of the {@link #getResult() result}.
  */
-public interface Response
+public interface Response<T>
 {
     /**
      * Checks if this Response contains a valid result.
@@ -36,11 +37,11 @@ public interface Response
      * Sets the result for this response and marks the response as valid.
      * @param pResult result object, may be null
      */
-    public void    setResult(Object pResult);
+    public void    setResult(T pResult);
 
     /**
      * Returns the result for this response.
      * @return the result of this response (may be null)
      */
-    public Object  getResult();
+    public T  getResult();
 }

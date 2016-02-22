@@ -11,7 +11,7 @@ import java.net.URL;
 /**
  * A LoadURLRequest creates a CSVTableModel.
  */
-public class LoadURLRequest extends AbstractLoadRequest implements LoadDataRequest
+public class LoadURLRequest<T> extends AbstractLoadRequest<T> implements LoadDataRequest<T>
 {
     /** URL as string, never null */
     private String      mURLName;
@@ -40,9 +40,9 @@ public class LoadURLRequest extends AbstractLoadRequest implements LoadDataReque
      * @return a DefaultResponse with a FilteredTableModel as its result if
      *         everything worked, or an Exception as its error if we got problems
      */
-    public Response execute()
+    public Response<T> execute()
     {
-        DefaultResponse response= new DefaultResponse();
+        DefaultResponse<T> response= new DefaultResponse<>();
         try
         {
             URL         url  = new URL(mURLName);

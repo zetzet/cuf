@@ -7,12 +7,12 @@ package net.sf.cuf.xfer;
  * delegate may be used by more than one request and from different threads
  * at the same time.
  */
-public interface RequestDelegate
+public interface RequestDelegate<T>
 {
     /**
      * Generates a response for the handed request.
      * @param pRequest the request, never null
      * @return a response for the request
      */
-    public Response execute(Request pRequest);
+    public Response<T> execute(Request<T> pRequest);
 }

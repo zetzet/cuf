@@ -370,7 +370,7 @@ public class MainPc implements Pc, SwingXMLBuilder.Backlink
      * Callback method from our dialog component to show an error.
      * @param pResponse the response containing the error
      */
-    public void showLoadError(final Response pResponse)
+    public void showLoadError(final Response<?> pResponse)
     {
         StringBuilder sb = new StringBuilder();
         sb.append("BAD NEWS!\n");

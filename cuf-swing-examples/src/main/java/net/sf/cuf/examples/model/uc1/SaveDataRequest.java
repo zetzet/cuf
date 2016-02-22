@@ -13,7 +13,7 @@ import java.io.FileOutputStream;
  * This class simulates a server access by saving a List of data objects
  * to a properties file.
  */
-public class SaveDataRequest extends AbstractRequest
+public class SaveDataRequest<T> extends AbstractRequest<T>
 {
     // our list, never null
     private List mData;
@@ -32,9 +32,9 @@ public class SaveDataRequest extends AbstractRequest
      * Generate a response for the current request state.
      * @return the response (must not be null)
      */
-    public Response execute()
+    public Response<T> execute()
     {
-        DefaultResponse back= new DefaultResponse();
+        DefaultResponse<T> back= new DefaultResponse<>();
         try
         {
             Properties p= new Properties();

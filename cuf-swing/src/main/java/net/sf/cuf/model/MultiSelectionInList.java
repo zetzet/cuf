@@ -1,5 +1,7 @@
 package net.sf.cuf.model;
 
+import javax.swing.event.ChangeEvent;
+import javax.swing.event.ChangeListener;
 import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.Collection;
@@ -13,9 +15,6 @@ import java.util.Map;
 import java.util.Set;
 import java.util.SortedSet;
 import java.util.TreeSet;
-
-import javax.swing.event.ChangeEvent;
-import javax.swing.event.ChangeListener;
 
 /**
  * A MultiSelectionInList holds both a list and a selection.
@@ -77,7 +76,7 @@ import javax.swing.event.ChangeListener;
  * Both the selected index set and the selected values list
  * may be modified in content but not replaced in their value model.
  */
-public class MultiSelectionInList extends AbstractValueModel
+public class MultiSelectionInList<T> extends AbstractValueModel<List<? extends T>>
                                 implements ChangeListener
 {
     
@@ -87,7 +86,7 @@ public class MultiSelectionInList extends AbstractValueModel
      * specification, but it doesn't matter since we use it only as ==0).
      * <code>null</code> values are only equal to other <code>null</code> values.
      */
-    public static final Comparator EQUALS_COMPARATOR = new Comparator()
+    public static final Comparator<Object> EQUALS_COMPARATOR = new Comparator<Object>()
     {
         public int compare(final Object pO1, final Object pO2)
         {
@@ -125,7 +124,7 @@ public class MultiSelectionInList extends AbstractValueModel
      * Otherwise -1 is returned (in violation of the {@link Comparator#compare(Object, Object)}
      * specification, but it doesn't matter since we use it only as ==0).
      */
-    public static final Comparator IDENTITY_COMPARATOR = new Comparator()
+    public static final Comparator<Object> IDENTITY_COMPARATOR = new Comparator<Object>()
     {
         public int compare(final Object pO1, final Object pO2)
         {
@@ -144,7 +143,7 @@ public class MultiSelectionInList extends AbstractValueModel
      * the value model that contains our base {@link List}.
      * Never null.
      */
-    private ValueModel mListHolder;
+    private ValueModel<List<? extends T>> mListHolder;
     
     /**
      * the value model that contains a {@link Set} of
@@ -153,14 +152,14 @@ public class MultiSelectionInList extends AbstractValueModel
      * The values in the set range from 0 to baselist.size()-1.
      * Never null.
      */
-    private UnmodifiableValueHolder mSelectedIndexSetValueHolder;
+    private UnmodifiableValueHolder<SelectedIndexSetAdapter> mSelectedIndexSetValueHolder;
 
     /**
      * the value model that contains a {@link List}
      * of the selected values from the base list.
      * Never null.
      */
-    private UnmodifiableValueHolder mSelectedValuesHolder;
+    private UnmodifiableValueHolder<SelectedValuesListAdapter> mSelectedValuesHolder;
 
     /**
      * the internally used set to store the selected indexes
@@ -171,7 +170,7 @@ public class MultiSelectionInList extends AbstractValueModel
      * {@link #mListHolder}.
      * The set is ordered by index value.
      */
-    private SortedSet mSelectedIndexSet;
+    private SortedSet<Integer> mSelectedIndexSet;
     
     /**
      * the internally used set to store the selected values.
@@ -186,7 +185,7 @@ public class MultiSelectionInList extends AbstractValueModel
      * {@link #mSelectedValuesList} synchronously, you
      * will get the matching index values for the selected objects.
      */
-    private List mSelectedValuesList;
+    private List<T> mSelectedValuesList;
     
     /**
      * the comparator to use when we try to match values in selection
@@ -196,7 +195,7 @@ public class MultiSelectionInList extends AbstractValueModel
      * When {@link Comparator#compare(Object, Object)} is called, we evaluate the result
      * only with respect to ==0 or !=0 since the order is irrelevant.
      */
-    private Comparator mSelectionComparator;
+    private Comparator<Object> mSelectionComparator;
     
     /**
      * Creates a new MultiSelectionInList with the given value model
@@ -205,14 +204,10 @@ public class MultiSelectionInList extends AbstractValueModel
      * @throws IllegalArgumentException if pListHolder is null or pListHolder.getValue()
      *          is not null and not a List
      */
-    public MultiSelectionInList( final ValueModel pListHolder)
+    public MultiSelectionInList( final ValueModel<List<? extends T>> pListHolder)
     {
         if (pListHolder==null)
             throw new IllegalArgumentException("list holder must not be null");
-        Object value= pListHolder.getValue();
-        if ((value!=null) && !(value instanceof List))
-            throw new IllegalArgumentException("list holder value must be null or a List " +
-                                               "not a "+value.getClass().getName());
         init( pListHolder);
     }
     
@@ -221,22 +216,22 @@ public class MultiSelectionInList extends AbstractValueModel
      * as our base. Initially, no entry is selected.
      * @param pList the list, may be null
      */
-    public MultiSelectionInList( final List pList)
+    public MultiSelectionInList( final List<? extends T> pList)
     {
-        init( new ValueHolder( pList));
+        init( new ValueHolder<List<? extends T>>( pList));
     }
 
     /**
      * common functionality for our constructors.
      * @param pListHolder the value model that contains our base list
      */
-    private void init( final ValueModel pListHolder)
+    private void init( final ValueModel<List<? extends T>> pListHolder)
     {
         mListHolder = pListHolder;
-        mSelectedValuesList = new ArrayList();
-        mSelectedIndexSet = new TreeSet();
-        mSelectedValuesHolder = new UnmodifiableValueHolder( new SelectedValuesListAdapter());
-        mSelectedIndexSetValueHolder = new UnmodifiableValueHolder( new SelectedIndexSetAdapter());
+        mSelectedValuesList = new ArrayList<>();
+        mSelectedIndexSet = new TreeSet<>();
+        mSelectedValuesHolder = new UnmodifiableValueHolder<>(new SelectedValuesListAdapter());
+        mSelectedIndexSetValueHolder = new UnmodifiableValueHolder<>(new SelectedIndexSetAdapter());
         mSelectionComparator = IDENTITY_COMPARATOR;
         
         mListHolder.addChangeListener( this);
@@ -258,7 +253,7 @@ public class MultiSelectionInList extends AbstractValueModel
      * @param pSelectionComparator the comparator to use when matching selection values 
      * to base list values, may be null
      */
-    public void setSelectionComparator(final Comparator pSelectionComparator)
+    public void setSelectionComparator(final Comparator<Object> pSelectionComparator)
     {
         if (pSelectionComparator==null)
         {
@@ -274,6 +269,7 @@ public class MultiSelectionInList extends AbstractValueModel
      * delegates to our base model
      * {@inheritDoc}
      */
+    @Override
     public boolean isEditable()
     {
         return mListHolder.isEditable();
@@ -283,6 +279,7 @@ public class MultiSelectionInList extends AbstractValueModel
      * Cleanup all resources: disconnect from any input sources (like
      * other ValueModel's ...), and remove all listeners.
      */
+    @Override
     public void dispose()
     {
         if (mListHolder!=null && !mListHolder.isDisposed())
@@ -302,18 +299,13 @@ public class MultiSelectionInList extends AbstractValueModel
      * @param pIsSetForced true if a forced setValue should be done
      * @throws IllegalArgumentException if pValue is neither a List nor null
      */
-    public void setValue(final Object pValue, final boolean pIsSetForced)
+    @Override
+    public void setValue(final List<? extends T> pValue, final boolean pIsSetForced)
     {
         checkDisposed();
         if (isInSetValue())
         {
             return;
-        }
-
-        if ((pValue!=null) && !(pValue instanceof List))
-        {
-            throw new IllegalArgumentException("value must be a List or null, not " +
-                                               "a "+pValue.getClass().getName());
         }
 
         setInSetValue(true, pIsSetForced);
@@ -333,7 +325,8 @@ public class MultiSelectionInList extends AbstractValueModel
      * Get the current list.
      * @return null or our list
      */
-    public Object getValue()
+    @Override
+    public List<? extends T> getValue()
     {
         try
         {
@@ -355,6 +348,7 @@ public class MultiSelectionInList extends AbstractValueModel
      *
      * @param pEvent a ChangeEvent object, not used
      */
+    @Override
     public void stateChanged(final ChangeEvent pEvent)
     {
         checkDisposed();
@@ -373,14 +367,9 @@ public class MultiSelectionInList extends AbstractValueModel
      * @return the List value of the {@link #mListHolder} or null if the value is null
      * @throws IllegalArgumentException if the value is not null and not a List
      */
-    protected List getBaseList()
+    protected List<? extends T> getBaseList()
     {
-        Object value= mListHolder.getValue();
-        if ((value!=null) && !(value instanceof List))
-        {
-            throw new IllegalArgumentException("value must be a List, not a "+value.getClass().getName());
-        }
-        return (List)value;
+        return mListHolder.getValue();
     }
     
     /**
@@ -395,10 +384,10 @@ public class MultiSelectionInList extends AbstractValueModel
             // the very easy case: we have nothing to adjust
             return;
         }
-        List baseList = getBaseList();
+        List<? extends T> baseList = getBaseList();
         boolean selectedValuesChanged = false;
         boolean selectedIndexChanged = false;
-        if (baseList==null || baseList.isEmpty()) 
+        if (baseList==null || baseList.isEmpty())
         {
             // the easy case: we can't have any selected values
             clearSelection();
@@ -473,7 +462,7 @@ public class MultiSelectionInList extends AbstractValueModel
                 }
             }
             // remove the no longer selected element's indexes from the new index list
-            List newSelectedIndexesList = new ArrayList();
+            List<Integer> newSelectedIndexesList = new ArrayList<>();
             for (i = 0; i < newSelectedIndexes.length; i++)
             {
                 if (newSelectedIndexes[i]>=0)
@@ -494,7 +483,7 @@ public class MultiSelectionInList extends AbstractValueModel
             newSelectedIndexes = new int[newSelectedIndexesList.size()];
             for (i = 0; i < newSelectedIndexes.length; i++)
             {
-                newSelectedIndexes[i] = (Integer) newSelectedIndexesList.get(i);
+                newSelectedIndexes[i] = newSelectedIndexesList.get(i);
             }
             // reorder (if necessary)
             boolean reorderNecessary = false;
@@ -531,7 +520,7 @@ public class MultiSelectionInList extends AbstractValueModel
      * @param pReferenceOrder the reference indexes
      * @param pList the list, sorted in place
      */
-    void sortListWithIndex(final int[] pReferenceOrder, final List pList)
+    void sortListWithIndex(final int[] pReferenceOrder, final List<? extends T> pList)
     {
         if (pReferenceOrder.length!=pList.size())
         {
@@ -539,16 +528,17 @@ public class MultiSelectionInList extends AbstractValueModel
         }
         
         // TODO: is there a library method somewhere that sorts a list based on the values in a corresponding (integer) array?
-        final Map referenceMap = new IdentityHashMap();
+        final Map<T, Integer> referenceMap = new IdentityHashMap<>();
         for (int i = 0; i < pReferenceOrder.length; i++)
         {
             referenceMap.put( pList.get(i), pReferenceOrder[i]);
         }
-        Collections.sort( pList, new Comparator() 
+        Collections.sort( pList, new Comparator<T>()
         {
-            public int compare(final Object pObj1, final Object pObj2)
+            @Override
+            public int compare(final T pObj1, final T pObj2)
             {
-                return ((Integer)referenceMap.get( pObj1)).compareTo((Integer)referenceMap.get( pObj2));
+                return referenceMap.get( pObj1).compareTo(referenceMap.get(pObj2));
             }
         });
     }
@@ -568,7 +558,7 @@ public class MultiSelectionInList extends AbstractValueModel
      * @param pSecondIndexHint a hint where the object may be in the list, or -1 if no hint is provided
      * @return the index of the object in the list or -1 if the object could not be found
      */
-	private int findIndex(final Object pValueToFind, final List pList, final int pFirstIndexHint, final int pSecondIndexHint)
+	private int findIndex(final Object pValueToFind, final List<?> pList, final int pFirstIndexHint, final int pSecondIndexHint)
     {
         if (pFirstIndexHint>=0 && pFirstIndexHint<pList.size() 
                 && 0==mSelectionComparator.compare( pList.get( pFirstIndexHint), pValueToFind))
@@ -609,7 +599,7 @@ public class MultiSelectionInList extends AbstractValueModel
      * <LI>Attempts to add other objects or invalid indexes will result in an exception.
      * </UL>
      */
-    public ValueModel getSelectedIndexSetValueModel()
+    public ValueModel<? extends SortedSet<Integer>> getSelectedIndexSetValueModel()
     {
         return mSelectedIndexSetValueHolder;
     }
@@ -638,7 +628,7 @@ public class MultiSelectionInList extends AbstractValueModel
      * @return the value model that contains the {@link List}
      * with the selected values from the base list.
      */
-    public ValueModel getSelectedValuesHolder()
+    public ValueModel<? extends List<T>> getSelectedValuesHolder()
     {
         return mSelectedValuesHolder;
     }
@@ -651,7 +641,7 @@ public class MultiSelectionInList extends AbstractValueModel
      */
     public int determineIndexInBaseList( final Object pElement)
     {
-        List baseList = getBaseList();
+        List<? extends T> baseList = getBaseList();
         if (baseList==null || baseList.isEmpty())
         {
             return -1;
@@ -667,7 +657,7 @@ public class MultiSelectionInList extends AbstractValueModel
     {
         mSelectedValuesList.clear();
         mSelectedIndexSet.clear();
-        List baseList = getBaseList();
+        List<? extends T> baseList = getBaseList();
         for (int i = 0; i < baseList.size(); i++)
         {
             mSelectedIndexSet.add(i);
@@ -706,9 +696,9 @@ public class MultiSelectionInList extends AbstractValueModel
      * @param pSelectedIndexes a collection of {@link Integer}s
      * which must be valid indexes for the base list
      */
-    public void setSelectedIndexes(final Collection pSelectedIndexes)
+    public void setSelectedIndexes(final Collection<Integer> pSelectedIndexes)
     {
-        ((SelectedIndexSetAdapter)mSelectedIndexSetValueHolder.getValue()).setSelectedIndexes( pSelectedIndexes);
+        mSelectedIndexSetValueHolder.getValue().setSelectedIndexes(pSelectedIndexes);
     }
 
     /**
@@ -718,9 +708,9 @@ public class MultiSelectionInList extends AbstractValueModel
      * have the same references as the base list or be equal using
      * the {@link #mSelectionComparator}.
      */
-    public void setSelectedElements(final Collection pSelectedValues)
+    public void setSelectedElements(final Collection<? extends T> pSelectedValues)
     {
-        ((SelectedValuesListAdapter)mSelectedValuesHolder.getValue()).setSelectedElements( pSelectedValues);
+        mSelectedValuesHolder.getValue().setSelectedElements(pSelectedValues);
     }
 
     /**
@@ -732,7 +722,7 @@ public class MultiSelectionInList extends AbstractValueModel
      * Otherwise it delegates to the internally used list of selected values.
      * Instances of this class serialize to an {@link ArrayList}.
      */
-    private class SelectedValuesListAdapter implements List, Serializable
+    private class SelectedValuesListAdapter implements List<T>, Serializable
     {
 
         private static final long serialVersionUID = 1250229061027889954L;
@@ -744,7 +734,7 @@ public class MultiSelectionInList extends AbstractValueModel
          * have the same references as the base list or be equal using
          * the {@link MultiSelectionInList#mSelectionComparator}
          */
-        protected void setSelectedElements(final Collection pSelectedValues)
+        protected void setSelectedElements(final Collection<? extends T> pSelectedValues)
         {
             mSelectedIndexSet.clear();
             mSelectedValuesList.clear();
@@ -763,6 +753,7 @@ public class MultiSelectionInList extends AbstractValueModel
          * and makes the appropriate notifications
          * {@inheritDoc}
          */
+        @Override
         public boolean add(final Object pObject)
         {
             boolean changed = addElementInternal( pObject);
@@ -778,6 +769,7 @@ public class MultiSelectionInList extends AbstractValueModel
          * since the placement of elements depends on the order in the base list.
          * {@inheritDoc}
          */
+        @Override
         public void add(final int pIndex, final Object pElement)
         {
             add( pElement);
@@ -789,7 +781,8 @@ public class MultiSelectionInList extends AbstractValueModel
          * and makes the appropriate notifications
          * {@inheritDoc}
          */
-        public boolean addAll(final Collection pCollection)
+        @Override
+        public boolean addAll(final Collection<? extends T> pCollection)
         {
             boolean changed = false;
             for (final Object element : pCollection)
@@ -808,7 +801,8 @@ public class MultiSelectionInList extends AbstractValueModel
          * since the placement of elements depends on the order in the base list.
          * {@inheritDoc}
          */
-        public boolean addAll(final int pIndex, final Collection pCollection)
+        @Override
+        public boolean addAll(final int pIndex, final Collection<? extends T> pCollection)
         {
             return addAll(pCollection);
         }
@@ -835,7 +829,7 @@ public class MultiSelectionInList extends AbstractValueModel
             {
                 return false; // nothing to do
             }
-            Object elementInBaseList = getBaseList().get( indexInBaseList);
+            T elementInBaseList = getBaseList().get( indexInBaseList);
             // find the correct position in our list
             // we take advantage of the sorted set of indexes
             int indexInOurList = 0;
@@ -858,6 +852,7 @@ public class MultiSelectionInList extends AbstractValueModel
          * clears the selection and triggers the appropriate notifications
          * {@inheritDoc}
          */
+        @Override
         public void clear()
         {
             clearSelection();
@@ -867,6 +862,7 @@ public class MultiSelectionInList extends AbstractValueModel
          * delegates to {@link MultiSelectionInList#mSelectedValuesList}
          * {@inheritDoc}
          */
+        @Override
         public boolean contains(final Object pObject)
         {
             return mSelectedValuesList.contains(pObject);
@@ -876,7 +872,8 @@ public class MultiSelectionInList extends AbstractValueModel
          * delegates to {@link MultiSelectionInList#mSelectedValuesList}
          * {@inheritDoc}
          */
-        public boolean containsAll(final Collection pCollection)
+        @Override
+        public boolean containsAll(final Collection<?> pCollection)
         {
             return mSelectedValuesList.containsAll( pCollection);
         }
@@ -885,7 +882,8 @@ public class MultiSelectionInList extends AbstractValueModel
          * delegates to {@link MultiSelectionInList#mSelectedValuesList}
          * {@inheritDoc}
          */
-        public Object get(final int pIndex)
+        @Override
+        public T get(final int pIndex)
         {
             return mSelectedValuesList.get( pIndex);
         }
@@ -894,6 +892,7 @@ public class MultiSelectionInList extends AbstractValueModel
          * delegates to {@link MultiSelectionInList#mSelectedValuesList}
          * {@inheritDoc}
          */
+        @Override
         public int indexOf(final Object pObject)
         {
             return mSelectedValuesList.indexOf( pObject);
@@ -903,6 +902,7 @@ public class MultiSelectionInList extends AbstractValueModel
          * delegates to {@link MultiSelectionInList#mSelectedValuesList}
          * {@inheritDoc}
          */
+        @Override
         public boolean isEmpty()
         {
             return mSelectedValuesList.isEmpty();
@@ -913,6 +913,7 @@ public class MultiSelectionInList extends AbstractValueModel
          * {@link MultiSelectionInList#mSelectedValuesList}
          * {@inheritDoc}
          */
+        @Override
         public Iterator iterator()
         {
             // Caution: we can't return the iterator of the list 
@@ -971,6 +972,7 @@ public class MultiSelectionInList extends AbstractValueModel
          * delegates to {@link MultiSelectionInList#mSelectedValuesList}
          * {@inheritDoc}
          */
+        @Override
         public int lastIndexOf(final Object pObject)
         {
             return mSelectedValuesList.lastIndexOf( pObject);
@@ -980,7 +982,8 @@ public class MultiSelectionInList extends AbstractValueModel
          * @throws UnsupportedOperationException we don't support ListIterators (yet)
          * {@inheritDoc}
          */
-        public ListIterator listIterator()
+        @Override
+        public ListIterator<T> listIterator()
         {
             throw new UnsupportedOperationException("ListIterators are not (yet) supported in the selected values list");
         }
@@ -989,7 +992,8 @@ public class MultiSelectionInList extends AbstractValueModel
          * @throws UnsupportedOperationException we don't support ListIterators (yet)
          * {@inheritDoc}
          */
-        public ListIterator listIterator(final int pIndex)
+        @Override
+        public ListIterator<T> listIterator(final int pIndex)
         {
             throw new UnsupportedOperationException("ListIterators are not (yet) supported in the selected values list");
         }
@@ -999,6 +1003,7 @@ public class MultiSelectionInList extends AbstractValueModel
          * and makes the appropriate notifications
          * {@inheritDoc}
          */
+        @Override
         public boolean remove(final Object pObject)
         {
             boolean changed = removeElementInternal( pObject);
@@ -1014,10 +1019,11 @@ public class MultiSelectionInList extends AbstractValueModel
          * and makes the appropriate notifications
          * {@inheritDoc}
          */
-        public Object remove(final int pIndex)
+        @Override
+        public T remove(final int pIndex)
         {
             // TODO: use the extra knowledge about the index
-            Object object = mSelectedValuesList.get( pIndex);
+            T object = mSelectedValuesList.get( pIndex);
             removeElementInternalAtIndex( pIndex);
             signalSelectionChange();
             return object;
@@ -1028,7 +1034,8 @@ public class MultiSelectionInList extends AbstractValueModel
          * and makes the appropriate notifications.
          * {@inheritDoc} 
          */
-        public boolean removeAll(final Collection pCollection)
+        @Override
+        public boolean removeAll(final Collection<?> pCollection)
         {
             boolean changed = false;
             for (final Object element : pCollection)
@@ -1048,16 +1055,17 @@ public class MultiSelectionInList extends AbstractValueModel
          * and makes the appropriate notifications.
          * {@inheritDoc}
          */
-        public boolean retainAll(final Collection pCollection)
+        @Override
+        public boolean retainAll(final Collection<?> pCollection)
         {
-            List collectionAsList;
+            List<?> collectionAsList;
             if (pCollection instanceof List)
             {
-                collectionAsList = (List) pCollection;
+                collectionAsList = (List<?>) pCollection;
             }
             else
             {
-                collectionAsList = new ArrayList( pCollection);
+                collectionAsList = new ArrayList<>( pCollection);
             }
             // loop through our existing elements (backwards for convenience)
             boolean changed = false;
@@ -1082,13 +1090,14 @@ public class MultiSelectionInList extends AbstractValueModel
          * since the placement of elements depends on the order in the base list.
          * {@inheritDoc}
          */
-        public Object set(final int pIndex, final Object pElement)
+        @Override
+        public T set(final int pIndex, final Object pElement)
         {
-            Object previousObject = mSelectedValuesList.get( pIndex);
+            T previousObject = mSelectedValuesList.get( pIndex);
             if (previousObject==pElement)
             {
                 // nothing to do
-                return pElement;
+                return previousObject;
             }
             removeElementInternalAtIndex( pIndex);
             addElementInternal(pElement);
@@ -1141,6 +1150,7 @@ public class MultiSelectionInList extends AbstractValueModel
          * delegates to {@link MultiSelectionInList#mSelectedValuesList}
          * {@inheritDoc}
          */
+        @Override
         public int size()
         {
             return mSelectedValuesList.size();
@@ -1151,7 +1161,8 @@ public class MultiSelectionInList extends AbstractValueModel
          * Perhaps later we might be able to provide a modifiable list.
          * {@inheritDoc}
          */
-        public List subList(final int pFromIndex, final int pToIndex)
+        @Override
+        public List<T> subList(final int pFromIndex, final int pToIndex)
         {
             return Collections.unmodifiableList( mSelectedValuesList.subList(pFromIndex, pToIndex));
         }
@@ -1160,6 +1171,7 @@ public class MultiSelectionInList extends AbstractValueModel
          * delegates to {@link MultiSelectionInList#mSelectedValuesList}
          * {@inheritDoc}
          */
+        @Override
         public Object[] toArray()
         {
             return mSelectedValuesList.toArray();
@@ -1169,7 +1181,8 @@ public class MultiSelectionInList extends AbstractValueModel
          * delegates to {@link MultiSelectionInList#mSelectedValuesList}
          * {@inheritDoc}
          */
-        public Object[] toArray(final Object[] pArray)
+        @Override
+        public <E> E[] toArray(final E[] pArray)
         {
             return mSelectedValuesList.toArray( pArray);
         }
@@ -1197,6 +1210,7 @@ public class MultiSelectionInList extends AbstractValueModel
         /**
          * {@inheritDoc}
          */
+        @Override
         public String toString()
         {
             return mSelectedValuesList.toString();
@@ -1208,7 +1222,7 @@ public class MultiSelectionInList extends AbstractValueModel
          */
         private Object writeReplace()
         {
-            return new ArrayList(this);
+            return new ArrayList<>(this);
         }
         
     }
@@ -1222,16 +1236,16 @@ public class MultiSelectionInList extends AbstractValueModel
      * Otherwise it delegates to the internally used set of selected indexes.
      * Instances of this class serialize to an {@link TreeSet}.
      */
-    private class SelectedIndexSetAdapter implements SortedSet, Serializable
+    private class SelectedIndexSetAdapter implements SortedSet<Integer>, Serializable
     {
 
-        private static final long serialVersionUID = 6728079508990733354L;
+        private static final long serialVersionUID = 6728079508990733355L;
 
         /**
          * delegates to {@link MultiSelectionInList#mSelectedIndexSet}
          * {@inheritDoc}
          */
-        public Comparator comparator()
+        public Comparator<? super Integer> comparator()
         {
             return mSelectedIndexSet.comparator();
         }
@@ -1242,22 +1256,18 @@ public class MultiSelectionInList extends AbstractValueModel
          * @param pSelectedIndexes a collection of {@link Integer}s
          * which must be valid indexes for the base list
          */
-        protected void setSelectedIndexes(final Collection pSelectedIndexes)
+        protected void setSelectedIndexes(final Collection<Integer> pSelectedIndexes)
         {
             mSelectedIndexSet.clear();
             mSelectedValuesList.clear();
-            List baseList = getBaseList();
-            for (final Object element : pSelectedIndexes)
+            List<? extends T> baseList = getBaseList();
+            for (final Integer element : pSelectedIndexes)
             {
                 if (element == null)
                 {
                     throw new IllegalArgumentException("elements in index collection must not be null");
                 }
-                if (!(element instanceof Integer))
-                {
-                    throw new IllegalArgumentException("elements in index collection must be integers, not a " + element.getClass().getName());
-                }
-                int indexInBaseList = (Integer) element;
+                int indexInBaseList = element;
                 if (indexInBaseList < 0 || indexInBaseList >= baseList.size())
                 {
                     throw new IndexOutOfBoundsException("index must be in range from 0 to " + (baseList.size() - 1) + ": " + indexInBaseList);
@@ -1277,7 +1287,8 @@ public class MultiSelectionInList extends AbstractValueModel
          * delegates to {@link MultiSelectionInList#mSelectedIndexSet}
          * {@inheritDoc}
          */
-        public Object first()
+        @Override
+        public Integer first()
         {
             return mSelectedIndexSet.first();
         }
@@ -1287,7 +1298,8 @@ public class MultiSelectionInList extends AbstractValueModel
          * Perhaps later we might be able to provide a modifiable set.
          * {@inheritDoc}
          */
-        public SortedSet headSet(final Object pToElement)
+        @Override
+        public SortedSet<Integer> headSet(final Integer pToElement)
         {
             // Caution: we can't return the head set of the index set 
             // since that would allow modifications without us being notified.
@@ -1298,7 +1310,8 @@ public class MultiSelectionInList extends AbstractValueModel
          * delegates to {@link MultiSelectionInList#mSelectedIndexSet}
          * {@inheritDoc}
          */
-        public Object last()
+        @Override
+        public Integer last()
         {
             return mSelectedIndexSet.last();
         }
@@ -1308,7 +1321,8 @@ public class MultiSelectionInList extends AbstractValueModel
          * Perhaps later we might be able to provide a modifiable set.
          * {@inheritDoc}
          */
-        public SortedSet subSet(final Object pFromElement, final Object pToElement)
+        @Override
+        public SortedSet<Integer> subSet(final Integer pFromElement, final Integer pToElement)
         {
             // Caution: we can't return the sub set of the index set 
             // since that would allow modifications without us being notified.
@@ -1320,7 +1334,8 @@ public class MultiSelectionInList extends AbstractValueModel
          * Perhaps later we might be able to provide a modifiable set.
          * {@inheritDoc}
          */
-        public SortedSet tailSet(final Object pFromElement)
+        @Override
+        public SortedSet<Integer> tailSet(final Integer pFromElement)
         {
             // Caution: we can't return the tail set of the index set 
             // since that would allow modifications without us being notified.
@@ -1336,7 +1351,8 @@ public class MultiSelectionInList extends AbstractValueModel
          * @throws IllegalArgumentException if the object is null, not an integer
          * @throws IndexOutOfBoundsException if the index is out of range
          */
-        public boolean add(final Object pObject)
+        @Override
+        public boolean add(final Integer pObject)
         {
             boolean changed = addIndexInternal( pObject);
             if (changed)
@@ -1350,28 +1366,23 @@ public class MultiSelectionInList extends AbstractValueModel
          * if the object is an Integer and in index range it is added,
          * but no notifications are made.
          * Otherwise an exception is thrown.
-         * @param pObject the object (Integer) to add
+         * @param pIndexInBaseList the object (Integer) to add
          * @return true if the set has been modified
          * @throws IllegalArgumentException if the object is null, not an integer
          * @throws IndexOutOfBoundsException if the index is out of range
          */
-        private boolean addIndexInternal(final Object pObject)
+        private boolean addIndexInternal(final Integer pIndexInBaseList)
         {
-            if (pObject==null)
+            if (pIndexInBaseList==null)
             {
                 throw new IllegalArgumentException( "pObject must not be null");
             }
-            if (!(pObject instanceof Integer)) 
+            List<? extends T> baseList = getBaseList();
+            if (pIndexInBaseList <0 || pIndexInBaseList >=baseList.size())
             {
-                throw new IllegalArgumentException( "pObject must be an integer, not a "+pObject.getClass().getName());
+                throw new IndexOutOfBoundsException( "index must be in range from 0 to "+(baseList.size()-1)+": "+ pIndexInBaseList);
             }
-            List baseList = getBaseList();
-            int indexInBaseList = (Integer) pObject;
-            if (indexInBaseList<0 || indexInBaseList>=baseList.size())
-            {
-                throw new IndexOutOfBoundsException( "index must be in range from 0 to "+(baseList.size()-1)+": "+indexInBaseList);
-            }
-            if (mSelectedIndexSet.contains( pObject))
+            if (mSelectedIndexSet.contains( pIndexInBaseList))
             {
                 return false; // already in the selection
             }
@@ -1381,15 +1392,15 @@ public class MultiSelectionInList extends AbstractValueModel
             for (Iterator iter = mSelectedIndexSet.iterator(); iter.hasNext(); indexInOurList++)
             {
                 int index = (Integer) iter.next();
-                if (index>indexInBaseList)
+                if (index> pIndexInBaseList)
                 {
                     break; // we've found our place (indexInOurList is the correct place)
                 }
             }
             // add to our list
-            mSelectedValuesList.add( indexInOurList, baseList.get( indexInBaseList));
+            mSelectedValuesList.add( indexInOurList, baseList.get(pIndexInBaseList));
             // add to index set
-            mSelectedIndexSet.add(indexInBaseList);
+            mSelectedIndexSet.add(pIndexInBaseList);
             return true;
         }
 
@@ -1402,10 +1413,11 @@ public class MultiSelectionInList extends AbstractValueModel
          * @throws IllegalArgumentException if a value is null, not an integer
          * @throws IndexOutOfBoundsException if an index is out of range
          */
-        public boolean addAll(final Collection pCollection)
+        @Override
+        public boolean addAll(final Collection<? extends Integer> pCollection)
         {
             boolean changed = false;
-            for (final Object element : pCollection)
+            for (final Integer element : pCollection)
             {
                 changed |= addIndexInternal(element);
             }
@@ -1438,7 +1450,7 @@ public class MultiSelectionInList extends AbstractValueModel
          * delegates to {@link MultiSelectionInList#mSelectedIndexSet}
          * {@inheritDoc}
          */
-        public boolean containsAll(final Collection pCollection)
+        public boolean containsAll(final Collection<?> pCollection)
         {
             return mSelectedIndexSet.containsAll( pCollection);
         }
@@ -1457,26 +1469,27 @@ public class MultiSelectionInList extends AbstractValueModel
          * {@link MultiSelectionInList#mSelectedIndexSet}
          * {@inheritDoc}
          */
-        public Iterator iterator()
+        public Iterator<Integer> iterator()
         {
             // Caution: we can't return the iterator of the index set 
             // since that would allow modifications without us being notified.
-            return new Iterator() {
+            return new Iterator<Integer>() {
 
                 /**
                  * the base iterator we use for the basic stuff
                  */
-                private Iterator mSelectedIndexIterator = mSelectedIndexSet.iterator();
+                private Iterator<Integer> mSelectedIndexIterator = mSelectedIndexSet.iterator();
                 
                 /**
                  * the last value a call to {@link #next()} returned.
                  */
-                private Object mLastReturnedValue;
+                private Integer mLastReturnedValue;
                 
                 /**
                  * delegates to the selected index iterator
                  * {@inheritDoc}
                  */
+                @Override
                 public boolean hasNext()
                 {
                     return mSelectedIndexIterator.hasNext();
@@ -1487,7 +1500,8 @@ public class MultiSelectionInList extends AbstractValueModel
                  * but stores the delivered value
                  * {@inheritDoc}
                  */
-                public Object next()
+                @Override
+                public Integer next()
                 {
                     mLastReturnedValue = mSelectedIndexIterator.next();
                     return mLastReturnedValue;
@@ -1498,6 +1512,7 @@ public class MultiSelectionInList extends AbstractValueModel
                  * returned object.
                  * {@inheritDoc}
                  */
+                @Override
                 public void remove()
                 {
                     if (mLastReturnedValue==null)
@@ -1511,9 +1526,7 @@ public class MultiSelectionInList extends AbstractValueModel
             };
         }
 
-        /**
-         * {@inheritDoc}
-         */
+        @Override
         public boolean remove(final Object pObject)
         {
             boolean changed = removeElementInternal( pObject);
@@ -1557,10 +1570,8 @@ public class MultiSelectionInList extends AbstractValueModel
             return true;
         }
 
-        /**
-         * {@inheritDoc}
-         */
-        public boolean removeAll(final Collection pCollection)
+        @Override
+        public boolean removeAll(final Collection<?> pCollection)
         {
             boolean changed = false;
             for (final Object element : pCollection)
@@ -1574,15 +1585,13 @@ public class MultiSelectionInList extends AbstractValueModel
             return changed;
         }
 
-        /**
-         * {@inheritDoc}
-         */
-        public boolean retainAll(final Collection pCollection)
+        @Override
+        public boolean retainAll(final Collection<?> pCollection)
         {
             // Note: this could probably be optimized if necessary
             // loop through a copy of our existing elements (backwards for convenience)
             boolean changed = false;
-            List indexesToRemove = new ArrayList(mSelectedIndexSet);
+            List<Integer> indexesToRemove = new ArrayList<>(mSelectedIndexSet);
             for (Iterator iter = indexesToRemove.iterator(); iter.hasNext();)
             {
                 Integer index = (Integer) iter.next();
@@ -1609,6 +1618,7 @@ public class MultiSelectionInList extends AbstractValueModel
          * delegates to {@link MultiSelectionInList#mSelectedIndexSet}
          * {@inheritDoc}
          */
+        @Override
         public int size()
         {
             return mSelectedIndexSet.size();
@@ -1618,6 +1628,7 @@ public class MultiSelectionInList extends AbstractValueModel
          * delegates to {@link MultiSelectionInList#mSelectedIndexSet}
          * {@inheritDoc}
          */
+        @Override
         public Object[] toArray()
         {
             return mSelectedIndexSet.toArray();
@@ -1627,7 +1638,8 @@ public class MultiSelectionInList extends AbstractValueModel
          * delegates to {@link MultiSelectionInList#mSelectedIndexSet}
          * {@inheritDoc}
          */
-        public Object[] toArray(final Object[] pArray)
+        @Override
+        public <E> E[] toArray(final E[] pArray)
         {
             return mSelectedIndexSet.toArray( pArray);
         }
@@ -1636,14 +1648,13 @@ public class MultiSelectionInList extends AbstractValueModel
          * delegates to {@link MultiSelectionInList#mSelectedIndexSet}
          * {@inheritDoc}
          */
+        @Override
         public boolean equals(final Object pObj)
         {
             return mSelectedIndexSet.equals( pObj);
         }
         
-        /**
-         * {@inheritDoc}
-         */
+        @Override
         public String toString()
         {
             return mSelectedIndexSet.toString();
@@ -1655,7 +1666,7 @@ public class MultiSelectionInList extends AbstractValueModel
          */
         private Object writeReplace()
         {
-            return new TreeSet(this);
+            return new TreeSet<Integer>(this);
         }
         
     }

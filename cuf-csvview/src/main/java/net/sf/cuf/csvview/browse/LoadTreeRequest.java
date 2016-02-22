@@ -11,7 +11,7 @@ import java.io.File;
 /**
  * A LoadTreeRequest creates a FilteredTableModel.
  */
-public class LoadTreeRequest extends AbstractRequest implements LoadDataRequest
+public class LoadTreeRequest<T> extends AbstractRequest<T> implements LoadDataRequest<T>
 {
     /** the file node we start from */
     private File  mFile;
@@ -51,9 +51,9 @@ public class LoadTreeRequest extends AbstractRequest implements LoadDataRequest
      * @return a DefaultResponse with a FilteredTableModel as its result if
      *         everything worked, or an Exception as its error if we got problems
      */
-    public Response execute()
+    public Response<T> execute()
     {
-        DefaultResponse response= new DefaultResponse();
+        DefaultResponse<T> response= new DefaultResponse<>();
         try
         {
             FilteredTableModel model= new TreeTableModel(mFile);

@@ -6,8 +6,10 @@ package net.sf.cuf.xfer;
  * A Request knows how to generate the response and who is interested
  * in the result, but is has no knowledge about the dispatching
  * process (@see Dispatch).
+ *
+ * @param <T> Generic type of the {@link Response}, see {@link #execute()}.
  */
-public interface Request
+public interface Request<T>
 {
     /**
      * Sets our dispatch target.
@@ -31,12 +33,12 @@ public interface Request
      * Returns our request delegate.
      * @return request delegate (may be null)
      */
-    public RequestDelegate getDelegate();
+    public RequestDelegate<T> getDelegate();
     /**
      * Generate a response for the current request state.
      * @return the response (must not be null)
      */
-    public Response        execute();
+    public Response<T> execute();
 
     /**
      * A request object may be canceled if this method returns true.

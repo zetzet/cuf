@@ -5,7 +5,7 @@ import net.sf.cuf.xfer.AbstractRequest;
 /**
  * Commmon base class for loading.
  */
-public abstract class AbstractLoadRequest extends AbstractRequest
+public abstract class AbstractLoadRequest<T> extends AbstractRequest<T>
 {
     /** true if the first row contains the header */
     protected boolean     mFirstRowIsHeader;

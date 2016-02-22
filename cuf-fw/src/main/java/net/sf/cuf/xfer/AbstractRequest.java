@@ -5,10 +5,10 @@ package net.sf.cuf.xfer;
  * It provides delegate and dispatch target handling.
  * In most cases, a derived class must only implement the execute() method.
  */
-public abstract class AbstractRequest implements Request
+public abstract class AbstractRequest<T> implements Request<T>
 {
     /** null or our delegate */
-    private RequestDelegate mDelegate;
+    private RequestDelegate<T> mDelegate;
 
     /** null or our target */
     private DispatchTarget  mTarget;
@@ -84,7 +84,7 @@ public abstract class AbstractRequest implements Request
      * Returns our request delegate.
      * @return request delegate (may be null)
      */
-    public RequestDelegate getDelegate()
+    public RequestDelegate<T> getDelegate()
     {
         return mDelegate;
     }

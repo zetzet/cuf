@@ -78,12 +78,12 @@ public class MainDc implements Dc, AppEventSupport
         mOptionDc.init(this, pArgs);
 
         // load first data
-        Request  loadDataRequest= getCurrentRequest();
-        Response response       = mDispatcher.syncExecute(loadDataRequest);
+        Request<FilteredObservableList> loadDataRequest = getCurrentRequest();
+        Response<FilteredObservableList> response = mDispatcher.syncExecute(loadDataRequest);
         FilteredObservableList firstData;
         if (response.isValid())
         {
-            firstData= (FilteredObservableList) response.getResult();
+            firstData= response.getResult();
         }
         else
         {
@@ -91,7 +91,7 @@ public class MainDc implements Dc, AppEventSupport
         }
 
         // now initialize our Pc
-        Map<String, ? super Object> args= new HashMap<String, Object>(pArgs);
+        Map<String, ? super Object> args= new HashMap<>(pArgs);
         args.put(TABLE_ARG, firstData);
         mPc.init(this, args);
     }
@@ -109,9 +109,9 @@ public class MainDc implements Dc, AppEventSupport
      * Small helper to generate the load request depending on the current input selection.
      * @return the current load request, never null
      */
-    private Request getCurrentRequest()
+    private Request<FilteredObservableList> getCurrentRequest()
     {
-        Request request;
+        Request<FilteredObservableList> request;
         String inputSelection= mApplication.getProperty(AppData.INPUT_SELECTION_KEY, AppData.INPUT_SELECTION_FILE);
         if (AppData.INPUT_SELECTION_FILE.equals(inputSelection))
         {
@@ -119,14 +119,14 @@ public class MainDc implements Dc, AppEventSupport
             boolean firstRowIsHeader= Boolean.valueOf(mApplication.getProperty(AppData.FIRST_ROW_IS_HEADER_KEY, AppData.FIRST_ROW_IS_HEADER_DEFAULT));
             String seperator        = mApplication.getProperty(AppData.CSV_SEPARATOR_KEY, AppData.CSV_SEPARATOR_DEFAULT);
             String encoding         = mApplication.getProperty(AppData.ENCODING_NAME_KEY, AppData.ENCODING_NAME_DEFAULT);
-            request= new LoadFileRequest(file, firstRowIsHeader, seperator, encoding);
+            request= new LoadFileRequest<>(file, firstRowIsHeader, seperator, encoding);
 
 
         }
         else
         {
             File tree= new File(mApplication.getProperty(AppData.TREE_NAME_KEY, AppData.TREE_NAME_DEFAULT));
-            request= new LoadTreeRequest(tree);
+            request= new LoadTreeRequest<>(tree);
         }
 
         return request;
@@ -140,7 +140,7 @@ public class MainDc implements Dc, AppEventSupport
     @SuppressWarnings({"UnusedParameters"})
     public void dataSourceChanged(final DataSourceChanged pDataSourceChanged)
     {
-        Request loadDataRequest= getCurrentRequest();
+        Request<FilteredObservableList> loadDataRequest= getCurrentRequest();
         loadDataRequest.setDispatchTarget(this, "loadResponse");
         mDispatcher.asyncDispatchInEDT(loadDataRequest);
     }
@@ -157,7 +157,7 @@ public class MainDc implements Dc, AppEventSupport
                 mApplication.getProperty(AppData.CSV_SEPARATOR_KEY, AppData.CSV_SEPARATOR_DEFAULT);
         String encoding=
                 mApplication.getProperty(AppData.ENCODING_NAME_KEY, AppData.ENCODING_NAME_DEFAULT);
-        Request request= new LoadFileRequest(pFile, firstRowIsHeader, seperator, encoding);
+        Request<?> request = new LoadFileRequest<>(pFile, firstRowIsHeader, seperator, encoding);
         request.setDispatchTarget(this, "loadResponse");
         mDispatcher.asyncDispatchInEDT(request);
     }
@@ -169,7 +169,7 @@ public class MainDc implements Dc, AppEventSupport
      */
     public void openTree(final File pDirectory)
     {
-        Request request= new LoadTreeRequest(pDirectory);
+        Request<FilteredObservableList> request= new LoadTreeRequest<>(pDirectory);
         request.setDispatchTarget(this, "loadResponse");
         mDispatcher.asyncDispatchInEDT(request);
     }
@@ -180,11 +180,11 @@ public class MainDc implements Dc, AppEventSupport
      * @param pResponse the response, containing either a FilteredObservableList as result
      *                  or an Exception as an error.
      */
-    public void loadResponse(final Response pResponse)
+    public void loadResponse(final Response<FilteredObservableList> pResponse)
     {
         if (pResponse.isValid())
         {
-            FilteredObservableList newModel= (FilteredObservableList)pResponse.getResult();
+            FilteredObservableList newModel= pResponse.getResult();
             mPc.setModel(newModel);
         }
         else

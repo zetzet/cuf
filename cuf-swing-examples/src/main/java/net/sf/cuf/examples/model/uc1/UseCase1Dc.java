@@ -146,12 +146,12 @@ public class UseCase1Dc extends AbstractDialogDc implements DialogDc
      * holding the data and the status line and unblock the gui.
      * @param pResponse the response containing either the result or an error
      */
-    public void dataLoaded(final Response pResponse)
+    public <T> void dataLoaded(final Response<T> pResponse)
     {
         String statusText;
         if (pResponse.isValid())
         {
-            ValueModel tableData= (ValueModel)mApp.getAppModel().get(AppData.TABLE_DATA);
+            ValueModel<T> tableData= (ValueModel<T>)mApp.getAppModel().get(AppData.TABLE_DATA);
             tableData.setValue(pResponse.getResult());
             statusText= "Daten geladen";
         }
@@ -192,7 +192,7 @@ public class UseCase1Dc extends AbstractDialogDc implements DialogDc
      * and unblock the gui.
      * @param pResponse the response containing either the result or an error
      */
-    public void dataSaved(final Response pResponse)
+    public void dataSaved(final Response<?> pResponse)
     {
         String statusText;
         if (pResponse.isValid())

@@ -1,14 +1,9 @@
 package net.sf.cuf.csvviewfx.main;
 
-import javafx.beans.value.ChangeListener;
-import javafx.beans.value.ObservableValue;
-import javafx.scene.layout.BorderPane;
-import net.sf.cuf.fw.Application;
-import net.sf.cuf.fw.Dc;
-import net.sf.cuf.fw.Pc;
-import net.sf.cuf.xfer.Response;
 import javafx.application.Platform;
 import javafx.beans.property.BooleanProperty;
+import javafx.beans.value.ChangeListener;
+import javafx.beans.value.ObservableValue;
 import javafx.collections.ListChangeListener;
 import javafx.event.EventHandler;
 import javafx.fxml.FXML;
@@ -22,7 +17,7 @@ import javafx.scene.control.TextField;
 import javafx.scene.control.Tooltip;
 import javafx.scene.control.cell.MapValueFactory;
 import javafx.scene.image.Image;
-import javafx.scene.input.KeyEvent;
+import javafx.scene.layout.BorderPane;
 import javafx.stage.DirectoryChooser;
 import javafx.stage.FileChooser;
 import javafx.stage.Stage;
@@ -31,6 +26,10 @@ import javafx.stage.WindowEvent;
 import net.sf.cuf.csvviewfx.AppData;
 import net.sf.cuf.csvviewfx.data.FilteredObservableList;
 import net.sf.cuf.csvviewfx.util.TableCopyAction;
+import net.sf.cuf.fw.Application;
+import net.sf.cuf.fw.Dc;
+import net.sf.cuf.fw.Pc;
+import net.sf.cuf.xfer.Response;
 
 import java.io.File;
 import java.io.IOException;
@@ -370,7 +369,7 @@ public class MainPc implements Pc
      * Called from our Dc if loading failed.
      * @param pResponse the response containing more information about the failure, never null
      */
-    public void showLoadError(final Response pResponse)
+    public void showLoadError(final Response<?> pResponse)
     {
         StringBuilder sb = new StringBuilder();
         sb.append("BAD NEWS!\n");
