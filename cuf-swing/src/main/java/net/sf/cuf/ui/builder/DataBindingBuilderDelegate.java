@@ -1,27 +1,9 @@
 package net.sf.cuf.ui.builder;
 
-import java.lang.reflect.Constructor;
-import java.text.Format;
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Properties;
-
-import javax.swing.AbstractButton;
-import javax.swing.ButtonGroup;
-import javax.swing.JComboBox;
-import javax.swing.JComponent;
-import javax.swing.JLabel;
-import javax.swing.JList;
-import javax.swing.JTable;
-import javax.swing.text.JTextComponent;
-
-import net.sf.cuf.model.ExternalUpdate;
-import net.sf.cuf.model.ui.FilteringListModelAdapter;
-import org.jdom2.Element;
-
 import net.sf.cuf.model.AspectAdapter;
 import net.sf.cuf.model.BufferedValueHolder;
 import net.sf.cuf.model.DelegateAccess;
+import net.sf.cuf.model.ExternalUpdate;
 import net.sf.cuf.model.IndexedAdapter;
 import net.sf.cuf.model.LOVMapper;
 import net.sf.cuf.model.MixedAccessAdapter;
@@ -36,6 +18,7 @@ import net.sf.cuf.model.converter.TypeConverter;
 import net.sf.cuf.model.ui.ButtonModelAdapter;
 import net.sf.cuf.model.ui.ComboBoxModelAdapter;
 import net.sf.cuf.model.ui.DocumentAdapter;
+import net.sf.cuf.model.ui.FilteringListModelAdapter;
 import net.sf.cuf.model.ui.LOVAdapter;
 import net.sf.cuf.model.ui.LabelAdapter;
 import net.sf.cuf.model.ui.ListModelAdapter;
@@ -44,6 +27,22 @@ import net.sf.cuf.model.ui.MultiSelectionListModelAdapter;
 import net.sf.cuf.model.ui.MultiSelectionTableModelAdapter;
 import net.sf.cuf.model.ui.TableSelectionModel;
 import net.sf.cuf.model.ui.ToolTipAdapter;
+import net.sf.cuf.ui.table.TableFilterPlugin;
+import org.jdom2.Element;
+
+import javax.swing.AbstractButton;
+import javax.swing.ButtonGroup;
+import javax.swing.JComboBox;
+import javax.swing.JComponent;
+import javax.swing.JLabel;
+import javax.swing.JList;
+import javax.swing.JTable;
+import javax.swing.text.JTextComponent;
+import java.lang.reflect.Constructor;
+import java.text.Format;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Properties;
 
 /**
  * The DataBindingBuilderDelegate class handles the "databinding" entry of
@@ -834,13 +833,37 @@ class DataBindingBuilderDelegate implements SwingXMLBuilder.BuilderDelegate
      */
     private Object createTableAdapter(final Element pElement, final SwingXMLBuilder pBuilder) throws IllegalArgumentException
     {
-        String         modelRef  = pElement.getAttributeValue(SwingXMLBuilder.MODELREF_ATTRIBUTE);
-        ValueModel<?>  valueModel= getValueModel(pElement, modelRef, pBuilder);
-        String         tableName = pElement.getAttributeValue(SwingXMLBuilder.WIDGETREF_ATTRIBUTE);
-        Object         table     = pBuilder.getComponentByAnyName(tableName);
+        String              modelRef    = pElement.getAttributeValue(SwingXMLBuilder.MODELREF_ATTRIBUTE);
+        ValueModel<?>       valueModel  = getValueModel(pElement, modelRef, pBuilder);
+        String              tableName   = pElement.getAttributeValue(SwingXMLBuilder.WIDGETREF_ATTRIBUTE);
+        Object              table       = pBuilder.getComponentByAnyName(tableName);
+        TableFilterPlugin   tableFilter = null;
+
         if (!(table instanceof JTable))
         {
             throw SwingXMLBuilder.createException("no JTable found for "+tableName, pElement);
+        }
+
+        //Searching for the optional implementation of the TableFilterPlugin, to enable the filtering
+        Class<?> filterEntryClass = SwingXMLBuilder.getClass(pElement, SwingXMLBuilder.FILTER_CLASS_ATTRIBUTE);
+        if (filterEntryClass!=null)
+        {
+            if (!TableFilterPlugin.class.isAssignableFrom(filterEntryClass))
+            {
+                throw SwingXMLBuilder.createException("parameter " + SwingXMLBuilder.FILTER_CLASS_ATTRIBUTE + " (" +
+                                                      filterEntryClass.getName() +
+                                                      ") is not a TypeConverter", pElement);
+            }
+
+            try
+            {
+                tableFilter = (TableFilterPlugin) filterEntryClass.newInstance();
+            }
+            catch (Exception e)
+            {
+                throw SwingXMLBuilder.createException("Could not instantiate type converter " +
+                                                      filterEntryClass.getName(), e, pElement);
+            }
         }
 
         // we generate a TableSelectionModel if there is a class attribute,
@@ -895,7 +918,7 @@ class DataBindingBuilderDelegate implements SwingXMLBuilder.BuilderDelegate
             // create adapter
             TableSelectionModel tableSelectionModel= new TableSelectionModel(
                     (JTable)table, (SelectionInList<?>)valueModel,
-                    listEntryClass, mappings, sortable);
+                    listEntryClass, mappings, sortable, tableFilter);
 
             back= tableSelectionModel;
         }
@@ -968,7 +991,8 @@ class DataBindingBuilderDelegate implements SwingXMLBuilder.BuilderDelegate
                                            (SelectionInList<?>)valueModel,
                                            mappings,
                                            sortable,
-                                           columnForInitialSorting);
+                                           columnForInitialSorting,
+                                           tableFilter);
                 back= listTableMapper;
             }
             else
@@ -978,9 +1002,15 @@ class DataBindingBuilderDelegate implements SwingXMLBuilder.BuilderDelegate
                                                             (MultiSelectionInList)valueModel,
                                                             mappings,
                                                             sortable,
-                                                            columnForInitialSorting);
+                                                            columnForInitialSorting,
+                                                            tableFilter);
                 back= multiListTableAdapter;
             }
+        }
+
+        if(tableFilter != null)
+        {
+            tableFilter.setupFilter((JTable) table);
         }
 
         return back;

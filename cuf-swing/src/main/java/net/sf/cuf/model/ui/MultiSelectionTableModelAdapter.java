@@ -24,6 +24,7 @@ import net.sf.cuf.model.MultiSelectionInList;
 import net.sf.cuf.model.ui.ListTableMapper.Mapping;
 import net.sf.cuf.model.ui.ListTableMapperBase.IdentityIndexConverter;
 import net.sf.cuf.ui.builder.SwingXMLBuilder;
+import net.sf.cuf.ui.table.TableFilterPlugin;
 
 /**
  * This class maps the content of List of a {@link MultiSelectionInList} ValueModel to a
@@ -64,6 +65,8 @@ public class MultiSelectionTableModelAdapter implements TableModel, ListSelectio
     /** List of Mapping objects, contains a DelegateAccess object
       * or each column, never null */
     private List<Mapping>          mColumnMapping;
+    /** our table filter plugin */
+    private TableFilterPlugin mTableFilterPlugin;
 
     /** the shared identity converter */
     private static final IndexConverter IDENTITY_CONVERTER= new IdentityIndexConverter();
@@ -101,9 +104,37 @@ public class MultiSelectionTableModelAdapter implements TableModel, ListSelectio
     public MultiSelectionTableModelAdapter(final JTable pTable, final MultiSelectionInList pValueModel, final List<Mapping> pMapping,
                            final boolean pSortable, final int pColumnForInitialSorting)
     {
+        this(pTable, pValueModel, pMapping, pSortable, pColumnForInitialSorting, null);
+    }
+
+    /**
+     * Create a new adaption object between a JTable and a {@link MultiSelectionInList} value model.
+     * This object is also set as the JTable's TableModel.
+     * @param pTable the table for which we provide TableModel behaviour and connect to the {@link ListSelectionModel}
+     * @param pValueModel the value model that drives the table (data, selection)
+     *                    and gets updated by the table (selection only)
+     * @param pMapping non-null List containing {@link Mapping} objects
+     * @param pSortable true if table is sortable
+     * @param pColumnForInitialSorting -1 or the column index for initial sorting
+     * @param pTableFilterPlugin our table filter plugin, may be null
+     * @throws IllegalArgumentException if a parameter is bogus
+     */
+    public MultiSelectionTableModelAdapter(final JTable pTable, final MultiSelectionInList pValueModel, final List<Mapping> pMapping,
+                                           final boolean pSortable, final int pColumnForInitialSorting, final TableFilterPlugin pTableFilterPlugin)
+    {
+        mTableFilterPlugin= pTableFilterPlugin;
         mColumnMapping= Collections.emptyList();
         init(pTable, pValueModel);
         setColumnMapping(pTable, pMapping, pSortable, pColumnForInitialSorting);
+    }
+
+    /**
+     * Getter for TableFilterPlugin
+     * @return mTableFilterPlugin
+     */
+    public TableFilterPlugin getTableFilterPlugin()
+    {
+        return mTableFilterPlugin;
     }
 
     /*
@@ -458,7 +489,10 @@ public class MultiSelectionTableModelAdapter implements TableModel, ListSelectio
             for (int checkIndex = fromViewIndex; checkIndex <= toViewIndex; checkIndex++)
             {
                 boolean selected = mTable.isRowSelected( checkIndex);
-                int modelIndex = mIndexConverter.convert2ModelIndex( checkIndex);
+
+                //Bugfix to include the rowsorter from swing
+                int tableModelIndex = mTable.convertRowIndexToModel(checkIndex);
+                int modelIndex = mIndexConverter.convert2ModelIndex( tableModelIndex);
                 if (selected)
                 {
                     selectionIndexSet.add( modelIndex);

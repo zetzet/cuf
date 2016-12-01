@@ -1,0 +1,474 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+
+<!--
+    Version 2.0 of the xml2swing DTD
+    Jürgen Zeller, jzeller@jzeller.eu, 2015-09-29
+    add the doctype via
+        <!DOCTYPE xml2swing PUBLIC "CUF_DTD_2_0" "http://www.sdm.com/dtd/xml2swing-2.0.dtd">
+    to your SwingXML description.
+  -->
+
+<!ELEMENT xml2swing (nonvisual?,visual?,connect?,databinding?,statehandling?)>
+
+<!--
+    A) non visual stuff (object's, resource bundle's and action's)
+  -->
+<!ELEMENT nonvisual (object|resource|action)*>
+<!ELEMENT object    EMPTY>
+<!ELEMENT resource  EMPTY>
+<!ELEMENT action    (text|accelerator|mnemonic|tooltip|icon|isToggle|property)*>
+<!ELEMENT isToggle  EMPTY>
+<!ATTLIST object    id       CDATA   #REQUIRED
+                    class    CDATA   #REQUIRED
+                    constant CDATA   #IMPLIED>
+<!ATTLIST resource  id       CDATA   #IMPLIED
+                    basename CDATA   #REQUIRED>  <!-- default id is 'ResourceBundle' -->
+<!ATTLIST action    id       CDATA   #REQUIRED
+                    class    CDATA   #IMPLIED>
+
+
+<!--
+     B) visual stuff (widgets and their decoration)
+  -->
+<!ELEMENT visual (frame|dialog|panel|any|button|label|radiobutton|togglebutton|checkbox|textfield|passwordfield|textarea|combobox|slider|scrollpane|tabbedpane|list|table|tree|separator|separatorpanel|menubar|menu|menuitem|toolbar|toolbaritem|popup)*>
+
+<!-- widgets -->
+<!ELEMENT frame         (dialog|panel|any|button|label|togglebutton|checkbox|textfield|passwordfield|textarea|combobox|slider|splitpane|scrollpane|list|table|tree|separator|separatorpanel|menubar|toolbar|title|icon|layoutmanager|minsize|maxsize|prefsize)*>
+<!ELEMENT dialog        (panel|any|button|label|togglebutton|checkbox|textfield|passwordfield|textarea|combobox|slider|splitpane|scrollpane|list|table|tree|separator|separatorpanel|title|layoutmanager|minsize|maxsize|prefsize)*>
+<!ELEMENT panel         (panel|any|button|label|radiobutton|togglebutton|checkbox|textfield|passwordfield|textarea|combobox|slider|splitpane|scrollpane|tabbedpane|list|table|tree|separator|separatorpanel|title|tooltip|layoutmanager|builder|constraint|border|property|shortcut|minsize|maxsize|prefsize)*>
+<!ELEMENT any           ANY> <!-- decorations that fit due to inheritance are applied-->
+<!ELEMENT button        (text|property|title|mnemonic|tooltip|icon|constraint|border|minsize|maxsize|prefsize)*>
+<!ELEMENT label         (text|property|title|mnemonic|tooltip|icon|constraint|border|minsize|maxsize|prefsize)*>
+<!ELEMENT radiobutton   (text|property|title|mnemonic|tooltip|icon|constraint|border|minsize|maxsize|prefsize)*>
+<!ELEMENT togglebutton  (text|property|title|mnemonic|tooltip|icon|constraint|border|minsize|maxsize|prefsize)*>
+<!ELEMENT checkbox      (text|property|title|mnemonic|tooltip|icon|constraint|border|minsize|maxsize|prefsize)*>
+<!ELEMENT textfield     (title|property|tooltip|constraint|border|shortcut|minsize|maxsize|prefsize)*>
+<!ELEMENT passwordfield (title|property|tooltip|constraint|border|minsize|maxsize|prefsize)*>
+<!ELEMENT textarea      (title|property|tooltip|constraint|border|minsize|maxsize|prefsize)*>
+<!ELEMENT combobox      (title|property|tooltip|constraint|comboitem|border|minsize|maxsize|prefsize)*>
+<!ELEMENT slider        (title|property|tooltip|constraint|border|minsize|maxsize|prefsize)*>
+<!ELEMENT splitpane     (title|property|constraint|panel|any|button|label|radiobutton|togglebutton|checkbox|textfield|passwordfield|textarea|combobox|slider|splitpane|scrollpane|list|table|tree|separator|separatorpanel|border|minsize|maxsize|prefsize)*>
+<!ELEMENT scrollpane    (title|property|constraint|panel|any|button|label|radiobutton|togglebutton|checkbox|textfield|passwordfield|textarea|combobox|slider|splitpane|scrollpane|list|table|tree|separator|separatorpanel|border|minsize|maxsize|prefsize)*>
+<!ELEMENT tabbedpane    (title|property|tooltip|constraint|panel|any|button|label|radiobutton|togglebutton|checkbox|textfield|passwordfield|textarea|combobox|slider|splitpane|scrollpane|list|table|tree|separator|separatorpanel|tabmapping|border|minsize|maxsize|prefsize)*>
+<!ELEMENT list          (title|property|tooltip|constraint|border|minsize|maxsize|prefsize)*>
+<!ELEMENT table         (title|property|tooltip|constraint|border|minsize|maxsize|prefsize)*>
+<!ELEMENT tree          (title|property|tooltip|constraint|border|minsize|maxsize|prefsize)*>
+<!ELEMENT separator     (constraint)?>
+<!ELEMENT separatorpanel (text|property|constraint)*>
+<!ELEMENT menubar       (menu|property|border)*>
+<!ELEMENT menu          (menu|menuitem|property|text|mnemonic|tooltip|icon|separator|border)*>
+<!ELEMENT menuitem      (text|property|mnemonic|accelerator|tooltip|icon|border)*>
+<!ELEMENT toolbar       (toolbaritem|property|separator|border)*>
+<!ELEMENT toolbaritem   (text|property|mnemonic|tooltip|icon|border)*>
+<!ELEMENT popup         (title|property|popupitem|popupmenu|popupref|separator|border)*>
+<!ELEMENT popupmenu     (text|property|mnemonic|tooltip|icon|popupitem|separator|border)*>
+<!ELEMENT popupitem     (text|property|mnemonic|tooltip|icon|border)*>
+<!ATTLIST frame         id            CDATA            #IMPLIED
+                        closeAction   CDATA            #IMPLIED
+                        default       CDATA            #IMPLIED>
+<!ATTLIST dialog        id            CDATA            #IMPLIED
+                        escapeAction  CDATA            #IMPLIED
+                        closeAction   CDATA            #IMPLIED
+                        default       CDATA            #IMPLIED
+                        modal         (true|false)     #IMPLIED>
+<!ATTLIST panel         id            CDATA            #IMPLIED>
+<!ATTLIST any           id            CDATA            #IMPLIED
+                        class         CDATA            #REQUIRED
+                        importNames   (true|false)     #IMPLIED>
+<!ATTLIST button        id            CDATA            #IMPLIED
+                        editable      (true|false)     #IMPLIED
+                        actionref     CDATA            #IMPLIED>
+<!ATTLIST label         id            CDATA            #IMPLIED
+                        labelfor      CDATA            #IMPLIED
+                        align         (left|center|right) #IMPLIED>
+<!ATTLIST radiobutton   id            CDATA            #IMPLIED
+                        actionref     CDATA            #IMPLIED
+                        default       (true|false)     #IMPLIED>
+<!ATTLIST togglebutton  id            CDATA            #IMPLIED
+                        actionref     CDATA            #IMPLIED>
+<!ATTLIST checkbox      id            CDATA            #IMPLIED
+                        actionref     CDATA            #IMPLIED
+                        enabled       (true|false)     #IMPLIED
+                        selected      (true|false)     #IMPLIED>
+<!ATTLIST textfield     id            CDATA            #IMPLIED
+                        enabled       (true|false)     #IMPLIED
+                        editable      (true|false)     #IMPLIED
+                        document      CDATA            #IMPLIED
+                        columns       CDATA            #IMPLIED
+                        align         (left|center|right) #IMPLIED
+                        maskFormat    CDATA            #IMPLIED
+                        dateFormat    CDATA            #IMPLIED
+                        numberFormat  CDATA            #IMPLIED>
+<!ATTLIST passwordfield id            CDATA            #IMPLIED>
+<!ATTLIST textarea      id            CDATA            #IMPLIED
+                        editable      (true|false)     #IMPLIED
+                        linewrap      (true|false)     #IMPLIED>
+<!ATTLIST combobox      id            CDATA            #IMPLIED
+                        enabled       (true|false)     #IMPLIED>
+<!ATTLIST slider        id            CDATA            #IMPLIED>
+<!ATTLIST splitpane     id            CDATA            #IMPLIED
+                        orientation   (0|1)            #IMPLIED
+                        oneTouchExpandable (true|false) #IMPLIED>
+<!ATTLIST scrollpane    id            CDATA            #IMPLIED
+                        verticalScrollBar   (never|always|asNeeded) #IMPLIED
+                        horizontalScrollBar (never|always|asNeeded) #IMPLIED>
+<!ATTLIST tabbedpane    id            CDATA            #IMPLIED
+                        tabPlacement  (1|2|3|4)        #IMPLIED>
+<!ATTLIST list          id            CDATA            #IMPLIED>
+<!ATTLIST table         id            CDATA            #IMPLIED>
+<!ATTLIST tree          id            CDATA            #IMPLIED>
+<!ATTLIST menubar       id            CDATA            #IMPLIED>
+<!ATTLIST menu          id            CDATA            #IMPLIED>
+<!ATTLIST menuitem      id            CDATA            #IMPLIED
+                        actionref     CDATA            #IMPLIED>
+<!ATTLIST toolbar       id            CDATA            #IMPLIED>
+<!ATTLIST toolbaritem   id            CDATA            #IMPLIED
+                        enabled       (true|false)     #IMPLIED
+                        actionref     CDATA            #IMPLIED>
+<!ATTLIST popup         id            CDATA            #IMPLIED>
+<!ATTLIST popupmenu     id            CDATA            #IMPLIED>
+<!ATTLIST popupitem     id            CDATA            #IMPLIED
+                        actionref     CDATA            #IMPLIED>
+
+<!-- decorations -->
+<!ELEMENT property          EMPTY>
+<!ELEMENT text              (#PCDATA)>
+<!ELEMENT title             (#PCDATA)>
+<!ELEMENT mnemonic          (#PCDATA)>
+<!ELEMENT accelerator       (#PCDATA)>
+<!ELEMENT shortcut          EMPTY>
+<!ELEMENT tooltip           (#PCDATA)>
+<!ELEMENT icon              EMPTY>
+<!ELEMENT comboitem         (#PCDATA)>
+<!ELEMENT tabmapping        (tabitem)*>
+<!ELEMENT tabitem           (title|icon|tooltip)*>
+<!ELEMENT popupref          EMPTY>
+<!ELEMENT layoutmanager     (hgap|vgap|axis|align|columns|rows|columngroups|rowgroups)*>
+<!ELEMENT hgap              (#PCDATA)>
+<!ELEMENT vgap              (#PCDATA)>
+<!ELEMENT axis              (#PCDATA)>
+<!ELEMENT align             (#PCDATA)>
+<!ELEMENT columns           (#PCDATA)>
+<!ELEMENT rows              (#PCDATA)>
+<!ELEMENT columngroups      (#PCDATA)>
+<!ELEMENT rowgroups         (#PCDATA)>
+<!ELEMENT constraint        (#PCDATA|gridx|gridy|fill|gridwidth|gridheight|weightx|weighty|insets|anchor|ipadx|ipady|linebreak)*>
+     <!-- constraint content depends on type attribute -->
+<!ELEMENT gridx             (#PCDATA)>
+<!ELEMENT gridy             (#PCDATA)>
+<!ELEMENT fill              (#PCDATA)>
+<!ELEMENT gridwidth         (#PCDATA)>
+<!ELEMENT gridheight        (#PCDATA)>
+<!ELEMENT weightx           (#PCDATA)>
+<!ELEMENT weighty           (#PCDATA)>
+<!ELEMENT insets            (top|left|bottom|right)*>
+<!ELEMENT top               (#PCDATA)>
+<!ELEMENT left              (#PCDATA)>
+<!ELEMENT bottom            (#PCDATA)>
+<!ELEMENT right             (#PCDATA)>
+<!ELEMENT anchor            (#PCDATA)>
+<!ELEMENT ipadx             (#PCDATA)>
+<!ELEMENT ipady             (#PCDATA)>
+<!ELEMENT linebreak         (#PCDATA)>
+<!ELEMENT border            (color|thickness|top|left|bottom|right|dlu|border)*>
+<!ELEMENT color             EMPTY>
+<!ELEMENT dlu               (#PCDATA)> <!-- may be dlu2, dlu4, dlu7, dlu14, buttonbar_gap, dialog, tabbed_dialog -->
+<!ELEMENT thickness         (#PCDATA)>
+<!ELEMENT builder           (layoutmanager|text)?>
+
+<!ELEMENT minsize			(#PCDATA)>
+<!ELEMENT maxsize			(#PCDATA)>
+<!ELEMENT prefsize			(#PCDATA)>
+
+<!ATTLIST property          key     CDATA            #REQUIRED
+                            value   CDATA            #IMPLIED
+                            boolean (true|false)     #IMPLIED
+                            int     CDATA            #IMPLIED
+                            ref     CDATA            #IMPLIED>
+<!ATTLIST text              lang    CDATA            #IMPLIED>
+<!ATTLIST title             lang    CDATA            #IMPLIED>
+<!ATTLIST mnemonic          lang    CDATA            #IMPLIED>
+<!ATTLIST accelerator       lang    CDATA            #IMPLIED>
+<!ATTLIST shortcut          key     CDATA            #REQUIRED
+                            modifiers CDATA          #IMPLIED
+                            condition CDATA          #IMPLIED
+                            actionref CDATA          #REQUIRED>
+<!ATTLIST tooltip           lang    CDATA            #IMPLIED>
+<!ATTLIST icon              lang    CDATA            #IMPLIED
+                            name    CDATA            #REQUIRED>
+<!ATTLIST comboitem         lang    CDATA            #IMPLIED>
+<!ATTLIST tabitem           ref     CDATA            #IMPLIED>
+<!ATTLIST popupref          ref     CDATA            #REQUIRED>
+<!ATTLIST layoutmanager     type    (gridbag | grid | null | border | box | card | flow | table | form | flexiblegrid) #IMPLIED
+                            class   CDATA            #IMPLIED>
+<!ATTLIST constraint        type    (gridbag | flexiblegrid)  #IMPLIED>
+    <!-- no constraint type: PCDATA is taken as a String constraint -->
+<!ATTLIST border            type    (line | etched | bevel | empty | matte) #REQUIRED
+                            sunken  (raised|lowered) #IMPLIED>
+    <!-- for title borders see the title element -->
+<!ATTLIST color             r       CDATA            #REQUIRED
+                            g       CDATA            #REQUIRED
+                            b       CDATA            #REQUIRED
+                            a       CDATA            #IMPLIED>
+<!ATTLIST builder           type    (default)        #IMPLIED
+                            command CDATA            #IMPLIED>
+
+
+<!--
+     C) connect stuff
+  -->
+<!ELEMENT connect (buttonAction|comboboxAction|textfieldAction|menuAction|actionAction|
+                   caretAction|changeAction|focusAction|listSelectionAction|
+                   propertyChangeAction|treeSelectionAction)*>
+<!ELEMENT buttonAction          EMPTY>
+<!ELEMENT comboboxAction        EMPTY>
+<!ELEMENT textfieldAction       EMPTY>
+<!ELEMENT menuAction            EMPTY>
+<!ELEMENT actionAction          EMPTY>
+<!ELEMENT caretAction           EMPTY>
+<!ELEMENT changeAction          EMPTY> <!-- changeAction is also used for ValueModel's below -->
+<!ELEMENT focusAction           EMPTY>
+<!ELEMENT listSelectionAction   EMPTY>
+<!ELEMENT propertyChangeAction  EMPTY>
+<!ELEMENT treeSelectionAction   EMPTY>
+<!ELEMENT documentAction        EMPTY>
+<!-- deprecated, use actionAction instead -->
+<!ATTLIST buttonAction      source  CDATA   #REQUIRED
+                            target  CDATA   #REQUIRED
+                            method  CDATA   #REQUIRED>
+<!-- deprecated, use actionAction instead -->
+<!ATTLIST comboboxAction    source  CDATA   #REQUIRED
+                            target  CDATA   #REQUIRED
+                            method  CDATA   #REQUIRED>
+<!-- deprecated, use actionAction instead -->
+<!ATTLIST textfieldAction   source  CDATA   #REQUIRED
+                            target  CDATA   #REQUIRED
+                            method  CDATA   #REQUIRED>
+<!-- deprecated, use actionAction instead -->
+<!ATTLIST menuAction        source  CDATA   #REQUIRED
+                            target  CDATA   #REQUIRED
+                            method  CDATA   #REQUIRED>
+<!ATTLIST actionAction      source  CDATA   #REQUIRED
+                            target  CDATA   #REQUIRED
+                            method  CDATA   #REQUIRED>
+<!ATTLIST caretAction       source  CDATA   #REQUIRED
+                            target  CDATA   #REQUIRED
+                            method  CDATA   #REQUIRED>
+<!ATTLIST changeAction      source  CDATA   #REQUIRED
+                            target  CDATA   #REQUIRED
+                            method  CDATA   #REQUIRED>
+<!ATTLIST focusAction       source  CDATA   #REQUIRED
+                            target  CDATA   #REQUIRED
+                            method  CDATA   #REQUIRED>
+<!ATTLIST listSelectionAction source  CDATA #REQUIRED
+                            target  CDATA   #REQUIRED
+                            method  CDATA   #REQUIRED>
+<!ATTLIST propertyChangeAction source CDATA #REQUIRED
+                            target  CDATA   #REQUIRED
+                            method  CDATA   #REQUIRED>
+<!ATTLIST treeSelectionAction source CDATA  #REQUIRED
+                            target  CDATA   #REQUIRED
+                            method  CDATA   #REQUIRED>
+<!ATTLIST documentAction    source  CDATA   #REQUIRED
+                            target  CDATA   #REQUIRED
+                            method  CDATA   #REQUIRED>
+
+
+<!--
+     D) ValueModel stuff
+  -->
+<!ELEMENT databinding   (valueholder|bufferedholder|aspectadapter|
+                         indexedadapter|indexinlist|
+                         propertiesadapter|typeconverter|formatconverter|regexpconverter|converterinsync|
+                         selectioninlist|multiselectioninlist|
+                         setvalue|documentadapter|buttonadapter|comboboxadapter|tableadapter|listadapter|
+                         filteringlistadapter|changeAction|lovmapper|tooltipadapter|labeladapter|lovadapter)*>
+<!ELEMENT valueholder       EMPTY>
+<!ELEMENT bufferedholder    EMPTY>
+<!ELEMENT aspectadapter     EMPTY>
+<!ELEMENT indexedadapter    EMPTY>
+<!ELEMENT indexinlist       EMPTY>
+<!ELEMENT propertiesadapter EMPTY>
+<!ELEMENT typeconverter     EMPTY>
+<!ELEMENT formatconverter   EMPTY>
+<!ELEMENT regexpconverter   EMPTY>
+<!ELEMENT converterinsync   EMPTY>
+<!ELEMENT selectioninlist   EMPTY>
+<!ELEMENT multiselectioninlist   EMPTY>
+<!ELEMENT setvalue          (#PCDATA)>
+<!ELEMENT documentadapter   EMPTY>
+<!ELEMENT buttonadapter     EMPTY>
+<!ELEMENT comboboxadapter   EMPTY>
+<!ELEMENT listadapter       EMPTY>
+<!ELEMENT filteringlistadapter   EMPTY>
+<!ELEMENT tableadapter      (column)*>
+<!ELEMENT column            (title)*>
+<!ELEMENT lovmapper         EMPTY>
+<!ELEMENT tooltipadapter    EMPTY>
+<!ELEMENT labeladapter      EMPTY>
+<!ELEMENT lovadapter        EMPTY>
+<!ATTLIST valueholder       id          CDATA   #REQUIRED
+                            extUpdRef   CDATA   #IMPLIED>
+<!ATTLIST bufferedholder    id          CDATA   #REQUIRED
+                            subject     CDATA   #REQUIRED
+                            trigger     CDATA   #REQUIRED
+                            deepcopy    CDATA   #IMPLIED
+                            extUpdRef   CDATA   #IMPLIED>
+<!ATTLIST aspectadapter     id          CDATA   #REQUIRED
+                            trigger     CDATA   #REQUIRED
+                            class       CDATA   #IMPLIED
+                            setprefix   CDATA   #IMPLIED
+                            getprefix   CDATA   #IMPLIED
+                            access      CDATA   #REQUIRED
+                            extUpdRef   CDATA   #IMPLIED>
+<!ATTLIST propertiesadapter id          CDATA   #REQUIRED
+                            ref         CDATA   #REQUIRED
+                            key         CDATA   #REQUIRED
+                            default     CDATA   #REQUIRED
+                            extUpdRef   CDATA   #IMPLIED>
+<!ATTLIST typeconverter     id          CDATA   #REQUIRED
+                            trigger     CDATA   #REQUIRED
+                            class       CDATA   #REQUIRED
+                            extUpdRef   CDATA   #IMPLIED>
+<!ATTLIST formatconverter   id          CDATA   #REQUIRED
+                            trigger     CDATA   #REQUIRED
+                            class       CDATA   #REQUIRED
+                            format      CDATA   #IMPLIED
+                            invert (true|false) #IMPLIED
+                            extUpdRef   CDATA   #IMPLIED>
+<!ATTLIST regexpconverter   id          CDATA   #REQUIRED
+                            trigger     CDATA   #REQUIRED
+                            format      CDATA   #IMPLIED
+                            block  (true|false) #IMPLIED
+                            extUpdRef   CDATA   #IMPLIED>
+<!ATTLIST converterinsync   id          CDATA   #REQUIRED
+                            ref         CDATA   #REQUIRED
+                            extUpdRef   CDATA   #IMPLIED>
+<!ATTLIST indexedadapter    id          CDATA   #REQUIRED
+                            trigger     CDATA   #REQUIRED
+                            extUpdRef   CDATA   #IMPLIED>
+<!ATTLIST indexinlist       id          CDATA   #REQUIRED
+                            ref         CDATA   #REQUIRED
+                            extUpdRef   CDATA   #IMPLIED>
+<!ATTLIST selectioninlist   id          CDATA   #REQUIRED
+                            modelref    CDATA   #REQUIRED
+                            extUpdRef   CDATA   #IMPLIED>
+<!ATTLIST multiselectioninlist   id          CDATA   #REQUIRED
+                                 modelref    CDATA   #REQUIRED
+                            extUpdRef   CDATA   #IMPLIED>
+<!ATTLIST setvalue          modelref    CDATA   #IMPLIED
+                            ref         CDATA   #IMPLIED
+                            access      CDATA   #IMPLIED
+                            class       CDATA   #IMPLIED
+                            boolean (true|false) #IMPLIED>
+<!-- setvalue: modelref required for setting a value of a value model -->                            
+<!--           ref and access required for setting a value of an attribute of a non visual object -->
+<!ATTLIST documentadapter   id          CDATA   #IMPLIED
+                            modelref    CDATA   #REQUIRED
+                            widgetref   CDATA   #REQUIRED>
+<!ATTLIST buttonadapter     id          CDATA   #IMPLIED
+                            modelref    CDATA   #REQUIRED
+                            widgetref   CDATA   #REQUIRED
+                            invert (true|false) #IMPLIED>
+<!ATTLIST comboboxadapter   id          CDATA   #IMPLIED
+                            modelref    CDATA   #REQUIRED
+                            widgetref   CDATA   #REQUIRED>
+<!ATTLIST listadapter       id          CDATA   #IMPLIED
+                            modelref    CDATA   #REQUIRED
+                            class       CDATA   #IMPLIED
+                            accessref   CDATA   #IMPLIED
+                            widgetref   CDATA   #REQUIRED>
+<!ATTLIST filteringlistadapter id       CDATA   #IMPLIED
+                            modelref    CDATA   #REQUIRED
+                            class       CDATA   #IMPLIED
+                            accessref   CDATA   #IMPLIED
+                            widgetref   CDATA   #REQUIRED>
+<!ATTLIST tableadapter      id          CDATA   #IMPLIED
+                            modelref    CDATA   #REQUIRED
+                            class       CDATA   #IMPLIED
+                            widgetref   CDATA   #REQUIRED
+                            sortable (true|false) #IMPLIED
+                            filterClass CDATA #IMPLIED
+                            initialsortingcolumn CDATA #IMPLIED>
+<!ATTLIST column            access      CDATA   #IMPLIED
+                            modelref    CDATA   #IMPLIED
+                            class       CDATA   #IMPLIED
+                            prefwidth   CDATA   #IMPLIED
+                            align (left|center|right) #IMPLIED
+                            order       CDATA   #IMPLIED
+                            comparatorclass CDATA #IMPLIED
+                            sortable (true|false) #IMPLIED
+                            sortmodelref CDATA  #IMPLIED
+                            editable (true|false) #IMPLIED>
+<!ATTLIST lovmapper         id          CDATA   #REQUIRED
+                            lovsref     CDATA   #REQUIRED
+                            modelref    CDATA   #REQUIRED>
+<!ATTLIST tooltipadapter    id          CDATA   #IMPLIED
+                            modelref    CDATA   #REQUIRED
+                            widgetref   CDATA   #REQUIRED>
+<!ATTLIST labeladapter      id          CDATA   #IMPLIED
+                            modelref    CDATA   #REQUIRED
+                            widgetref   CDATA   #REQUIRED>
+<!ATTLIST lovadapter        id          CDATA   #IMPLIED
+                            modelref    CDATA   #REQUIRED
+                            widgetref   CDATA   #REQUIRED
+                            itemsref    CDATA   #IMPLIED
+                            keysref     CDATA   #IMPLIED
+                            items       CDATA   #IMPLIED
+                            keys        CDATA   #IMPLIED
+                            unselected  CDATA   #IMPLIED>
+
+
+<!--
+     E) State/StateAdapter stuff
+  -->
+<!ELEMENT statehandling (state|expression|stateAdapter|setstate)*>
+<!ELEMENT state         EMPTY>
+<!ELEMENT expression    (and|andNot|or|orNot|xor|xorNot)*>
+<!ELEMENT and           EMPTY>
+<!ELEMENT andNot        EMPTY>
+<!ELEMENT or            EMPTY>
+<!ELEMENT orNot         EMPTY>
+<!ELEMENT xor           EMPTY>
+<!ELEMENT xorNot        EMPTY>
+<!ELEMENT stateAdapter  (adaptee|color|border)*>
+<!ELEMENT adaptee       EMPTY>
+<!ELEMENT setstate      EMPTY>
+<!ATTLIST state             id      CDATA           #REQUIRED
+                            type    (simple|custom|value|
+                                     enabled|selected|document|
+                                     listSelection|listFill|tableFill|
+                                     treeFill|treeSelection|nullState|
+                                     equals|collectionFill|regexp|minmax)
+                                                    #REQUIRED
+                            class   CDATA           #IMPLIED
+                            ref     CDATA           #IMPLIED
+                            ref2    CDATA           #IMPLIED
+                            value   CDATA           #IMPLIED
+                            min     CDATA           #IMPLIED
+                            max     CDATA           #IMPLIED
+                            invert  (true|false)    #IMPLIED>
+<!ATTLIST expression        id      CDATA           #REQUIRED
+                            ref     CDATA           #REQUIRED
+                            invert  (true|false)    #IMPLIED>
+<!ATTLIST and               ref     CDATA           #REQUIRED
+                            invert  (true|false)    #IMPLIED>
+<!ATTLIST andNot            ref     CDATA           #REQUIRED>
+<!ATTLIST or                ref     CDATA           #REQUIRED
+                            invert  (true|false)    #IMPLIED>
+<!ATTLIST orNot             ref     CDATA           #REQUIRED>
+<!ATTLIST xor               ref     CDATA           #REQUIRED
+                            invert  (true|false)    #IMPLIED>
+<!ATTLIST xorNot            ref     CDATA           #REQUIRED>
+<!ATTLIST stateAdapter      id      CDATA           #IMPLIED
+                            type    (custom|editable|enabled|tableEnabled|
+                                     selected|visible|border|background)
+                                                    #REQUIRED
+                            class   CDATA           #IMPLIED
+                            deep    (true|false)    #IMPLIED
+                            ref     CDATA           #REQUIRED>
+<!ATTLIST adaptee           ref     CDATA           #REQUIRED
+                            invert  (true|false)    #IMPLIED>
+<!ATTLIST setstate          id      CDATA           #REQUIRED
+                            enabled (true|false)    #REQUIRED>
+

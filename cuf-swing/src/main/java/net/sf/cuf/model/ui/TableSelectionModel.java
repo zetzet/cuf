@@ -12,6 +12,7 @@ import javax.swing.JTable;
 import javax.swing.event.TableModelEvent;
 
 import net.sf.cuf.model.SelectionInList;
+import net.sf.cuf.ui.table.TableFilterPlugin;
 
 /**
  * This class maps the content of List of a SelectionInList ValueModel to a
@@ -35,6 +36,8 @@ public class TableSelectionModel extends ListTableMapperBase
     private Class               mListEntryClass;
     /** List of Mapping objects, never null */
     private List<Mapping>       mColumnMapping;
+    /** our table filter plugin, may be null */
+    private TableFilterPlugin   mTableFilterPlugin;
 
     /** maps primitive types to the matching non-primitve peer class */
     private static final Map    PRIMITVE_MAPPER;
@@ -109,9 +112,46 @@ public class TableSelectionModel extends ListTableMapperBase
         setColumnMapping(pTable, pMapping, pSortable);
     }
 
+    /**
+     * Create a new adaption object between a JTable and a SelectionInList value model.
+     * This object is also set as the JTable's TableModel and ListSelectionModel.
+     * @param pTable the table for which we provide TableModel and ListSelectionModel behaviour
+     * @param pValueModel the value model that drives the table (data, selection)
+     *                    and gets updated by the table (selection only)
+     * @param pListEntry the class of a list entry in the value model
+     * @param pMapping non-null List containing Mapping objects
+     * @param pSortable true if table is sortable
+     * @param pTableFilterPlugin our table filter plugin, may be null
+     * * @throws IllegalArgumentException if a parameter is bogus
+     */
+    public TableSelectionModel(final JTable pTable, final SelectionInList pValueModel, final Class pListEntry, final List<Mapping> pMapping, final boolean pSortable, final TableFilterPlugin pTableFilterPlugin)
+    {
+        if (pListEntry==null)
+        {
+            throw new IllegalArgumentException("the list entry class must not be null");
+        }
+        if (!Modifier.isPublic(pListEntry.getModifiers()))
+            throw new IllegalArgumentException("the list entry class must be public");
+
+        mTableFilterPlugin= pTableFilterPlugin;
+        mListEntryClass= pListEntry;
+        mColumnMapping= Collections.emptyList();
+        init(pTable, pValueModel);
+        setColumnMapping(pTable, pMapping, pSortable);
+    }
+
     /*
      * "our" handling code
      */
+
+    /**
+     * Getter for TableFilterPlugin
+     * @return mTableFilterPlugin
+     */
+    public TableFilterPlugin getTableFilterPlugin()
+    {
+        return mTableFilterPlugin;
+    }
 
     /**
      * The method maps the attributes of our List entry class to column names

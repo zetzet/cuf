@@ -115,6 +115,10 @@ public class SwingXMLBuilder
     public static final String SYSTEM_ID_2_0         = "http://www.sdm.com/dtd/xml2swing-2.0.dtd";
     /** file where expect the DTD for version 2.0 */
     private static final String SYSTEM_ID_2_0_FILE   = "xml2swing-2.0.dtd";
+    /** our DTD SYSTEM ID for version 2.1 */
+    public static final String SYSTEM_ID_2_1         = "http://www.sdm.com/dtd/xml2swing-2.1.dtd";
+    /** file where expect the DTD for version 2.1 */
+    private static final String SYSTEM_ID_2_1_FILE   = "xml2swing-2.1.dtd";
 
     /** flag if we validate XML input (false: no validation, faster!) */
     private static final      boolean XML_VALIDATE   = true;
@@ -255,6 +259,7 @@ public class SwingXMLBuilder
     public static final String ESCAPEACTION_ATTRIBUTE= "escapeAction";
     public static final String MODAL_ATTRIBUTE       = "modal";
     public static final String CLASS_ATTRIBUTE       = "class";
+    public static final String FILTER_CLASS_ATTRIBUTE = "filterClass";
     public static final String CONSTANT_ATTRIBUTE    = "constant";
     public static final String BASENAME_ATTRIBUTE    = "basename";
     public static final String DEFAULT_ATTRIBUTE     = "default";
@@ -1177,7 +1182,19 @@ public class SwingXMLBuilder
      */
     static Class<?> getClass(final Element pElement)
     {
-        String   sourceClassName = pElement.getAttributeValue(CLASS_ATTRIBUTE);
+        return getClass(pElement,CLASS_ATTRIBUTE);
+    }
+
+    /**
+     * Get a Class object from the class attribute from pElement.
+     * @param pElement element describing the object
+     * @param pAttributeName class attribute we are searching for
+     * @return null or the Class object
+     * @throws IllegalArgumentException if we have a problem (parameters, ...)
+     */
+    static Class<?> getClass(final Element pElement, final String pAttributeName)
+    {
+        String   sourceClassName = pElement.getAttributeValue(pAttributeName);
         Class<?> sourceClass     = null;
         try
         {
@@ -1208,6 +1225,8 @@ public class SwingXMLBuilder
         {
             switch (pSystemId)
             {
+                case SYSTEM_ID_2_1:
+                    return loadDtd(SYSTEM_ID_2_1_FILE);
                 case SYSTEM_ID_2_0:
                     return loadDtd(SYSTEM_ID_2_0_FILE);
                 case SYSTEM_ID_1_9:

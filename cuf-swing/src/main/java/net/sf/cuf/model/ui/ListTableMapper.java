@@ -4,6 +4,7 @@ import net.sf.cuf.model.SelectionInList;
 import net.sf.cuf.model.ValueHolder;
 import net.sf.cuf.model.DelegateAccess;
 import net.sf.cuf.ui.builder.SwingXMLBuilder;
+import net.sf.cuf.ui.table.TableFilterPlugin;
 
 import javax.swing.JTable;
 import javax.swing.JTextField;
@@ -34,6 +35,8 @@ public class ListTableMapper extends ListTableMapperBase
     /** List of Mapping objects, contains a DelegateAccess object
      * for each column, never null */
     private List<Mapping> mColumnMapping;
+    /** our table filter plugin */
+    private TableFilterPlugin mTableFilterPlugin;
 
     /** shared empty array */
     private static final Class[] NO_CLASSES = {};
@@ -52,7 +55,7 @@ public class ListTableMapper extends ListTableMapperBase
      */
     public ListTableMapper(final JTable pTable, final SelectionInList pValueModel, final List<Mapping> pMapping, final boolean pSortable)
     {
-       this(pTable, pValueModel, pMapping, pSortable, -1);
+        this(pTable, pValueModel, pMapping, pSortable, -1);
     }
 
     /**
@@ -69,14 +72,41 @@ public class ListTableMapper extends ListTableMapperBase
     public ListTableMapper(final JTable pTable, final SelectionInList pValueModel, final List<Mapping> pMapping,
                            final boolean pSortable, final int pColumnForInitialSorting)
     {
+        this(pTable,pValueModel,pMapping,pSortable,pColumnForInitialSorting,null);
+    }
+
+    /**
+     * Create a new adaption object between a JTable and a SelectionInList value model.
+     * This object is also set as the JTable's TableModel and ListSelectionModel.
+     * @param pTable the table for which we provide TableModel and ListSelectionModel behaviour
+     * @param pValueModel the value model that drives the table (data, selection)
+     *                    and gets updated by the table (selection only)
+     * @param pMapping non-null List containing Mapping objects
+     * @param pSortable true if table is sortable
+     * @param pColumnForInitialSorting -1 or the column index for initial sorting
+     * @param pTableFilterPlugin our table filter plugin, may be null
+     * @throws IllegalArgumentException if a parameter is bogus
+     */
+    public ListTableMapper(final JTable pTable, final SelectionInList pValueModel, final List<Mapping> pMapping, final boolean pSortable, final int pColumnForInitialSorting, final TableFilterPlugin pTableFilterPlugin)
+    {
         mColumnMapping= Collections.emptyList();
         init(pTable, pValueModel);
         setColumnMapping(pTable, pMapping, pSortable, pColumnForInitialSorting);
+        mTableFilterPlugin = pTableFilterPlugin;
     }
 
     /*
      * "our" handling code (=no Swing or ValueModel callback/handling stuff)
      */
+
+    /**
+     * Getter for TableFilterPlugin
+     * @return mTableFilterPlugin
+     */
+    public TableFilterPlugin getTableFilterPlugin()
+    {
+        return mTableFilterPlugin;
+    }
 
     /**
      * The method maps the attributes of our List entry class to column names
