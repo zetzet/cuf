@@ -555,7 +555,9 @@ class StateHandlingBuilderDelegate implements SwingXMLBuilder.BuilderDelegate
         {
             boolean deep= Boolean.valueOf(
                     pElement.getAttributeValue(SwingXMLBuilder.DEEP_ATTRIBUTE));
-            stateAdapter= new SwingEnabledAdapter(state, deep);
+            boolean handleOpaque= Boolean.valueOf(
+                    pElement.getAttributeValue(SwingXMLBuilder.OPAQUE_ATTRIBUTE));
+            stateAdapter= new SwingEnabledAdapter(state, deep, handleOpaque);
         }
         else if ("tableEnabled".equals(type))
         {

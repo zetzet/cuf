@@ -306,6 +306,7 @@ public class SwingXMLBuilder
     public static final String COMPARATORCLASS_ATTRIBUTE= "comparatorclass";
     public static final String INITIAL_SORTING_COLUMN_ATTRIBUTE = "initialsortingcolumn";
     public static final String DEEP_ATTRIBUTE        = "deep";
+    public static final String OPAQUE_ATTRIBUTE      = "opaque";
     public static final String LOVSREF_ATTRIBUTE     = "lovsref";
     public static final String ITEMSREF_ATTRIBUTE    = "itemsref";
     public static final String KEYSREF_ATTRIBUTE     = "keysref";

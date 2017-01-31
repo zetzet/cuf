@@ -4,17 +4,23 @@ import net.sf.cuf.state.AbstractStateAdapter;
 import net.sf.cuf.state.State;
 
 import javax.swing.Action;
+import javax.swing.JComponent;
 import java.awt.Component;
 import java.awt.Container;
 
 /**
- * A SwingEnabledAdapter maps the enabeling/disabeling of the monitored state
- * to the enabeling/disabeling of a JComponent or Action.
+ * A SwingEnabledAdapter maps the enabling/disabling of the monitored state
+ * to the enabling/disabling of a Component or Action.
+ * It also provides deep enable/disable capability and setting the JComponent (if it
+ * is one) to opaque or not.
  */
+@SuppressWarnings("unused")
 public class SwingEnabledAdapter extends AbstractStateAdapter
 {
-    // marker if we should enable/disable recursivly
+    /** marker if we should enable/disable recursively */
     private boolean mDeepEnable;
+    /** marker if we should also adjust the opaque property */
+    private boolean mHandleOpaque;
 
     /**
      * Create a new adapter with no state associated.
@@ -36,17 +42,31 @@ public class SwingEnabledAdapter extends AbstractStateAdapter
     /**
      * Create a new adapter.
      * @param pState the state we adapt
-     * @param pDeepEnable true if we should enable/disable recursivly
+     * @param pDeepEnable true if we should enable/disable recursively
      */
     public SwingEnabledAdapter(final State pState, final boolean pDeepEnable)
     {
-        super(pState);
-        mDeepEnable= pDeepEnable;
+       this(pState, pDeepEnable, false);
     }
 
     /**
-     * Sets if we should enable/disable recursivly.
-     * @param pDeepEnable true if we shuld enable/disable recursivly
+     * Create a new adapter.
+     * @param pState the state we adapt
+     * @param pDeepEnable true if we should enable/disable recursively
+     * @param pHandleOpaque true if we should also seth the opaque property
+     */
+    public SwingEnabledAdapter(final State pState,
+                               final boolean pDeepEnable,
+                               final boolean pHandleOpaque)
+    {
+        super(pState);
+        mDeepEnable= pDeepEnable;
+        mHandleOpaque= pHandleOpaque;
+    }
+
+    /**
+     * Sets if we should enable/disable recursively.
+     * @param pDeepEnable true if we should enable/disable recursively
      */
     public void setDeepEnable(final boolean pDeepEnable)
     {
@@ -59,8 +79,8 @@ public class SwingEnabledAdapter extends AbstractStateAdapter
     }
 
     /**
-     * Returns if we enable/disable recursivly.
-     * @return true if we enable/disable recursivly
+     * Returns if we enable/disable recursively.
+     * @return true if we enable/disable recursively
      */
     public boolean isDeepEnable()
     {
@@ -68,7 +88,7 @@ public class SwingEnabledAdapter extends AbstractStateAdapter
     }
 
     /**
-     * We don't need special treatment for the inital step, and
+     * We don't need special treatment for the initial step, and
      * just call processStateChange().
      * @param pTarget the target we should adjust
      * @param pEnabled the state for the target
@@ -81,9 +101,9 @@ public class SwingEnabledAdapter extends AbstractStateAdapter
     /**
      * We map the pEnabled boolean to the enabled/not enabled behaviour of a
      * AbstractButton or a Action.
-     * @param pTarget  target object, either a JComponent or a Action
+     * @param pTarget  target object, either a Component or a Action
      * @param pEnabled true if the target object should get "enabled"
-     * @throws IllegalStateException if pTarget is not a JComponent or Action
+     * @throws IllegalStateException if pTarget is not a Component or Action
      */
     protected void processStateChange(final Object pTarget, final boolean pEnabled)
     {
@@ -102,10 +122,15 @@ public class SwingEnabledAdapter extends AbstractStateAdapter
             // you can add any objects but we won't handle them ;-)
             throw new IllegalStateException("we cant handle that object:"+pTarget);
         }
+
+        if (mHandleOpaque && pTarget instanceof JComponent)
+        {
+            ((JComponent)pTarget).setOpaque(pEnabled);
+        }
     }
 
     /**
-     * Small helper to (recursivly) enable/disable a component.
+     * Small helper to (recursively) enable/disable a component.
      * @param pComponent the component
      * @param pEnabled true if we should enable the component
      */

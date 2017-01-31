@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="ISO-8859-1"?>
 
 <!--
-    Version 2.0 of the xml2swing DTD
-    Jürgen Zeller, jzeller@jzeller.eu, 2015-09-29
+    Version 2.1 of the xml2swing DTD
+    Jürgen Zeller, jzeller@jzeller.eu, 2017-01-31
     add the doctype via
-        <!DOCTYPE xml2swing PUBLIC "CUF_DTD_2_0" "http://www.sdm.com/dtd/xml2swing-2.0.dtd">
+        <!DOCTYPE xml2swing PUBLIC "CUF_DTD_2_1" "http://www.sdm.com/dtd/xml2swing-2.1.dtd">
     to your SwingXML description.
   -->
 
@@ -466,6 +466,7 @@
                                                     #REQUIRED
                             class   CDATA           #IMPLIED
                             deep    (true|false)    #IMPLIED
+                            opaque  (true|false)    #IMPLIED
                             ref     CDATA           #REQUIRED>
 <!ATTLIST adaptee           ref     CDATA           #REQUIRED
                             invert  (true|false)    #IMPLIED>
