@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="CompilerConfiguration">
+    <wildcardResourcePatterns>
+      <entry name="?*.properties" />
+      <entry name="?*.xml" />
+      <entry name="?*.gif" />
+      <entry name="?*.png" />
+      <entry name="?*.jpeg" />
+      <entry name="?*.jpg" />
+      <entry name="?*.html" />
+      <entry name="?*.dtd" />
+      <entry name="?*.tld" />
+      <entry name="?*.ftl" />
+    </wildcardResourcePatterns>
+    <annotationProcessing>
+      <profile name="Maven default annotation processors profile" enabled="true">
+        <sourceOutputDir name="target/generated-sources/annotations" />
+        <sourceTestOutputDir name="target/generated-test-sources/test-annotations" />
+        <outputRelativeToContentRoot value="true" />
+        <module name="cuf-core" />
+        <module name="cuf-csvview" />
+        <module name="cuf-csvviewfx" />
+        <module name="cuf-fw" />
+        <module name="cuf-javafx" />
+        <module name="cuf-swing" />
+        <module name="cuf-swing-examples" />
+      </profile>
+    </annotationProcessing>
+    <bytecodeTargetLevel>
+      <module name="cuf-core" target="1.7" />
+      <module name="cuf-csvview" target="1.7" />
+      <module name="cuf-csvviewfx" target="1.7" />
+      <module name="cuf-fw" target="1.7" />
+      <module name="cuf-javafx" target="1.7" />
+      <module name="cuf-parent" target="1.5" />
+      <module name="cuf-swing" target="1.7" />
+      <module name="cuf-swing-examples" target="1.7" />
+    </bytecodeTargetLevel>
+  </component>
+</project>

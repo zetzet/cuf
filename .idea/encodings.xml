@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="Encoding" useUTFGuessing="true" native2AsciiForPropertiesFiles="false">
+    <file url="file://$PROJECT_DIR$" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/cuf-csvview" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/cuf-csvviewfx" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/cuf-fw" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/cuf-javafx" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/cuf-swing" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/cuf-swing-examples" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/cuf-swing/src/main/resources/xml2swing-1.0.dtd" charset="ISO-8859-1" />
+    <file url="file://$PROJECT_DIR$/cuf-swing/src/main/resources/xml2swing-1.1.dtd" charset="ISO-8859-1" />
+    <file url="file://$PROJECT_DIR$/cuf-swing/src/main/resources/xml2swing-1.2.dtd" charset="ISO-8859-1" />
+    <file url="file://$PROJECT_DIR$/cuf-swing/src/main/resources/xml2swing-1.3.dtd" charset="ISO-8859-1" />
+    <file url="file://$PROJECT_DIR$/cuf-swing/src/main/resources/xml2swing-1.4.dtd" charset="ISO-8859-1" />
+    <file url="file://$PROJECT_DIR$/cuf-swing/src/main/resources/xml2swing-1.5.dtd" charset="ISO-8859-1" />
+    <file url="file://$PROJECT_DIR$/cuf-swing/src/main/resources/xml2swing-1.6.dtd" charset="ISO-8859-1" />
+    <file url="file://$PROJECT_DIR$/cuf-swing/src/main/resources/xml2swing-1.7.dtd" charset="ISO-8859-1" />
+    <file url="file://$PROJECT_DIR$/cuf-swing/src/main/resources/xml2swing-1.8.dtd" charset="ISO-8859-1" />
+    <file url="file://$PROJECT_DIR$/cuf-swing/src/main/resources/xml2swing-1.9.dtd" charset="ISO-8859-1" />
+    <file url="file://$PROJECT_DIR$/cuf-swing/src/main/resources/xml2swing-2.0.dtd" charset="ISO-8859-1" />
+    <file url="file://$PROJECT_DIR$/cuf-swing/src/main/resources/xml2swing-2.1.dtd" charset="ISO-8859-1" />
+  </component>
+</project>

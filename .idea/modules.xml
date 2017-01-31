@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="ProjectModuleManager">
+    <modules>
+      <module fileurl="file://$PROJECT_DIR$/cuf-csvview/cuf-csvview.iml" filepath="$PROJECT_DIR$/cuf-csvview/cuf-csvview.iml" />
+      <module fileurl="file://$PROJECT_DIR$/cuf-csvviewfx/cuf-csvviewfx.iml" filepath="$PROJECT_DIR$/cuf-csvviewfx/cuf-csvviewfx.iml" />
+      <module fileurl="file://$PROJECT_DIR$/cuf-fw/cuf-fw.iml" filepath="$PROJECT_DIR$/cuf-fw/cuf-fw.iml" />
+      <module fileurl="file://$PROJECT_DIR$/cuf-javafx/cuf-javafx.iml" filepath="$PROJECT_DIR$/cuf-javafx/cuf-javafx.iml" />
+      <module fileurl="file://$PROJECT_DIR$/cuf-parent.iml" filepath="$PROJECT_DIR$/cuf-parent.iml" />
+      <module fileurl="file://$PROJECT_DIR$/cuf-swing/cuf-swing.iml" filepath="$PROJECT_DIR$/cuf-swing/cuf-swing.iml" />
+      <module fileurl="file://$PROJECT_DIR$/cuf-swing-examples/cuf-swing-examples.iml" filepath="$PROJECT_DIR$/cuf-swing-examples/cuf-swing-examples.iml" />
+    </modules>
+  </component>
+</project>
