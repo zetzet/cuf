@@ -205,7 +205,7 @@ public class NewTableSorter extends AbstractTableModel implements IndexConverter
         mAttemptRestoreSelectionAfterSort = pAttemptRestoreSelectionAfterSort;
     }
     
-    private void clearSortingState()
+    public void clearSortingState()
     {
         mViewToModel = null;
         mModelToView = null;
