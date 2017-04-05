@@ -61,7 +61,7 @@ public class UseCase1Dc extends AbstractDialogDc implements DialogDc
 
         // load our Pc and its UI
         InputStream in= Thread.currentThread().getContextClassLoader().getResourceAsStream(AppData.XML_APP_UC1_NAME);
-        Map<String, Object> nonVisual= new HashMap<String, Object> ();
+        Map<String, Object> nonVisual= new HashMap<>();
         nonVisual.put("UseCase1Dc", this);
         nonVisual.put(AppData.TABLE_DATA, mApp.getAppModel().get(AppData.TABLE_DATA));
         mBuilder= SwingXMLBuilder.create(in, nonVisual);
@@ -135,7 +135,7 @@ public class UseCase1Dc extends AbstractDialogDc implements DialogDc
         postAppEvent(status);
 
         LoadDataRequest loadDataRequest= new LoadDataRequest(mDummyDataCounter);
-        loadDataRequest.setDispatchTarget(this, "dataLoaded");
+        loadDataRequest.setDispatchTarget(this::dataLoaded);
         mDummyDataCounter++;
 
         mDispatcher.asyncDispatchInEDT(loadDataRequest);
@@ -146,12 +146,12 @@ public class UseCase1Dc extends AbstractDialogDc implements DialogDc
      * holding the data and the status line and unblock the gui.
      * @param pResponse the response containing either the result or an error
      */
-    public <T> void dataLoaded(final Response<T> pResponse)
+    public void dataLoaded(final Response<List<UserData>> pResponse)
     {
         String statusText;
         if (pResponse.isValid())
         {
-            ValueModel<T> tableData= (ValueModel<T>)mApp.getAppModel().get(AppData.TABLE_DATA);
+            ValueModel<List<UserData>> tableData= (ValueModel<List<UserData>>)mApp.getAppModel().get(AppData.TABLE_DATA);
             tableData.setValue(pResponse.getResult());
             statusText= "Daten geladen";
         }
@@ -182,7 +182,7 @@ public class UseCase1Dc extends AbstractDialogDc implements DialogDc
 
         ValueModel tableData= (ValueModel)mApp.getAppModel().get(AppData.TABLE_DATA);
         SaveDataRequest saveDataRequest= new SaveDataRequest((List)tableData.getValue());
-        saveDataRequest.setDispatchTarget(this, "dataSaved");
+        saveDataRequest.setDispatchTarget(this::dataSaved);
 
         mDispatcher.asyncDispatchInEDT(saveDataRequest);
     }

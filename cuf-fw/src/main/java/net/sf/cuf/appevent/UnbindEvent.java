@@ -1,8 +1,8 @@
 package net.sf.cuf.appevent;
 
 /**
- * A UnbindEvent can be used to remove the binding that was
- * established with a BindEvent.
+ * A UnbindEvent can be used to remove the bindings for an app event bound to an object
+ * via a BindEvent.
  * @see BindEvent
  */
 public class UnbindEvent extends AppEvent
@@ -28,16 +28,6 @@ public class UnbindEvent extends AppEvent
             throw new IllegalArgumentException(pAppEventToUnbindFrom.getName() + " is not derived from AppEvent");
 
         mAppEventToUnbindFrom= pAppEventToUnbindFrom;
-    }
-
-    /**
-     * Returns the target for the binding.
-     *
-     * @return target object
-     */
-    public Object getTarget()
-    {
-        return source;
     }
 
     /**

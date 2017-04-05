@@ -57,10 +57,6 @@ public class AppEvent extends EventObject
      */
     public String toString()
     {
-        StringBuilder sb = new StringBuilder(super.toString());
-        sb.append("[isConsumed= ");
-        sb.append(mIsConsumed);
-        sb.append(']');
-        return sb.toString();
+        return super.toString() + "[isConsumed= " + mIsConsumed + ']';
     }
 }

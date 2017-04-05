@@ -248,6 +248,6 @@ public class FlexibleGridLayout implements LayoutManager2
 
     public void setVgap(final int pDluGapSize)
     {
-        mBuilder.setLineGapSize(Sizes.dluY(pDluGapSize));
+        // TODO JZE  mBuilder.setLineGapSize(Sizes.dluY(pDluGapSize));
     }
 }

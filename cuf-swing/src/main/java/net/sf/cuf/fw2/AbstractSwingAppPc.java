@@ -83,18 +83,16 @@ public abstract class AbstractSwingAppPc implements AppPc
         mAppEventSupport= (AppEventSupport)pDc;
 
         // register ourselfs for changes in the menu/toolbar structure
-        BindEvent bindMenuToolBar= new BindEvent(this, "menuToolbarChanged",
+        BindEvent<MenuToolBarEvent> bindMenuToolBar= new BindEvent<>(this, this::menuToolbarChanged,
                                                  MenuToolBarEvent.class);
         postAppEvent(bindMenuToolBar );
 
         // register ourselfs for handling gui blocking/unblocking
-        BindEvent bindBlock = new BindEvent(this, "blockChanged",
-                                            BlockEvent.class);
+        BindEvent<BlockEvent> bindBlock = new BindEvent<>(this, this::blockChanged, BlockEvent.class);
         postAppEvent(bindBlock);
 
         // register ourselfs for status text handling
-        BindEvent bindShowStatus= new BindEvent(this, "statusChanged",
-                                                ShowStatusEvent.class);
+        BindEvent<ShowStatusEvent> bindShowStatus= new BindEvent<>(this, this::statusChanged, ShowStatusEvent.class);
         postAppEvent(bindShowStatus);
     }
 

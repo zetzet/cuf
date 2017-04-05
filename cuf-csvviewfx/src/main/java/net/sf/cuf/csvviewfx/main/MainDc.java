@@ -68,7 +68,7 @@ public class MainDc implements Dc, AppEventSupport
         mApplication= (Application) pArgs.get(Application.APPLICATION_KEY);
 
         // we want to get noticed if the data source is changed
-        BindEvent bindEvent= new BindEvent(this, "dataSourceChanged", DataSourceChanged.class, 0);
+        BindEvent<DataSourceChanged> bindEvent= new BindEvent<>(this, this::dataSourceChanged, DataSourceChanged.class);
         postAppEvent(bindEvent);
 
         // first create and initialize all our sub-Dc's
@@ -141,7 +141,7 @@ public class MainDc implements Dc, AppEventSupport
     public void dataSourceChanged(final DataSourceChanged pDataSourceChanged)
     {
         Request<FilteredObservableList> loadDataRequest= getCurrentRequest();
-        loadDataRequest.setDispatchTarget(this, "loadResponse");
+        loadDataRequest.setDispatchTarget(this::loadResponse);
         mDispatcher.asyncDispatchInEDT(loadDataRequest);
     }
 
@@ -157,8 +157,8 @@ public class MainDc implements Dc, AppEventSupport
                 mApplication.getProperty(AppData.CSV_SEPARATOR_KEY, AppData.CSV_SEPARATOR_DEFAULT);
         String encoding=
                 mApplication.getProperty(AppData.ENCODING_NAME_KEY, AppData.ENCODING_NAME_DEFAULT);
-        Request<?> request = new LoadFileRequest<>(pFile, firstRowIsHeader, seperator, encoding);
-        request.setDispatchTarget(this, "loadResponse");
+        Request request = new LoadFileRequest(pFile, firstRowIsHeader, seperator, encoding);
+        request.setDispatchTarget(this::loadResponse);
         mDispatcher.asyncDispatchInEDT(request);
     }
 
@@ -170,7 +170,7 @@ public class MainDc implements Dc, AppEventSupport
     public void openTree(final File pDirectory)
     {
         Request<FilteredObservableList> request= new LoadTreeRequest<>(pDirectory);
-        request.setDispatchTarget(this, "loadResponse");
+        request.setDispatchTarget(this::loadResponse);
         mDispatcher.asyncDispatchInEDT(request);
     }
 

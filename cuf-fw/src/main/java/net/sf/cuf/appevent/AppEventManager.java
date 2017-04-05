@@ -3,13 +3,11 @@ package net.sf.cuf.appevent;
 import java.util.Map;
 import java.util.HashMap;
 import java.util.LinkedHashMap;
-import java.lang.reflect.Method;
-import java.lang.reflect.InvocationTargetException;
 
 /**
  * A AppEventManager object can be used to dispatch events to registered listeners.
  * The binding between the event class and the listener is done via a BindEvent.
- * Usally a AppEventManger object is the last responder in a chain of responsabilty,
+ * Usually a AppEventManger object is the last responder in a chain of responsibility,
  * and called to dispatch the event if somebody has shown interest.
  */
 public class AppEventManager implements AppEventSupport
@@ -19,17 +17,17 @@ public class AppEventManager implements AppEventSupport
      * <code>
      * Map: key    Class appEventToBindTo,
      *      value  Map: key    Object target
-     *                  value  Method methodToCallBack
+     *                  value  methodToCallBack
      * </code>
      */
-    private Map<Class<? extends AppEvent>, Map<Object, Method>> mBinding;
+    private Map<Class<? extends AppEvent>, Map<Object, AppEventListener>> mBinding;
 
     /**
      * The constructor creates a new AppEventManager.
      */
     public AppEventManager()
     {
-        mBinding= new HashMap<Class<? extends AppEvent>, Map<Object, Method>>();
+        mBinding= new HashMap<>();
     }
 
     /**
@@ -47,7 +45,7 @@ public class AppEventManager implements AppEventSupport
             throw new IllegalArgumentException("pAppEvent must not be null");
         }
 
-        // fullfill AppEventSupport contract
+        // fulfill AppEventSupport contract
         pAppEvent.forward();
         if (pAppEvent.isConsumed())
         {
@@ -98,12 +96,12 @@ public class AppEventManager implements AppEventSupport
     private void bind(final BindEvent pBind)
     {
         // get stuff from event
-        Object                    target          = pBind.getTarget();
-        Method                    methodToCallBack= pBind.getMethod();
+        Object                    target          = pBind.getSource();
+        AppEventListener          methodToCallBack= pBind.getMethodToCallBack();
         Class<? extends AppEvent> appEventToBindTo= pBind.getTriggerClass();
 
         // get map for the trigger class
-        Map<Object, Method> targets;
+        Map<Object, AppEventListener> targets;
         if (mBinding.containsKey(appEventToBindTo))
         {
             targets= mBinding.get(appEventToBindTo);
@@ -112,7 +110,7 @@ public class AppEventManager implements AppEventSupport
         {
             // Warning: targets should respect the order, so it has to be
             // a LinkedHashMap
-            targets= new LinkedHashMap<Object, Method>();
+            targets= new LinkedHashMap<>();
             mBinding.put(appEventToBindTo, targets);
         }
 
@@ -132,14 +130,14 @@ public class AppEventManager implements AppEventSupport
     private void unbind(final UnbindEvent pUnbind)
     {
         // get stuff from event
-        Object                    target          = pUnbind.getTarget();
+        Object                    target          = pUnbind.getSource();
         Class<? extends AppEvent> appEventToUnbind= pUnbind.getTriggerClass();
 
         // get map for the trigger class
         if (mBinding.containsKey(appEventToUnbind))
         {
             // remove target, if target is not in targets nothing bad happens
-            Map<Object, Method> targets= mBinding.get(appEventToUnbind);
+            Map<Object, AppEventListener> targets= mBinding.get(appEventToUnbind);
             targets.remove(target);
 
             // consume the event only if we knew the binding
@@ -149,7 +147,7 @@ public class AppEventManager implements AppEventSupport
     }
 
     /**
-     * Dispatchs the event to on or more receivers.
+     * Dispatch the event to on or more receivers.
      * If no suitable binding is found, nothing happens.
      * As soon as the event is consumed, dispatching stops.
      *
@@ -168,49 +166,16 @@ public class AppEventManager implements AppEventSupport
         // execution will not trigger a exception
         // Warning: targets should respect the order, so it has to be
         // a LinkedHashMap
-        Map<Object, Method> targets= new LinkedHashMap<Object, Method>(mBinding.get(pAppEvent.getClass()));
+        Map<Object, AppEventListener> targets=
+                new LinkedHashMap<>(mBinding.get(pAppEvent.getClass()));
 
         // iterate over all known targets until the event is consumed
-        for (final Map.Entry<Object, Method> entry : targets.entrySet())
+        for (final Map.Entry<Object, AppEventListener> entry : targets.entrySet())
         {
-            Object target          = entry.getKey();
-            Method methodToCallBack= entry.getValue();
-            try
-            {
-                Object[] args = {pAppEvent};
+            AppEventListener methodToCallBack= entry.getValue();
 
-                // doit: call the method with the incoming AppEvent
-                methodToCallBack.invoke(target, args);
-            }
-            catch (IllegalAccessException iae)
-            {
-                // this should never happen, because we checked it
-                // during creation of the BindEvent
-                IllegalStateException e = new IllegalStateException(iae.toString());
-                e.initCause(iae);
-                throw e;
-
-            }
-            catch (InvocationTargetException ite)
-            {
-                // map the cause of e to a IllegalArgumentException, if it is
-                // not a RuntimeException or an Error
-                Throwable cause = ite.getTargetException();
-
-                if (cause instanceof RuntimeException)
-                {
-                    throw (RuntimeException) cause;
-                }
-                else if (cause instanceof Error)
-                {
-                    throw (Error) cause;
-                }
-
-                IllegalArgumentException e = new IllegalArgumentException(
-                        cause != null ? cause.getMessage() : ite.getMessage());
-                e.initCause(cause);
-                throw e;
-            }
+            // do it: call the method with the incoming AppEvent
+            methodToCallBack.callback(pAppEvent);
 
             // check if the receiver consumed the event
             if (pAppEvent.isConsumed())

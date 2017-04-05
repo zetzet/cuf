@@ -21,7 +21,7 @@ import java.text.DateFormat;
  * the command line with
  *   java -Dnet.sf.cuf.examples.model.uc1.LoadDataRequest.delegate=<some class implementing RequestDelegate>
  */
-public class LoadDataRequest<T> extends AbstractRequest<T> implements RequestDelegate<T>
+public class LoadDataRequest extends AbstractRequest<List<UserData>> implements RequestDelegate<List<UserData>>
 {
     private int mDummyDataCounter;
 
@@ -35,16 +35,16 @@ public class LoadDataRequest<T> extends AbstractRequest<T> implements RequestDel
      * Generate a response for the current request state.
      * @return the response (must not be null)
      */
-    public Response<T> execute()
+    public Response<List<UserData>> execute()
     {
-        DefaultResponse<T> back= new DefaultResponse<>();
+        DefaultResponse<List<UserData>> back= new DefaultResponse<>();
         try
         {
             Properties p= new Properties();
             p.load(new FileInputStream("modeltest.data"));
             int n= Integer.parseInt(p.getProperty("list.length"));
 
-            List dummyData= new ArrayList();
+            List<UserData> dummyData= new ArrayList<>();
             for (int i= 0; i< n; i++)
             {
                 UserData userData= new UserData();
@@ -82,11 +82,11 @@ public class LoadDataRequest<T> extends AbstractRequest<T> implements RequestDel
      * @param pRequest the request, never null
      * @return a response for the request
      */
-    public Response<T> execute(final Request<T> pRequest)
+    public Response<List<UserData>> execute(final Request<List<UserData>> pRequest)
     {
-        DefaultResponse<T> back= new DefaultResponse<>();
+        DefaultResponse<List<UserData>> back= new DefaultResponse<>();
 
-        List dummyData= new ArrayList();
+        List<UserData> dummyData= new ArrayList<>();
         for (int i= 0; i< 10; i++)
         {
             UserData userData= new UserData();

@@ -71,7 +71,7 @@ public class MainDc implements Dc, AppEventSupport, SwingXMLBuilder.Backlink
         // setup app event handling
         mAppEventManger= new AppEventManager();
 
-        BindEvent bindEvent= new BindEvent(this, "dataSourceChanged", DataSourceChanged.class, 0);
+        BindEvent<DataSourceChanged> bindEvent= new BindEvent<>(this, this::dataSourceChanged, DataSourceChanged.class);
         postAppEvent(bindEvent);
 
         // set up link to our app
@@ -153,8 +153,8 @@ public class MainDc implements Dc, AppEventSupport, SwingXMLBuilder.Backlink
         ValueModel<String> inputSelection= (ValueModel<String>)mApp.getAppModel().get(AppData.INPUT_SELECTION);
         inputSelection.setValue(AppData.CSV_SOURCE_FILE);
 
-        LoadDataRequest loadDataRequest= getCurrentRequest();
-        loadDataRequest.setDispatchTarget(this, "loadResponse");
+        LoadDataRequest<FilteredTableModel> loadDataRequest= getCurrentRequest();
+        loadDataRequest.setDispatchTarget(this::loadResponse);
         mDispatcher.asyncDispatchInEDT(loadDataRequest);
     }
 
@@ -170,8 +170,8 @@ public class MainDc implements Dc, AppEventSupport, SwingXMLBuilder.Backlink
         ValueModel<String> inputSelection= (ValueModel<String>)mApp.getAppModel().get(AppData.INPUT_SELECTION);
         inputSelection.setValue(AppData.CSV_SOURCE_TREE);
 
-        LoadDataRequest loadDataRequest= getCurrentRequest();
-        loadDataRequest.setDispatchTarget(this, "loadResponse");
+        LoadDataRequest<FilteredTableModel> loadDataRequest= getCurrentRequest();
+        loadDataRequest.setDispatchTarget(this::loadResponse);
         mDispatcher.asyncDispatchInEDT(loadDataRequest);
     }
 
@@ -210,8 +210,8 @@ public class MainDc implements Dc, AppEventSupport, SwingXMLBuilder.Backlink
     @SuppressWarnings({"UnusedParameters"})
     public void dataSourceChanged(final DataSourceChanged pDataSourceChanged)
     {
-        LoadDataRequest loadDataRequest= getCurrentRequest();
-        loadDataRequest.setDispatchTarget(this, "loadResponse");
+        LoadDataRequest<FilteredTableModel> loadDataRequest= getCurrentRequest();
+        loadDataRequest.setDispatchTarget(this::loadResponse);
         mDispatcher.asyncDispatchInEDT(loadDataRequest);
     }
 

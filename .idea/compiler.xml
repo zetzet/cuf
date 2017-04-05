@@ -29,13 +29,13 @@
     </annotationProcessing>
     <bytecodeTargetLevel>
       <module name="cuf-core" target="1.7" />
-      <module name="cuf-csvview" target="1.7" />
-      <module name="cuf-csvviewfx" target="1.7" />
-      <module name="cuf-fw" target="1.7" />
-      <module name="cuf-javafx" target="1.7" />
+      <module name="cuf-csvview" target="1.8" />
+      <module name="cuf-csvviewfx" target="1.8" />
+      <module name="cuf-fw" target="1.8" />
+      <module name="cuf-javafx" target="1.8" />
       <module name="cuf-parent" target="1.5" />
-      <module name="cuf-swing" target="1.7" />
-      <module name="cuf-swing-examples" target="1.7" />
+      <module name="cuf-swing" target="1.8" />
+      <module name="cuf-swing-examples" target="1.8" />
     </bytecodeTargetLevel>
   </component>
 </project>

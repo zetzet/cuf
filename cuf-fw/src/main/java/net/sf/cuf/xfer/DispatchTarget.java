@@ -1,29 +1,15 @@
 package net.sf.cuf.xfer;
 
-import java.lang.reflect.Method;
-
 /**
- * A DispatchTarget is a convience interface that maps from object/methodname
- * to object/method.
+ * A DispatchTarget is a interface that is used to deliver the response of a request.
  */
-public interface DispatchTarget
+@FunctionalInterface
+public interface DispatchTarget<T>
 {
     /**
-     * Set the target and the target method.
-     * @param pTargetObject the object we target
-     * @param pMethodName the method to call in that object
+     * The callback method to be called.
+     *
+     * @param pResponse the response, passed to the callback.
      */
-    public void setTarget(Object pTargetObject, String pMethodName);
-
-    /**
-     * Returns the target object.
-     * @return the target object
-     */
-    public Object getTargetObject();
-
-    /**
-     * Returns the method for the target object.
-     * @return the method for the target object
-     */
-    public Method getTargetMethod();
+    void callback(Response<T> pResponse);
 }

@@ -11,7 +11,7 @@
     <groupId>net.sf.cuf</groupId>
     <artifactId>cuf-parent</artifactId>
     <packaging>pom</packaging>
-    <version>2.0.8</version>
+    <version>2.5.0</version>
     <name>CUF2 Parent Project</name>
     <description>The parent for all CUF2 modules</description>
     <url>http://cuf.sourceforge.net</url>
@@ -90,12 +90,12 @@
             <dependency>
                 <groupId>com.jgoodies</groupId>
                 <artifactId>jgoodies-forms</artifactId>
-                <version>1.7.2</version>
+                <version>1.9.0</version>
             </dependency>
             <dependency>
                 <groupId>com.jgoodies</groupId>
                 <artifactId>jgoodies-looks</artifactId>
-                <version>2.5.3</version>
+                <version>2.7.0</version>
             </dependency>
         </dependencies>
     </dependencyManagement>
@@ -115,8 +115,8 @@
                     <groupId>org.apache.maven.plugins</groupId>
                     <artifactId>maven-compiler-plugin</artifactId>
                     <configuration>
-                        <source>1.7</source>
-                        <target>1.7</target>
+                        <source>1.8</source>
+                        <target>1.8</target>
                     </configuration>
                     <version>3.1</version>
                 </plugin>
@@ -128,7 +128,7 @@
                 <plugin>
                     <groupId>com.zenjava</groupId>
                     <artifactId>javafx-maven-plugin</artifactId>
-                    <version>2.0</version>
+                    <version>8.8.3</version>
                 </plugin>
                 <plugin>
                     <groupId>org.apache.maven.plugins</groupId>

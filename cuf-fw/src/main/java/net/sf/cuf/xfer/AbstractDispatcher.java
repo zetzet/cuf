@@ -1,7 +1,5 @@
 package net.sf.cuf.xfer;
 
-import java.lang.reflect.InvocationTargetException;
-
 /**
  * The dispatcher class provides methods to produce and dispatch
  * a response object from a request object. Because this implementation
@@ -72,7 +70,7 @@ public abstract class AbstractDispatcher implements Dispatch
     @Override
     public <T> void syncDispatch(final Request<T> pRequest)
     {
-        DispatchTarget target = pRequest.getDispatchTarget();
+        DispatchTarget<T> target = pRequest.getDispatchTarget();
         Response<T> response = syncExecute(pRequest);
         syncDispatch(target, response);
     }
@@ -82,37 +80,9 @@ public abstract class AbstractDispatcher implements Dispatch
      * @param pTarget the target for dispatching
      * @param pResponse the response to dispatch
      */
-    private <T> void syncDispatch(final DispatchTarget pTarget, final Response<T> pResponse)
+    private <T> void syncDispatch(final DispatchTarget<T> pTarget, final Response<T> pResponse)
     {
-        try
-        {
-            Object[] args= {pResponse};
-
-            // doit: call the method with the generated response
-            pTarget.getTargetMethod().invoke(pTarget.getTargetObject(), args);
-        }
-        catch (IllegalAccessException e)
-        {
-            // map e to a IllegalArgumentException
-            throw new IllegalArgumentException(e.getMessage());
-        }
-        catch (InvocationTargetException e)
-        {
-            // map the cause of e to a IllegalArgumentException, if it is
-            // not a RuntimeException or an Error
-            Throwable cause= e.getTargetException();
-
-            if (cause instanceof RuntimeException)
-            {
-                throw (RuntimeException) cause;
-            }
-            if (cause instanceof Error)
-            {
-                throw (Error) cause;
-            }
-
-            throw new IllegalArgumentException(cause!=null ? cause.getMessage() : e.getMessage());
-        }
+        pTarget.callback(pResponse);
     }
 
     /**

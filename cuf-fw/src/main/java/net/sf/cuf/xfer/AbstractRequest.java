@@ -11,7 +11,7 @@ public abstract class AbstractRequest<T> implements Request<T>
     private RequestDelegate<T> mDelegate;
 
     /** null or our target */
-    private DispatchTarget  mTarget;
+    private DispatchTarget<T>  mTarget;
 
     /**
      * Derived classes must call this constructor via super() if they want to get
@@ -39,6 +39,7 @@ public abstract class AbstractRequest<T> implements Request<T>
                 }
                 if (delegate instanceof RequestDelegate)
                 {
+                    //noinspection unchecked
                     mDelegate= (RequestDelegate)delegate;
                 }
             }
@@ -49,50 +50,32 @@ public abstract class AbstractRequest<T> implements Request<T>
         }
     }
 
-    /**
-     * Sets our dispatch target.
-     * @param pTarget the target to set (null is o.k.)
-     */
-    public void setDispatchTarget(final DispatchTarget pTarget)
+    @Override
+    public void setDispatchTarget(final DispatchTarget<T> pTarget)
     {
         mTarget= pTarget;
     }
 
-    /**
-     * Sets our dispatch target.
-     * @param pTargetObject target to call, must not be null
-     * @param pMethodName method to call, must not be null and match the
-     *        void <pMethodname>(Response pResponse) signature
-     */
+    @Override
     public void setDispatchTarget(final Object pTargetObject, final String pMethodName)
     {
-        DispatchTarget target= new DefaultDispatchTarget();
-        target.setTarget(pTargetObject, pMethodName);
+        DispatchTarget<T> target= new DefaultDispatchTarget<>(pTargetObject, pMethodName);
         setDispatchTarget(target);
     }
 
-    /**
-     * Returns our dispatch target.
-     * @return dispatch target (may be null)
-     */
-    public DispatchTarget getDispatchTarget()
+    @Override
+    public DispatchTarget<T> getDispatchTarget()
     {
         return mTarget;
     }
 
-    /**
-     * Returns our request delegate.
-     * @return request delegate (may be null)
-     */
+    @Override
     public RequestDelegate<T> getDelegate()
     {
         return mDelegate;
     }
 
-    /**
-     * A request object may be canceled if this method returns true.
-     * @return always false
-     */
+    @Override
     public boolean canBeCancelled()
     {
         return false;
@@ -108,12 +91,7 @@ public abstract class AbstractRequest<T> implements Request<T>
         throw new IllegalStateException("this request can't be canceled");
     }
 
-    /**
-     * A AbstractRequest is equal to an other AbstractRequest if their
-     * delegates and dispatch targets are equal.
-     * @param pOther object we compare to
-     * @return true if the objects are equal
-     */
+    @Override
     public boolean equals(final Object pOther)
     {
         if (this == pOther)
@@ -130,6 +108,7 @@ public abstract class AbstractRequest<T> implements Request<T>
         return true;
     }
 
+    @Override
     public int hashCode()
     {
         int result;
@@ -138,18 +117,9 @@ public abstract class AbstractRequest<T> implements Request<T>
         return result;
     }
 
-    /**
-     * Returns a String representation of this AbstractRequest.
-     * @return  a String representation of this AbstractRequest.
-     */
+    @Override
     public String toString()
     {
-        StringBuilder sb = new StringBuilder(super.toString());
-        sb.append("[target=");
-        sb.append(mTarget);
-        sb.append(", delegate=");
-        sb.append(mDelegate);
-        sb.append(']');
-        return sb.toString();
+        return super.toString() + "[target=" + mTarget + ", delegate=" + mDelegate + ']';
     }
 }
