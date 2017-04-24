@@ -1,5 +1,6 @@
 package net.sf.cuf.model.ui;
 
+import javax.swing.DefaultRowSorter;
 import javax.swing.Icon;
 import javax.swing.JLabel;
 import javax.swing.JTable;
@@ -10,6 +11,7 @@ import javax.swing.table.JTableHeader;
 import javax.swing.table.TableCellRenderer;
 import javax.swing.table.TableColumnModel;
 import javax.swing.table.TableModel;
+import javax.swing.table.TableRowSorter;
 import java.awt.Color;
 import java.awt.Component;
 import java.awt.Cursor;
@@ -71,7 +73,7 @@ import java.util.Map;
  * that are already sorting, so the table is sorted by only one column.
  * </ul>
  * <p/>
- * <P>
+ * <p>
  * Any sorting will clear the selection in the table because
  * the table reacts that way to the change event.
  * If the sorting is initiated by the user (see the private inner class MouseHandler),
@@ -86,10 +88,9 @@ import java.util.Map;
  * @author Parwinder Sekhon
  * @version 2.0 02/27/04
  *          <p/>
- *          Taken originally from "The Java Tutorial" by Sun Microsystems.
- *          Modified by Andreas Schober, 10.05.2004, sd&amp;m AG.
- *          Modified by Michael Brade, 08.05.2009, capgemini sd&m.
- *          Modified by Marco Berroth, 22.11.2011, msg-systems.
+ *          Taken originally from "The Java Tutorial" by Sun Microsystems. Modified by Andreas Schober, 10.05.2004,
+ *          sd&amp;m AG. Modified by Michael Brade, 08.05.2009, capgemini sd&m. Modified by Marco Berroth, 22.11.2011,
+ *          msg-systems.
  */
 
 public class NewTableSorter extends AbstractTableModel implements IndexConverter
@@ -138,17 +139,17 @@ public class NewTableSorter extends AbstractTableModel implements IndexConverter
             }
             String s1 = pO1.toString();
             String s2 = pO2.toString();
-            if (s1==s2)
+            if (s1 == s2)
             {
-            	return 0;
+                return 0;
             }
-            if (s1==null)
+            if (s1 == null)
             {
-            	return -1;
+                return -1;
             }
-            if (s2==null)
+            if (s2 == null)
             {
-            	return 1;
+                return 1;
             }
             return s1.compareTo(s2);
         }
@@ -198,13 +199,13 @@ public class NewTableSorter extends AbstractTableModel implements IndexConverter
     {
         return mAttemptRestoreSelectionAfterSort;
     }
-    
+
     public void setAttemptRestoreSelectionAfterSort(
             final boolean pAttemptRestoreSelectionAfterSort)
     {
         mAttemptRestoreSelectionAfterSort = pAttemptRestoreSelectionAfterSort;
     }
-    
+
     public void clearSortingState()
     {
         mViewToModel = null;
@@ -253,6 +254,7 @@ public class NewTableSorter extends AbstractTableModel implements IndexConverter
         mTableHeader = pTableHeader;
         if (mTableHeader != null)
         {
+            disableDefaultTableSorter();
             mTableHeader.addMouseListener(mMouseListener);
             mTableHeader.setDefaultRenderer(
                     new SortableHeaderRenderer(mTableHeader.getDefaultRenderer()));
@@ -383,7 +385,7 @@ public class NewTableSorter extends AbstractTableModel implements IndexConverter
     {
         if (pViewIndex == -1)
             return -1;
-        else if (pViewIndex>=getViewToModel().length)
+        else if (pViewIndex >= getViewToModel().length)
             return -1; // map bad indices to -1
         else
             return getViewToModel()[pViewIndex].mModelIndex;
@@ -407,7 +409,7 @@ public class NewTableSorter extends AbstractTableModel implements IndexConverter
     {
         if (pModelIndex == -1)
             return -1;
-        else if (pModelIndex>=getModelToView().length)
+        else if (pModelIndex >= getModelToView().length)
             return -1; // map bad indices to -1
         else
             return getModelToView()[pModelIndex];
@@ -526,6 +528,7 @@ public class NewTableSorter extends AbstractTableModel implements IndexConverter
             {
                 clearSortingState();
                 fireTableChanged(pEvent);
+                disableDefaultTableSorter();
                 return;
             }
 
@@ -536,6 +539,7 @@ public class NewTableSorter extends AbstractTableModel implements IndexConverter
             {
                 cancelSorting();
                 fireTableChanged(pEvent);
+                disableDefaultTableSorter();
                 return;
             }
 
@@ -603,7 +607,7 @@ public class NewTableSorter extends AbstractTableModel implements IndexConverter
                 selectedRows = h.getTable().getSelectedRows();
                 for (int i = 0; i < selectedRows.length; i++)
                 {
-                    selectedRows[i] = modelIndex( selectedRows[i]);
+                    selectedRows[i] = modelIndex(selectedRows[i]);
                 }
             }
             triggerSorting(column, pEvent.isControlDown(), pEvent.isShiftDown());
@@ -697,7 +701,8 @@ public class NewTableSorter extends AbstractTableModel implements IndexConverter
                                                        final int pColumn)
         {
             Component c = mTableCellRenderer.getTableCellRendererComponent(pTable,
-                                                                           pValue, pIsSelected, pHasFocus, pRow, pColumn);
+                                                                           pValue, pIsSelected, pHasFocus, pRow,
+                                                                           pColumn);
             if (c instanceof JLabel)
             {
                 JLabel l = (JLabel) c;
@@ -749,6 +754,22 @@ public class NewTableSorter extends AbstractTableModel implements IndexConverter
             status = status + (pShiftDown ? -1 : 1);
             status = (status + 4) % 3 - 1; // signed mod, returning {-1, 0, 1}
             setSortingStatus(pColumn, status);
+        }
+    }
+
+    private void disableDefaultTableSorter()
+    {
+        if (mTableHeader.getTable() == null)
+        {
+            return;
+        }
+        if (!(mTableHeader.getTable().getRowSorter() instanceof DefaultRowSorter))
+        {
+            return;
+        }
+        for (int i = 0; i < mTableHeader.getTable().getColumnCount(); i++)
+        {
+            ((TableRowSorter) ((JTable) mTableHeader.getTable()).getRowSorter()).setSortable(i, false);
         }
     }
 

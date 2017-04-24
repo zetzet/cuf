@@ -464,7 +464,7 @@ public class MultiSelectionTableModelAdapter implements TableModel, ListSelectio
         // ignore intermediate changes
         if (pEvent.getValueIsAdjusting())
         {
-            return;
+                    return;
         }
 
         mInSelectionChange= true;
@@ -472,37 +472,16 @@ public class MultiSelectionTableModelAdapter implements TableModel, ListSelectio
         {
             // copy the current selection
             Set<Integer> selectionIndexSet = new HashSet<>((Set<Integer>) mMultiSelectionInList.getSelectedIndexSetValueModel().getValue());
+            selectionIndexSet.clear();
 
-            // try to determine the range to check
-            int fromViewIndex = Math.max( 0, pEvent.getFirstIndex());
-            int toViewIndex = Math.min( mTable.getRowCount()-1, pEvent.getLastIndex());
-            if (fromViewIndex>toViewIndex)
+            int [] selectedViewRows = mTable.getSelectedRows();
+
+            for (int i = 0; i< selectedViewRows.length; i++)
             {
-                // we can't use the range (inconsistent information)
-                fromViewIndex = 0;
-                toViewIndex = mTable.getRowCount()-1;
+                int tableModelIndex = mTable.convertRowIndexToModel(selectedViewRows[i]);
+                int modelIndex = mIndexConverter.convert2ModelIndex(tableModelIndex);
+                selectionIndexSet.add(modelIndex);
             }
-            // I am fairly sure that we don't have to consider clearing
-            // selected indexes outside of that range since we never get here
-            // if the model changes and that makes sure the selection is consistent
-            // with the data.
-            for (int checkIndex = fromViewIndex; checkIndex <= toViewIndex; checkIndex++)
-            {
-                boolean selected = mTable.isRowSelected( checkIndex);
-
-                //Bugfix to include the rowsorter from swing
-                int tableModelIndex = mTable.convertRowIndexToModel(checkIndex);
-                int modelIndex = mIndexConverter.convert2ModelIndex( tableModelIndex);
-                if (selected)
-                {
-                    selectionIndexSet.add( modelIndex);
-                }
-                else
-                {
-                    selectionIndexSet.remove( modelIndex);
-                }
-            }
-
             // now update in one call
             mMultiSelectionInList.setSelectedIndexes(selectionIndexSet);
         }
