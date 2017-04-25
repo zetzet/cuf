@@ -88,9 +88,10 @@ import java.util.Map;
  * @author Parwinder Sekhon
  * @version 2.0 02/27/04
  *          <p/>
- *          Taken originally from "The Java Tutorial" by Sun Microsystems. Modified by Andreas Schober, 10.05.2004,
- *          sd&amp;m AG. Modified by Michael Brade, 08.05.2009, capgemini sd&m. Modified by Marco Berroth, 22.11.2011,
- *          msg-systems.
+ *          Taken originally from "The Java Tutorial" by Sun Microsystems.
+ *          Modified by Andreas Schober, 10.05.2004, sd&amp;m AG.
+ *          Modified by Michael Brade, 08.05.2009, capgemini sd&m.
+ *          Modified by Marco Berroth, 22.11.2011, msg-systems.
  */
 
 public class NewTableSorter extends AbstractTableModel implements IndexConverter
@@ -528,6 +529,8 @@ public class NewTableSorter extends AbstractTableModel implements IndexConverter
             {
                 clearSortingState();
                 fireTableChanged(pEvent);
+                //Method fireTableChanged(pEvent) invokes DefaultRowSorter.allChanged(), which resets settings of
+                //DefaultRowSorter, therefore we must try again disable sortable in this sorter.
                 disableDefaultTableSorter();
                 return;
             }
@@ -539,6 +542,8 @@ public class NewTableSorter extends AbstractTableModel implements IndexConverter
             {
                 cancelSorting();
                 fireTableChanged(pEvent);
+                //Method fireTableChanged(pEvent) invokes DefaultRowSorter.allChanged(), which resets settings of
+                //DefaultRowSorter, therefore we must try again disable sortable in this sorter.
                 disableDefaultTableSorter();
                 return;
             }

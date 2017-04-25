@@ -470,10 +470,7 @@ public class MultiSelectionTableModelAdapter implements TableModel, ListSelectio
         mInSelectionChange= true;
         try
         {
-            // copy the current selection
-            Set<Integer> selectionIndexSet = new HashSet<>((Set<Integer>) mMultiSelectionInList.getSelectedIndexSetValueModel().getValue());
-            selectionIndexSet.clear();
-
+            Set<Integer> selectionIndexSet = new HashSet<Integer>();
             int [] selectedViewRows = mTable.getSelectedRows();
 
             for (int i = 0; i< selectedViewRows.length; i++)
