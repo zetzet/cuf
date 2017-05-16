@@ -208,6 +208,7 @@ public class MultiSelectionTableModelAdapter implements TableModel, ListSelectio
         {
             NewTableSorter sorter = new NewTableSorter(pTable.getModel());
             sorter.setTableHeader(pTable.getTableHeader());
+            sorter.setAttemptRestoreSelectionAfterSort(mTableFilterPlugin == null? true: false);
             pTable.setModel(sorter);
 
             setIndexConverter(sorter);
