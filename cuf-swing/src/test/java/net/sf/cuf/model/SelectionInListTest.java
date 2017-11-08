@@ -17,9 +17,9 @@ public class SelectionInListTest extends TestCase
      */
     public void testSetValue() 
     {
-        ValueHolder<List<Object>> vh = new ValueHolder<List<Object>>();
+        ValueHolder<List<Object>> vh = new ValueHolder<>();
         SelectionInList<Object> sil = new SelectionInList( vh);
-        List<Object> list = new ArrayList<Object>();
+        List<Object> list = new ArrayList<>();
         assertNull( "value must be null", sil.getValue());
         assertNull( "base value must be null", vh.getValue());
         sil.setValue( list);
@@ -51,7 +51,7 @@ public class SelectionInListTest extends TestCase
             // expected
         }
         // test with empty list
-        List<Object> list = new ArrayList<Object>();
+        List<Object> list = new ArrayList<>();
         vh.setValue( list);
         assertEquals( "no selection", -1, sh.intValue());
         try
@@ -97,21 +97,21 @@ public class SelectionInListTest extends TestCase
         CallbackTarget selectionChange = new CallbackTarget();
         sh.addChangeListener( selectionChange);
         
-        vh.setValue( new ArrayList<String>());
+        vh.setValue(new ArrayList<>());
         assertEquals( "no selection", -1, sh.intValue());
         assertTrue( "notification for value change must have happened", silChange.isStateChangedCalled());
         assertFalse( "no selection change must have happened", selectionChange.isStateChangedCalled());
         silChange.reset();
         selectionChange.reset();
         
-        vh.setValue( new ArrayList<String>());
+        vh.setValue(new ArrayList<>());
         assertEquals( "no selection", -1, sh.intValue());
         assertFalse( "no notification for value change must have happened", silChange.isStateChangedCalled());
         assertFalse( "no selection change must have happened", selectionChange.isStateChangedCalled());
         silChange.reset();
         selectionChange.reset();
         
-        vh.setValue( new ArrayList<String>(), true);
+        vh.setValue(new ArrayList<>(), true);
         assertEquals( "no selection", -1, sh.intValue());
         assertTrue( "notification for value change must have happened", silChange.isStateChangedCalled());
         assertFalse( "no selection change must have happened", selectionChange.isStateChangedCalled());
@@ -226,14 +226,14 @@ public class SelectionInListTest extends TestCase
         silChange.reset();
         selectionChange.reset();
         
-        vh.setValue( new ArrayList<String>());
+        vh.setValue(new ArrayList<>());
         assertEquals( "no selection", -1, sh.intValue());
         assertFalse( "no notification for value change must have happened", silChange.isStateChangedCalled());
         assertFalse( "no selection change must have happened", selectionChange.isStateChangedCalled());
         silChange.reset();
         selectionChange.reset();
         
-        vh.setValue( new ArrayList<String>(), true);
+        vh.setValue(new ArrayList<>(), true);
         assertEquals( "no selection", -1, sh.intValue());
         assertTrue( "notification for value change must have happened", silChange.isStateChangedCalled());
         assertFalse( "no selection change must have happened", selectionChange.isStateChangedCalled());

@@ -19,7 +19,7 @@ import java.awt.Color;
  *
  * pos can take the following values:
  * <code>
- *      < -1    the text is aligned to the right, followed by a abs(pos)
+ *      &lt; -1    the text is aligned to the right, followed by a abs(pos)
  *              long separator
  *
  *      = -1    the text is right aligned
@@ -28,7 +28,7 @@ import java.awt.Color;
  *
  *      = 1     the text is left aligned
  *
- *      > 1     the text is left aligned after a abs(pos) long separator
+ *      &gt; 1     the text is left aligned after a abs(pos) long separator
  *
  *      The unit of pos is pixel.
  *

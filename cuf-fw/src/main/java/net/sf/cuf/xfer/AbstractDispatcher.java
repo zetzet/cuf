@@ -21,12 +21,7 @@ public abstract class AbstractDispatcher implements Dispatch
     @Override
     public <T> void asyncDispatch(final Request<T> pRequest)
     {
-        Thread load= new Thread() {
-            public void run()
-            {
-                syncDispatch(pRequest);
-            }
-        };
+        Thread load= new Thread(() -> syncDispatch(pRequest));
         load.start();
     }
 

@@ -98,26 +98,14 @@ public abstract class BasicDialog extends JDialog
 
         mButtonOK = new JButton();
         SwingDecorator.initialize(mButtonOK, mKennung +"_OK");
-        mButtonOK.addActionListener(new ActionListener()
-        {
-            public void actionPerformed(final ActionEvent pEvent)
-            {
-                processDialogOk();
-            }
-        });
+        mButtonOK.addActionListener(pEvent -> processDialogOk());
         box.add(mButtonOK);
 
         box.add(Box.createHorizontalStrut(10));
 
         mButtonCancel = new JButton();
         SwingDecorator.initialize(mButtonCancel, mKennung +"_CANCEL");
-        mButtonCancel.addActionListener(new ActionListener()
-        {
-            public void actionPerformed(final ActionEvent pEvent)
-            {
-                processDialogCancel();
-            }
-        });
+        mButtonCancel.addActionListener(pEvent -> processDialogCancel());
         box.add(mButtonCancel);
 
         // align width of OK and Cancel buttons
@@ -248,12 +236,7 @@ public abstract class BasicDialog extends JDialog
     {
         KeyStroke      stroke        = KeyStroke.getKeyStroke(KeyEvent.VK_ESCAPE, 0);
         JRootPane      newRootPane   = super.createRootPane();
-        ActionListener escapeListener= new ActionListener()  {
-            public void actionPerformed(final ActionEvent pEvent)
-            {
-                processDialogCancel();
-            }
-        };
+        ActionListener escapeListener= pEvent -> processDialogCancel();
         newRootPane.registerKeyboardAction(escapeListener, stroke, JComponent.WHEN_IN_FOCUSED_WINDOW);
 
         return newRootPane;

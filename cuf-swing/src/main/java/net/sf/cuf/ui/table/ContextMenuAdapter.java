@@ -14,34 +14,34 @@ public interface ContextMenuAdapter
      * used for internationalization.
      * @return  I18N identifier
      */
-    public String getContextMenuKennung();
+    String getContextMenuKennung();
 
     /**
      * Reference to the table instance.
      * @return  table object
      */
-    public JTable getTable();
+    JTable getTable();
 
     /**
      * Return view index of the column to work on.
      * This value is only valid during event dispatching.
      * @return  view column index or -1 if there is no applicable column
      */
-    public int getViewColumnIndex();
+    int getViewColumnIndex();
 
     /**
      * Return model index of the column to work on.
      * This value is only valid during event dispatching.
      * @return  model column index or -1 if there is no applicable column
      */
-    public int getModelColumnIndex();
+    int getModelColumnIndex();
 
     /**
      * Return index of the row to work on.
      * This value is only valid during event dispatching.
      * @return  row index or -1 if there is no applicable row
      */
-    public int getRowIndex();
+    int getRowIndex();
 
     /**
      * Determine the {@link Frame} the table resides in.
@@ -49,6 +49,6 @@ public interface ContextMenuAdapter
      * @return  current frame
      * @throws  IllegalStateException  if the table does not (yet) reside in a <code>Frame</code>
      */
-    public Frame getFrameForTable()
+    Frame getFrameForTable()
     throws IllegalStateException;
 }

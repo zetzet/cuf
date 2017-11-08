@@ -25,13 +25,8 @@ public class SimpleStateExpressionRunner
         MutableState b= new SimpleState(false);
         StateExpression c= new SimpleStateExpression(a);
         c.and(b);
-        c.addChangeListener(new ChangeListener(){
-            public void stateChanged(final ChangeEvent pEvent)
-            {
-                //noinspection UseOfSystemOutOrSystemErr
-                System.out.println(pEvent);
-            }
-        });
+        //noinspection UseOfSystemOutOrSystemErr
+        c.addChangeListener(System.out::println);
 
         a.setEnabled(true, "eins");
         b.setEnabled(true, "zwei");

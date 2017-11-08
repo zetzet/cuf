@@ -8,7 +8,7 @@ import java.awt.SystemColor;
 
 /**
  * The ColorFactory contains helper methods to access various colours that
- * depend on the current look&feel.
+ * depend on the current look&amp;feel.
  */
 public class ColorFactory
 {

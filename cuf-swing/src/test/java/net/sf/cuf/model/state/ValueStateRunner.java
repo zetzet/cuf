@@ -26,24 +26,16 @@ public class ValueStateRunner
      */
     public static void main(final String[] pArgs)
     {
-        ValueModel<Boolean> model= new ValueHolder<Boolean>();
-        model.addChangeListener(new ChangeListener()
-        {
-            public void stateChanged(final ChangeEvent pEvent)
-            {
-                System.out.println("in model stateChanged");
-                System.out.println("    value    ="+((ValueModel<?>)pEvent.getSource()).getValue());
-            }
+        ValueModel<Boolean> model= new ValueHolder<>();
+        model.addChangeListener(pEvent -> {
+            System.out.println("in model stateChanged");
+            System.out.println("    value    ="+((ValueModel<?>)pEvent.getSource()).getValue());
         });
 
         ValueState state= new ValueState(model);
-        state.addChangeListener(new ChangeListener()
-        {
-            public void stateChanged(final ChangeEvent pEvent)
-            {
-                System.out.println("in state stateChanged");
-                System.out.println("    isEnabled="+((State)pEvent.getSource()).isEnabled());
-            }
+        state.addChangeListener(pEvent -> {
+            System.out.println("in state stateChanged");
+            System.out.println("    isEnabled="+((State)pEvent.getSource()).isEnabled());
         });
 
         model.setValue(Boolean.TRUE);

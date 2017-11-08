@@ -30,33 +30,14 @@ public class EDTExceptionUtilTest extends TestCase
 
         // given
         EDTExceptionUtil.install();
-        EDTExceptionUtil.setFatalErrorReporter(new EDTExceptionUtil.FatalErrorReporter()
-        {
-            @Override
-            public void reportFatalError(Throwable pThrowable)
-            {
-                captureFatalError(pThrowable);
-            }
-        });
+        EDTExceptionUtil.setFatalErrorReporter(this::captureFatalError);
         final JButton button= new JButton();
-        button.addActionListener(new ActionListener()
-        {
-            @Override
-            public void actionPerformed(final ActionEvent pActionEvent)
-            {
-                throw new NullPointerException(MESSAGE);
-            }
+        button.addActionListener(pActionEvent -> {
+            throw new NullPointerException(MESSAGE);
         });
 
         // when
-        SwingUtilities.invokeLater( new Runnable()
-        {
-            @Override
-            public void run()
-            {
-                button.doClick();
-            }
-        });
+        SwingUtilities.invokeLater(button::doClick);
         // ugly, but o.k.
         Thread.sleep(500);
 

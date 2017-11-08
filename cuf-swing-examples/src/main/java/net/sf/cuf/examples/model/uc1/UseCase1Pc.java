@@ -111,17 +111,17 @@ public class UseCase1Pc extends AbstractDialogPc implements DialogPc, SwingXMLBu
 
         // init toobar/menubar info for activation/passivation
         JToolBar toolbar= (JToolBar)mBuilder.getComponentByName("ToolbarUC1");
-        mToolbarButtons = new ArrayList<Component>();
+        mToolbarButtons = new ArrayList<>();
         for (int i = 0, n = toolbar.getComponentCount(); i < n; i++)
         {
             mToolbarButtons.add(toolbar.getComponent(i));
         }
         JMenu     rowMenu = (JMenu)    mBuilder.getComponentByName("MenuUC1/Row");
         JMenuItem loadData= (JMenuItem)mBuilder.getComponentByName("MenuUC1/File/LoadDataMenu");
-        mMenuMap          = new HashMap<String, Object>();
+        mMenuMap          = new HashMap<>();
         mMenuMap.put     (PortalPc.SEPARATOR,        rowMenu);
         mMenuMap.put     (PortalPc.SEPARATOR+"File", loadData);
-        mMenuIndexMap     = new HashMap<String, Integer>();
+        mMenuIndexMap     = new HashMap<>();
         mMenuIndexMap.put(PortalPc.SEPARATOR, -2);
 
         // i need to test this adapter somewhere
@@ -159,21 +159,18 @@ public class UseCase1Pc extends AbstractDialogPc implements DialogPc, SwingXMLBu
 
         // state holding if the data as dirty, used by the following debugging code
         StateExpression dataDirty= (StateExpression)mBuilder.getNonVisualObject("DataDirty");
-        dataDirty.addChangeListener(new ChangeListener(){
-            public void stateChanged(final ChangeEvent pEvent)
-            {
-                System.out.print  ("data dirty changed, new value= ");
-                System.out.print  (((State)pEvent.getSource()).isEnabled());
-                System.out.println("  reason: "+((State)pEvent.getSource()).getChangeReason());
-            }
+        dataDirty.addChangeListener(pEvent -> {
+            System.out.print  ("data dirty changed, new value= ");
+            System.out.print  (((State)pEvent.getSource()).isEnabled());
+            System.out.println("  reason: "+((State)pEvent.getSource()).getChangeReason());
         });
 
         TableColumn lastNameColumn = table.getColumnModel().getColumn(2);
-        List<Date> keys= new ArrayList<Date>();
+        List<Date> keys= new ArrayList<>();
         keys.add(new Date(79, 1, 1));
         keys.add(new Date(69, 1, 1));
         keys.add(new Date(66, 1, 1));
-        List<String> items= new ArrayList<String>();
+        List<String> items= new ArrayList<>();
         items.add("Seuring");
         items.add("Steinberger");
         items.add("Biedermann");

@@ -69,19 +69,19 @@ import net.sf.cuf.model.ValueModel;
  * This class is somehow an alternative to SwingMapping+SwingDecorator,
  * because the XML description contains all the information a SwingDecorator
  * would normally decorate, and a SwingXMLBuilder has the same
- * key/value methods like SwingMapping.<br/>
+ * key/value methods like SwingMapping.<br>
  *
  * The non-visual objects only have a flat (non-hierarchical) namespace.
  * It would be very easy to fix that, but because there is no generic
- * "add to parent" method, it generates little value.<br/>
+ * "add to parent" method, it generates little value.<br>
  * If the non-visual object implements the SwingXMLBuilder.Backlink interface,
  * the "void setSwingXMLBuilder(SwingXMLBuilder pBuilder)"
- * method is called with from the builder that created the object.<br/>
+ * method is called with from the builder that created the object.<br>
  *
- * FIXME: Add support for SpringLayout<br/>
- * FIXME: All layout constants should have symbolic names<br/>
+ * FIXME: Add support for SpringLayout<br>
+ * FIXME: All layout constants should have symbolic names<br>
  * FIXME: Add depending filling to the popup menu support, and allow more than
- *        one popup per widget<br/>
+ *        one popup per widget<br>
  *
  * @author    Jürgen Zeller, jzeller@jzeller.eu
  */
@@ -556,7 +556,6 @@ public class SwingXMLBuilder
         if (!ROOT_ELEMENT.equals(pElement.getName()))
             throw createException("XML root element ist not "+ROOT_ELEMENT, pElement);
 
-        Element         root   = pElement;
         SwingXMLBuilder builder= new SwingXMLBuilder(pLocale);
         BuilderDelegate delegate;
 
@@ -566,21 +565,20 @@ public class SwingXMLBuilder
             // check if all keys are strings
             for (final Object o : pNonVisual.keySet())
             {
-                Object key = o;
-                if (!(key instanceof String))
+                if (!(o instanceof String))
                 {
-                    if (key == null)
+                    if (o == null)
                         throw createException("key of the pNonVisual Map is not a string but null",
                                               pElement);
                     else
                         throw createException("key of the pNonVisual Map is not a string but a " +
-                                              key.getClass().getName(), pElement);
+                                              o.getClass().getName(), pElement);
                 }
             }
             // merge
             builder.mNameToNonVisual.putAll(pNonVisual);
         }
-        Element nonVisualElement= root.getChild(NONVISUAL_ELEMENT);
+        Element nonVisualElement= pElement.getChild(NONVISUAL_ELEMENT);
         if (nonVisualElement!=null)
         {
             delegate= new NonVisualBuilderDelegate();
@@ -588,7 +586,7 @@ public class SwingXMLBuilder
         }
 
         // create visual stuff second so we are sure that all actions are parsed
-        Element visualElement= root.getChild(VISUAL_ELEMENT);
+        Element visualElement= pElement.getChild(VISUAL_ELEMENT);
         if (visualElement!=null)
         {
             delegate= new VisualBuilderDelegate();
@@ -596,7 +594,7 @@ public class SwingXMLBuilder
         }
 
         // handle connnections
-        Element connectElement = root.getChild(CONNECT_ELEMENT);
+        Element connectElement = pElement.getChild(CONNECT_ELEMENT);
         if (connectElement!=null)
         {
             delegate= new ConnectionBuilderDelegate();
@@ -604,7 +602,7 @@ public class SwingXMLBuilder
         }
 
         // handle ValueModels
-        Element dataBindingElement= root.getChild(DATABINDING_ELEMENT);
+        Element dataBindingElement= pElement.getChild(DATABINDING_ELEMENT);
         if (dataBindingElement!=null)
         {
             delegate= new DataBindingBuilderDelegate();
@@ -612,7 +610,7 @@ public class SwingXMLBuilder
         }
 
         // handle states
-        Element stateElement= root.getChild(STATEHANDLING_ELEMENT);
+        Element stateElement= pElement.getChild(STATEHANDLING_ELEMENT);
         if (stateElement!=null)
         {
             delegate= new StateHandlingBuilderDelegate();
@@ -698,7 +696,7 @@ public class SwingXMLBuilder
 
     /**
      * This will cause all internal memory to be cleared, useful to
-     * prevent GC problems. We also dispose all known State's and ValueModel's <br/>
+     * prevent GC problems. We also dispose all known State's and ValueModel's <br>
      * Warning: no other method can be called after calling dispose!
      */
     public void dispose()
@@ -707,18 +705,17 @@ public class SwingXMLBuilder
         {
             for (final Object o1 : mNameToNonVisual.values())
             {
-                Object o = o1;
-                if (o instanceof State)
+                if (o1 instanceof State)
                 {
-                    State state = (State) o;
+                    State state = (State) o1;
                     if (!state.isDisposed())
                     {
                         state.dispose();
                     }
                 }
-                else if (o instanceof ValueModel<?>)
+                else if (o1 instanceof ValueModel<?>)
                 {
-                    ValueModel<?> valueModel = (ValueModel<?>) o;
+                    ValueModel<?> valueModel = (ValueModel<?>) o1;
                     if (!valueModel.isDisposed())
                     {
                         valueModel.dispose();
@@ -969,6 +966,7 @@ public class SwingXMLBuilder
      *
      * @param pName (hierarchical) name of the non-visual object, may be null
      * @param pType the type we should return, must not be null
+     * @param <T> the type we expect
      * @return null if the object is unknown
      */
     public <T>T getNonVisualObject(final String pName, Class<T> pType)

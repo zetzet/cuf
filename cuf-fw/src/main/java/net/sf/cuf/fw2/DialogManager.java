@@ -48,8 +48,8 @@ public class DialogManager implements Disposable
             throw new IllegalArgumentException("Application must not be null");
         mKnownDialogs     = Collections.emptyMap();
         mApp              = pApp;
-        mInActivateDialogs= new HashMap<Dc, OpenDialogEvent>();
-        mActiveDialogs    = new ArrayList<Dc>();
+        mInActivateDialogs= new HashMap<>();
+        mActiveDialogs    = new ArrayList<>();
     }
 
     /**
@@ -78,13 +78,11 @@ public class DialogManager implements Disposable
         }
         catch (ClassCastException e)
         {
-            IllegalArgumentException iae= new IllegalArgumentException("invalid dialog map");
-            iae.initCause(e);
-            throw iae;
+            throw new IllegalArgumentException("invalid dialog map", e);
         }
 
         // copy content
-        mKnownDialogs = new HashMap<String, DialogDescription>(pKnownDialogs);
+        mKnownDialogs = new HashMap<>(pKnownDialogs);
     }
 
     /**
@@ -116,7 +114,7 @@ public class DialogManager implements Disposable
      */
     public List<Dc> getActiveDialogs()
     {
-        return new ArrayList<Dc>(mActiveDialogs);
+        return new ArrayList<>(mActiveDialogs);
     }
 
     /**
@@ -139,7 +137,7 @@ public class DialogManager implements Disposable
      */
     public void openDialog(final OpenDialogEvent pEvent, final Dc pParent)
     {
-        Map<String, Object> args= new HashMap<String, Object>();
+        Map<String, Object> args= new HashMap<>();
         args.put(Application.APPLICATION_KEY, mApp);
         args.putAll(pEvent.getDialogArguments());
 
@@ -220,7 +218,7 @@ public class DialogManager implements Disposable
         if (!mActiveDialogs.contains(dc))
             return;
 
-        Map<String, Object> args= new HashMap<String, Object>();
+        Map<String, Object> args= new HashMap<>();
         boolean closed= true;
 
         // passivation is only usefull for dialogs that implement SimpleLifeCycle
@@ -281,12 +279,11 @@ public class DialogManager implements Disposable
         boolean canPassivate = true;
 
         // we can passivate if all active dialogs can passivate
-        for (int i = 0, n = mActiveDialogs.size(); i < n; i++)
+        for (Dc activeDialog : mActiveDialogs)
         {
-            Object o= mActiveDialogs.get(i);
-            if (o instanceof SimpleLifeCycle)
+            if (activeDialog instanceof SimpleLifeCycle)
             {
-                canPassivate= canPassivate && ((SimpleLifeCycle)o).canPassivate();
+                canPassivate = canPassivate && ((SimpleLifeCycle) activeDialog).canPassivate();
             }
         }
 

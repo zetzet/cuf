@@ -43,7 +43,7 @@ public class WidgetFactoryRegistry implements WidgetFactory
      */
     WidgetFactoryRegistry()
     {
-         mFactoryMap = new HashMap<String, WidgetFactory>();
+         mFactoryMap = new HashMap<>();
 
         // set the default factory
         registerFactory(ALL_TYPES, new DefaultWidgetFactory());

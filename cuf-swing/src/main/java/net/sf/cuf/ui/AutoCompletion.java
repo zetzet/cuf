@@ -41,20 +41,12 @@ public class AutoCompletion extends PlainDocument
     {
         mComboBox= pComboBox;
         mModel   = pComboBox.getModel();
-        pComboBox.addActionListener(new ActionListener()
-        {
-            public void actionPerformed(final ActionEvent pEvent)
-            {
-                if (!mSelecting) highlightCompletedText(0);
-            }
+        pComboBox.addActionListener(pEvent -> {
+            if (!mSelecting) highlightCompletedText(0);
         });
-        pComboBox.addPropertyChangeListener(new PropertyChangeListener()
-        {
-            public void propertyChange(final PropertyChangeEvent pEvent)
-            {
-                if ("editor".equals(pEvent.getPropertyName())) configureEditor((ComboBoxEditor) pEvent.getNewValue());
-                if ("model".equals(pEvent.getPropertyName())) mModel = (ComboBoxModel) pEvent.getNewValue();
-            }
+        pComboBox.addPropertyChangeListener(pEvent -> {
+            if ("editor".equals(pEvent.getPropertyName())) configureEditor((ComboBoxEditor) pEvent.getNewValue());
+            if ("model".equals(pEvent.getPropertyName())) mModel = (ComboBoxModel) pEvent.getNewValue();
         });
         mEditorKeyListener = new KeyAdapter()
         {
@@ -251,12 +243,6 @@ public class AutoCompletion extends PlainDocument
 
     public static void main(final String[] pArgs)
     {
-        javax.swing.SwingUtilities.invokeLater(new Runnable()
-        {
-            public void run()
-            {
-                createAndShowGUI();
-            }
-        });
+        javax.swing.SwingUtilities.invokeLater(AutoCompletion::createAndShowGUI);
     }
 }

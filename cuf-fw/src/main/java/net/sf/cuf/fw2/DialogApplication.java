@@ -18,5 +18,5 @@ public interface DialogApplication extends Application, AppEventSupport
      * the init method of the Dc and Pc interfaces. The value may be null, if
      * no information is available.
      */
-    public final String LOGIN_INFORMATION_KEY= "LoginInfo";
+    String LOGIN_INFORMATION_KEY= "LoginInfo";
 }

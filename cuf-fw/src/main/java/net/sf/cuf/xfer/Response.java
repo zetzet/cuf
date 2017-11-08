@@ -13,35 +13,35 @@ public interface Response<T>
      * Checks if this Response contains a valid result.
      * @return true if this Response contains a valid result
      */
-    public boolean isValid();
+    boolean isValid();
 
     /**
      * Checks if this Response was cancelled.
      * @return true if this Response was cancelled
      */
-    public boolean wasCancelled();
+    boolean wasCancelled();
 
     /**
      * Sets the error for this response and marks the response as invalid.
      * @param pError error object, may be null
      */
-    public void    setError(Object pError);
+    void    setError(Object pError);
 
     /**
      * Returns the error for this response.
      * @return the error of this response (may be null)
      */
-    public Object  getError();
+    Object  getError();
 
     /**
      * Sets the result for this response and marks the response as valid.
      * @param pResult result object, may be null
      */
-    public void    setResult(T pResult);
+    void    setResult(T pResult);
 
     /**
      * Returns the result for this response.
      * @return the result of this response (may be null)
      */
-    public T  getResult();
+    T  getResult();
 }

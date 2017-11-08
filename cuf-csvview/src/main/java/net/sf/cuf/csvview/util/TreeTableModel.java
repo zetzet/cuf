@@ -45,7 +45,7 @@ public class TreeTableModel extends AbstractTableModel implements FilteredTableM
         }
 
         // traverseTree adds all data to the list
-        List<Object[]> rows= new ArrayList<Object[]>();
+        List<Object[]> rows= new ArrayList<>();
         traverseTree(pRootNode, rows);
 
         // convert the list to faster data structures

@@ -38,7 +38,7 @@ import javax.swing.text.Document;
 
 /**
  * The SwingConnectionManager singelton makes the Swing callback handling
- * much more convenient. <br/>
+ * much more convenient. <br>
  * Instead of bundeling all callbacks from the
  * various widgets in the actionPerformed()/stateChanged()/valueChanged()/
  * focusGained()/focusLost()/propertyChange()/changedUpdate()/insertUpdate()
@@ -65,22 +65,22 @@ import javax.swing.text.Document;
  * or any Buttons (derived from AbstractButton), TreeSelectionEvent
  * callbacks coming from JTree's, ListSelectionEvent callbacks
  * coming from JTable's or JList's and CaretEvent callbacks coming from
- * one line text fields (derived from JTextField).<br/>
+ * one line text fields (derived from JTextField).<br>
  * As a special case, the SwingConnectionManager maps both the focusGained()
  * as well as the focusLost() callbacks to a single method, because the
  * delivered FocusEvent contains all needed information to distinguish
- * between lost and gained focus.<br/>
+ * between lost and gained focus.<br>
  * Also as a special case the SwingConnectionManager maps all Document
  * related callbacks to a singe method, again because the event contains
  * all necessary information.
  * To support JavaBeans, the SwingConnectionManager also supports
- * propertyChange() callbacks.<br/>
+ * propertyChange() callbacks.<br>
  *
  * SwingConnectionManager can be used completly stand alone, but it
  * provides only "one half" of the dispatch work, that is the call back
- * from a UI element to a business logic object.<br/>
+ * from a UI element to a business logic object.<br>
  * For the other half, that one that maps from business logic objects
- * to widgets, have a look at the SwingMapping or SwingXMLBuilder class.<br/>
+ * to widgets, have a look at the SwingMapping or SwingXMLBuilder class.<br>
  *
  * FIXME: currently only one object can be registered for any given
  *        source, registering a second will silently remove the
@@ -276,7 +276,7 @@ public class SwingConnectionManager implements
      * key  : Source object containing Event source and Event class
      * value: Target object containing object and method
      */
-    private final Map<Source, Target> mSourceToTarget= new HashMap<Source, Target>();
+    private final Map<Source, Target> mSourceToTarget= new HashMap<>();
 
     /**
      * SwingConnectionManager is modeled as a singelton, and created at class
@@ -1014,10 +1014,7 @@ public class SwingConnectionManager implements
                 throw (Error) cause;
             }
 
-            IllegalArgumentException iae=
-                    new IllegalArgumentException(cause!=null ? cause.getMessage() : e.getMessage());
-            iae.initCause(cause);
-            throw iae;
+            throw new IllegalArgumentException(cause != null ? cause.getMessage() : e.getMessage(), cause);
         }
     }
 

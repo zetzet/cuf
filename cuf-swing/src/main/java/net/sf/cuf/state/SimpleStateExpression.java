@@ -50,9 +50,9 @@ public class SimpleStateExpression extends AbstractState implements StateExpress
         mIsInitialized= pState.isInitialized();
         if (pInvert)
             mIsEnabled= !mIsEnabled;
-        mStates      = new ArrayList<State>();
-        mOperations  = new ArrayList<String>();
-        mInverts     = new ArrayList<Boolean>();
+        mStates      = new ArrayList<>();
+        mOperations  = new ArrayList<>();
+        mInverts     = new ArrayList<>();
         add(pState, pInvert, VALUE);
     }
 

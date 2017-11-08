@@ -116,8 +116,7 @@ public class DocumentAdapter implements ChangeListener, DocumentListener
     private String getVMValue()
     {
         String value  = mValueModel.getValue();
-        String content= (value!=null ? value : "");
-        return content;
+        return (value != null ? value : "");
     }
 
     public void stateChanged(final ChangeEvent pEvent)

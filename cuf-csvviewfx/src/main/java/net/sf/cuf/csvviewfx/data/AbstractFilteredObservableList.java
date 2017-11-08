@@ -58,7 +58,7 @@ public abstract class AbstractFilteredObservableList implements FilteredObservab
         }
         Matcher match= filter.matcher("");
 
-        List<Map<String,String>> filteredRows= new ArrayList<Map<String, String>>(mAllRows.size());
+        List<Map<String,String>> filteredRows= new ArrayList<>(mAllRows.size());
         for (final Map<String, String> row : mAllRows)
         {
             for (final String field : row.values())

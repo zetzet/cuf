@@ -15,7 +15,7 @@ public abstract class AbstractFxApplication extends Application implements net.s
     /** Our properties, never null. */
     protected Properties            mAppProperties= new Properties();
     /** Our map for the models, never null. */
-    protected Map<String, Object>   mAppModels    = new HashMap<String, Object>();
+    protected Map<String, Object>   mAppModels    = new HashMap<>();
 
     /** {@inheritDoc} */
     @Override

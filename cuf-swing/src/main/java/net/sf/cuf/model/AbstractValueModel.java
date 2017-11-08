@@ -117,11 +117,9 @@ public abstract class AbstractValueModel<T> implements ValueModel<T>, ExternalUp
         }
         catch (NoSuchMethodException e)
         {
-            IllegalArgumentException iae= new IllegalArgumentException(
+            throw new IllegalArgumentException(
                     "could not extract method "+pMethodName+ " of class "+
-                    pDependent.getClass().getName()+": "+ e.getMessage());
-            iae.initCause(e);
-            throw iae;
+                    pDependent.getClass().getName()+": "+ e.getMessage(), e);
         }
 
         // check if we know pDependent, we only change the method in that case
@@ -156,15 +154,19 @@ public abstract class AbstractValueModel<T> implements ValueModel<T>, ExternalUp
     {
         checkDisposed();
         if (pDependent==null)
+        {
             throw new IllegalArgumentException("dependent must not be null");
+        }
 
         // check if we know pDependent
         int oldLength= mJListeners.length;
-        for (int i = 0; i < oldLength; i++)
+        for (ChangeListener jListener : mJListeners)
         {
             //noinspection ObjectEquality
-            if (mJListeners[i]==pDependent)
+            if (jListener == pDependent)
+            {
                 return;
+            }
         }
 
         // add entry at the end of the array
@@ -296,7 +298,7 @@ public abstract class AbstractValueModel<T> implements ValueModel<T>, ExternalUp
      */
     public List<Object> getDependents()
     {
-        List<Object> dependents= new ArrayList<Object>(mJListeners.length+mSListeners.length);
+        List<Object> dependents= new ArrayList<>(mJListeners.length + mSListeners.length);
         dependents.addAll(Arrays.asList(mJListeners));
         dependents.addAll(Arrays.asList(mSListeners));
         return Collections.unmodifiableList(dependents);

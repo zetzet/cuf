@@ -12,7 +12,7 @@ public interface MutableState extends State
      * Sets the state.
      * @param pEnabled true if the state gets enabled
      */
-    public void setEnabled(boolean pEnabled);
+    void setEnabled(boolean pEnabled);
 
     /**
      * Sets the state with a reason object. The reason object
@@ -21,12 +21,12 @@ public interface MutableState extends State
      * @param pEnabled true if the state gets enabled
      * @param pReason null or reason for the change
      */
-    public void setEnabled(boolean pEnabled, Object pReason);
+    void setEnabled(boolean pEnabled, Object pReason);
 
     /**
      * Resets a MutableState to not initilized. Calling this
      * method will <b>not</b> trigger a notification of the
      * listeners.
      */
-    public void reset();
+    void reset();
 }

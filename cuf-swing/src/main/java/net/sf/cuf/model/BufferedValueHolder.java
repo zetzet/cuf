@@ -6,16 +6,16 @@ import java.lang.reflect.Constructor;
 
 /**
  * A BufferedValueHolder is a ValueModel that buffers the value
- * of a value model.<br/>
+ * of a value model.<br>
  * The value model being bufferd is called subject, the value model
  * triggering the write-back of the buffered value to the subject is
- * called trigger.<br/>
+ * called trigger.<br>
  * The value of the trigger must either be a Boolean, the String
- * "true" or "false" or null.<br/>
+ * "true" or "false" or null.<br>
  * If the trigger value changes to false, we read the value from
  * our subject, if it changes to true, we write the value to our
- * subject and if it changes to null, we do nothing.<br/>
- * We also support the notion of an external update.<br/>
+ * subject and if it changes to null, we do nothing.<br>
+ * We also support the notion of an external update.<br>
  * A BufferedValueHolder can also deep-copy it's subjects
  * value if the value has a (working) copy constructor.
  * @param <T> the type of the value we contain

@@ -21,7 +21,6 @@ import java.text.SimpleDateFormat;
 import java.text.DecimalFormat;
 import java.util.ArrayList;
 import java.util.HashMap;
-import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
 import java.util.StringTokenizer;
@@ -127,10 +126,9 @@ class VisualBuilderDelegate implements SwingXMLBuilder.BuilderDelegate
         mBuilder = pBuilder;
         try
         {
-            List topLevelChildren = pElement.getChildren();
-            for (int i = 0; i < topLevelChildren.size(); i++)
+            List<Element> topLevelChildren = pElement.getChildren();
+            for (Element topLevel : topLevelChildren)
             {
-                Element topLevel = (Element) topLevelChildren.get(i);
                 if (isWidgetElement(topLevel))
                 {
                     addChildren(null, topLevel);
@@ -160,17 +158,16 @@ class VisualBuilderDelegate implements SwingXMLBuilder.BuilderDelegate
     public void addChildren(Container pParentWidget, Element pXMLCurrent)
             throws IllegalArgumentException
     {
-        List          childElements      = pXMLCurrent.getChildren();
-        List          childWidgetElements= new ArrayList();
+        List<Element> childElements      = pXMLCurrent.getChildren();
+        List<Element> childWidgetElements= new ArrayList<>();
         WidgetElement currentWidget;
 
         // create ourself
         currentWidget = createWidget(pParentWidget, pXMLCurrent);
 
         // handle our child widgets and our attributes
-        for (Iterator i = childElements.iterator(); i.hasNext();)
+        for (Element childElement : childElements)
         {
-            Element childElement = (Element) i.next();
             if (isWidgetElement(childElement))
             {
                 // create a child (deferred, to decorate the current element first)
@@ -210,9 +207,8 @@ class VisualBuilderDelegate implements SwingXMLBuilder.BuilderDelegate
         }
 
         // create our childs
-        for (Iterator i = childWidgetElements.iterator(); i.hasNext();)
+        for (Element childElement : childWidgetElements)
         {
-            Element childElement = (Element) i.next();
             addChildren(currentWidget.getComponent(), childElement);
         }
 
@@ -657,12 +653,11 @@ class VisualBuilderDelegate implements SwingXMLBuilder.BuilderDelegate
      */
     private void storeTabMapInformation(Map pTabMapping, Element pElement)
     {
-        List tabItems = pElement.getChildren(SwingXMLBuilder.TABITEM_ELEMENT);
-        for (Iterator i = tabItems.iterator(); i.hasNext();)
+        List<Element> tabItems = pElement.getChildren(SwingXMLBuilder.TABITEM_ELEMENT);
+        for (Element tabItem : tabItems)
         {
             // each tabitem contains the widget name to add as a ref attribute,
             // and other information (title, icon, tooltip) as a child element
-            Element tabItem = (Element) i.next();
             Attribute refAttribute = tabItem
                     .getAttribute(SwingXMLBuilder.REF_ATTRIBUTE);
             if (refAttribute == null)
@@ -684,26 +679,19 @@ class VisualBuilderDelegate implements SwingXMLBuilder.BuilderDelegate
             // extract title
             mapValue[0] = mBuilder.getTitle(tabItem);
             // extract icon
-            for (Iterator j = tabItem.getChildren(SwingXMLBuilder.ICON_ELEMENT)
-                    .iterator(); j.hasNext();)
+            for (Element iconElement : tabItem.getChildren(SwingXMLBuilder.ICON_ELEMENT))
             {
-                Element iconElement = (Element) j.next();
-                Attribute nameAttribute = iconElement
-                        .getAttribute(SwingXMLBuilder.NAME_ATTRIBUTE);
-                if (mBuilder.isSameLanguage(iconElement)
-                        && (nameAttribute != null))
+                Attribute nameAttribute = iconElement.getAttribute(SwingXMLBuilder.NAME_ATTRIBUTE);
+                if (mBuilder.isSameLanguage(iconElement) && (nameAttribute != null))
                 {
                     String iconRelName = nameAttribute.getValue();
-                    Icon icon = mBuilder.getIconCache().getIcon(iconRelName,
-                            IconCache.ICON_MODIFIER_NORMAL);
+                    Icon icon = mBuilder.getIconCache().getIcon(iconRelName, IconCache.ICON_MODIFIER_NORMAL);
                     mapValue[1] = icon;
                 }
             }
             // extract tooltip
-            for (Iterator j = tabItem.getChildren(
-                    SwingXMLBuilder.TOOLTIP_ELEMENT).iterator(); j.hasNext();)
+            for (Element tooltipElement : tabItem.getChildren(SwingXMLBuilder.TOOLTIP_ELEMENT))
             {
-                Element tooltipElement = (Element) j.next();
                 if (mBuilder.isSameLanguage(tooltipElement))
                 {
                     String tooltip = tooltipElement.getText();
@@ -1456,7 +1444,7 @@ class VisualBuilderDelegate implements SwingXMLBuilder.BuilderDelegate
         else
         {
             // check if the name contains no /
-            if (myName.indexOf(SwingXMLBuilder.SEPARATOR) != -1)
+            if (myName.contains(SwingXMLBuilder.SEPARATOR))
             {
                 throw SwingXMLBuilder.createException("name " + myName +
                                                       "invalid (no slash allowed)",
@@ -1464,7 +1452,7 @@ class VisualBuilderDelegate implements SwingXMLBuilder.BuilderDelegate
             }
 
             // build the full name
-            StringBuffer sb = new StringBuffer(pPrefix.length()+SwingXMLBuilder.SEPARATOR.length()+myName.length());
+            StringBuilder sb = new StringBuilder(pPrefix.length() + SwingXMLBuilder.SEPARATOR.length() + myName.length());
             sb.append(pPrefix);
             if (pPrefix.length()>1)
                 sb.append(SwingXMLBuilder.SEPARATOR);
@@ -1486,11 +1474,11 @@ class VisualBuilderDelegate implements SwingXMLBuilder.BuilderDelegate
         if (pRecurse)
         {
             Component[] children= pNode.getComponents();
-            for (int i= 0; i < children.length; i++)
+            for (Component child : children)
             {
-                if (children[i] instanceof Container)
+                if (child instanceof Container)
                 {
-                    importMappings(pElement, newPrefix, (Container)children[i], true);
+                    importMappings(pElement, newPrefix, (Container) child, true);
                 }
             }
         }
@@ -1919,9 +1907,8 @@ class VisualBuilderDelegate implements SwingXMLBuilder.BuilderDelegate
 
     private JSlider createSlider(Container pParent, Element pElement)
     {
-        JSlider slider = (JSlider) mBuilder.getWidgetFactory().create(
+        return (JSlider) mBuilder.getWidgetFactory().create(
                 JSlider.class.getName(), pElement, pParent);
-        return slider;
     }
 
     private JSplitPane createSplitPane(Container pParent, Element pElement)
@@ -2003,23 +1990,20 @@ class VisualBuilderDelegate implements SwingXMLBuilder.BuilderDelegate
 
     private JList createList(Container pParent, Element pElement)
     {
-        JList list = (JList) mBuilder.getWidgetFactory().create(
+        return (JList) mBuilder.getWidgetFactory().create(
                 JList.class.getName(), pElement, pParent);
-        return list;
     }
 
     private JTable createTable(Container pParent, Element pElement)
     {
-        JTable table = (JTable) mBuilder.getWidgetFactory().create(
+        return (JTable) mBuilder.getWidgetFactory().create(
                 JTable.class.getName(), pElement, pParent);
-        return table;
     }
 
     private JTree createTree(Container pParent, Element pElement)
     {
-        JTree tree = (JTree) mBuilder.getWidgetFactory().create(
+        return (JTree) mBuilder.getWidgetFactory().create(
                 JTree.class.getName(), pElement, pParent);
-        return tree;
     }
 
     private JSeparator createSeparator(Container pParent, Element pElement)
@@ -2039,9 +2023,8 @@ class VisualBuilderDelegate implements SwingXMLBuilder.BuilderDelegate
         }
         else
         {
-            JSeparator separator = (JSeparator) mBuilder.getWidgetFactory()
+            return (JSeparator) mBuilder.getWidgetFactory()
                     .create(JSeparator.class.getName(), pElement, pParent);
-            return separator;
         }
         return null;
     }
@@ -2049,26 +2032,23 @@ class VisualBuilderDelegate implements SwingXMLBuilder.BuilderDelegate
     private TitledSeparator createSeparatorPanel(Container pParent,
             Element pElement)
     {
-        TitledSeparator titledSeparator = (TitledSeparator) mBuilder
+        return (TitledSeparator) mBuilder
                 .getWidgetFactory().create(TitledSeparator.class.getName(),
                         pElement, pParent);
-        return titledSeparator;
     }
 
     private JMenuBar createMenubar(Container pParent, Element pElement)
             throws IllegalArgumentException
     {
-        JMenuBar menuBar = (JMenuBar) mBuilder.getWidgetFactory().create(
+        return (JMenuBar) mBuilder.getWidgetFactory().create(
                 JMenuBar.class.getName(), pElement, pParent);
-        return menuBar;
     }
 
     private JMenu createMenu(Container pParent, Element pElement)
             throws IllegalArgumentException
     {
-        JMenu menu = (JMenu) mBuilder.getWidgetFactory().create(
+        return (JMenu) mBuilder.getWidgetFactory().create(
                 JMenu.class.getName(), pElement, pParent);
-        return menu;
     }
 
     private JMenuItem createMenuItem(Container pParent, Element pElement)
@@ -2106,9 +2086,8 @@ class VisualBuilderDelegate implements SwingXMLBuilder.BuilderDelegate
     private JToolBar createToolbar(Container pParent, Element pElement)
             throws IllegalArgumentException
     {
-        JToolBar toolbar = (JToolBar) mBuilder.getWidgetFactory().create(
+        return (JToolBar) mBuilder.getWidgetFactory().create(
                 JToolBar.class.getName(), pElement, pParent);
-        return toolbar;
     }
     private JButton createToolbarItem(Container pParent, Element pElement)
     {
@@ -2134,9 +2113,8 @@ class VisualBuilderDelegate implements SwingXMLBuilder.BuilderDelegate
     private JPopupMenu createPopup(Container pParent, Element pElement)
             throws IllegalArgumentException
     {
-        JPopupMenu popup = (JPopupMenu) mBuilder.getWidgetFactory().create(
+        return (JPopupMenu) mBuilder.getWidgetFactory().create(
                 JPopupMenu.class.getName(), pElement, pParent);
-        return popup;
     }
 
     private JMenu createPopupMenu(Container pParent, Element pElement)
@@ -2220,9 +2198,8 @@ class VisualBuilderDelegate implements SwingXMLBuilder.BuilderDelegate
 
     private JSpinner createSpinner(Container pParent, Element pElement)
     {
-        JSpinner spinner = (JSpinner) mBuilder.getWidgetFactory().create(
+        return (JSpinner) mBuilder.getWidgetFactory().create(
                 JSpinner.class.getName(), pElement, pParent);
-        return spinner;
     }
 
     //  TODO: Methoden dieses Typs public und static machen (wg. ObjectFactory).
@@ -2299,8 +2276,7 @@ class VisualBuilderDelegate implements SwingXMLBuilder.BuilderDelegate
                     }
                     if ((child = constraintElement.getChild("insets")) != null)
                     {
-                        Insets insets = getInsets(child);
-                        constraint.insets = insets;
+                        constraint.insets = getInsets(child);
                     }
                     if ((child = constraintElement.getChild("anchor")) != null)
                     {
@@ -2380,8 +2356,7 @@ class VisualBuilderDelegate implements SwingXMLBuilder.BuilderDelegate
             bottom = Integer.parseInt(inset.getTextTrim());
         if ((inset = pElement.getChild("right")) != null)
             right = Integer.parseInt(inset.getTextTrim());
-        Insets insets = new Insets(top, left, bottom, right);
-        return insets;
+        return new Insets(top, left, bottom, right);
     }
 
     /**

@@ -48,7 +48,7 @@ implements PropertyChangeListener
      * List of currently invisible table columns.
      * The removed {@link TableColumn} objects are stored in this list.
      */
-    protected List<TableColumn> mInvisibleColumns = new ArrayList<TableColumn>();
+    protected List<TableColumn> mInvisibleColumns = new ArrayList<>();
 
     /**
      * List of {@link ColumnVisibilityChangeListener}s.

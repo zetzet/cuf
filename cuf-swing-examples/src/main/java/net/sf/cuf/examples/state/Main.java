@@ -99,15 +99,9 @@ public class Main extends AbstractSwingApplication implements Application
 
         // init Dc's/Pc's in the Swing's event dispatch thread (EDT)
         final Dc  dc  = (Dc) builder.getNonVisualObject("StateDc");
-        final Map<String, Object> args= new HashMap<String, Object>();
+        final Map<String, Object> args= new HashMap<>();
         args.put(APPLICATION_KEY, this);
-        SwingUtilities.invokeLater(new Runnable()
-        {
-            public void run()
-            {
-                dc.init(null, args);
-            }
-        });
+        SwingUtilities.invokeLater(() -> dc.init(null, args));
 
     }
 

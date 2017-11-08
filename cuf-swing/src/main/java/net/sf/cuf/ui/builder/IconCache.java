@@ -40,7 +40,7 @@ public class IconCache
     public static final String ICON_MODIFIER_SMALL              = "Small";
 
     /** cache for our icons */
-    private Map<String, ImageIcon> mIconCache= new HashMap<String, ImageIcon>();
+    private Map<String, ImageIcon> mIconCache= new HashMap<>();
 
     /**
      * Loads an Icon for the handed (relative) name and modifier.
@@ -57,18 +57,14 @@ public class IconCache
             return null;
         }
 
-        StringBuilder buf1 = new StringBuilder("/");
-        StringBuilder buf2 = new StringBuilder("/");
-        buf1.append(ICON_PREFIX);
-        buf2.append(ICON_PREFIX);
-        buf1.append(pName);
-        buf2.append(pName);
-        buf1.append(pIconModifier);
-        buf2.append(pIconModifier);
-        buf1.append(ICON_SUFFIX1);
-        buf2.append(ICON_SUFFIX2);
-        String name1= buf1.toString();
-        String name2= buf2.toString();
+        String name1= "/" + ICON_PREFIX +
+                      pName +
+                      pIconModifier +
+                      ICON_SUFFIX1;
+        String name2= "/" + ICON_PREFIX +
+                      pName +
+                      pIconModifier +
+                      ICON_SUFFIX2;
 
         if (mIconCache.containsKey(name1))
         {

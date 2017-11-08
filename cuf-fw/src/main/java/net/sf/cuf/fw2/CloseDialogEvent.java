@@ -6,7 +6,7 @@ import net.sf.cuf.fw.Dc;
 import java.util.Map;
 
 /**
- * A CloseDialogEvent signals that a dialog should be closed.<br/>
+ * A CloseDialogEvent signals that a dialog should be closed.<br>
  * For dialogs following the SimpleLifeCycle interface this will
  * trigger a call to the doPassivate() method.
  * The dialog is referenced either by a Dc object or a symbolic name.

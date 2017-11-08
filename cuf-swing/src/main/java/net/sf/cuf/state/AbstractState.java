@@ -184,7 +184,7 @@ public class AbstractState implements State
     {
         checkDisposed();
         Object[] ll= mListenerList.getListenerList();
-        List<ChangeListener> dependents= new ArrayList<ChangeListener>(mListenerList.getListenerCount());
+        List<ChangeListener> dependents= new ArrayList<>(mListenerList.getListenerCount());
         for (int i = 0; i < ll.length; i+=2)
         {
             if (ll[i]==ChangeListener.class)
@@ -203,16 +203,14 @@ public class AbstractState implements State
      */
     public String toString()
     {
-        StringBuilder sb = new StringBuilder(super.toString());
-        sb.append("[name= ");
-        sb.append(mName);
-        sb.append(", isInitialized= ");
-        sb.append(mIsInitialized);
-        sb.append(", isEnabled= ");
-        sb.append(mIsEnabled);
-        sb.append(", reason= ");
-        sb.append(mReason);
-        sb.append(']');
-        return sb.toString();
+        return super.toString() + "[name= " +
+               mName +
+               ", isInitialized= " +
+               mIsInitialized +
+               ", isEnabled= " +
+               mIsEnabled +
+               ", reason= " +
+               mReason +
+               ']';
     }
 }

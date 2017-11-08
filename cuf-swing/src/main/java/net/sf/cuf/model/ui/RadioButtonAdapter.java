@@ -52,9 +52,8 @@ public class RadioButtonAdapter implements ActionListener, ChangeListener
         mButtonModels   = pButtonModels;
         mInCallback     = false;
 
-        for (int i = 0, n= mButtonModels.size(); i < n; i++)
+        for (ButtonModel buttonModel : mButtonModels)
         {
-            ButtonModel buttonModel= mButtonModels.get(i);
             buttonModel.addActionListener(this);
         }
         mSelectionHolder.addChangeListener(this);
@@ -115,9 +114,8 @@ public class RadioButtonAdapter implements ActionListener, ChangeListener
             // null is the magic marker for "nothing selected"
             if (index==null)
             {
-                for (int i = 0, n = mButtonModels.size(); i < n; i++)
+                for (ButtonModel model : mButtonModels)
                 {
-                    ButtonModel model = mButtonModels.get(i);
                     model.setSelected(false);
                 }
             }

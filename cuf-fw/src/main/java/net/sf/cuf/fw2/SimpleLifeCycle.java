@@ -5,13 +5,13 @@ import java.util.Map;
 /**
  * The SimpleLifeCycle interface describes a part of a more complex
  * lifecycle, and is used to encapsulate the common life cycle of
- * AppDc and DialogDc. <br/>
+ * AppDc and DialogDc. <br>
  * The lifecycle that is described by the SimpleLifeCyce interface is
  * shown below:
  * <code>
  *               doActivate()          doPassivate()
- * [initialized] -----------> [active] ------------> [passive]
- *                                     <------------
+ * [initialized] -----------&gt; [active] ------------&gt; [passive]
+ *                                     &lt;------------
  *                                     doActivate()
  * </code>
  * The arguments of the doActivate() and doPassivate() calls may
@@ -21,9 +21,9 @@ public interface SimpleLifeCycle
 {
     /**
      * Test to check if a dialog in the active state can be moved
-     * to the passive state.<br/>
+     * to the passive state.<br>
      * The dialog may e.g. check if it has unsaved data and prompt the user
-     * for information how to proceed.<br/>
+     * for information how to proceed.<br>
      * If the dialog returns true, it may be moved to the passive state by
      * a call to doPassivate(), if it returns false, it will remain in the
      * active state and no doPassivate() call will happen.

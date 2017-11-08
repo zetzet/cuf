@@ -22,7 +22,7 @@ public interface WidgetFactory
      * @param pParent the parent container to the element that should be created.
      * @return a Swing or AWT widget
      */
-    public Container create(String pType, Element pElement, Container pParent);
+    Container create(String pType, Element pElement, Container pParent);
 
     /**
      * Called when the creation process of the widget is completed. Applications
@@ -33,5 +33,5 @@ public interface WidgetFactory
      * included.
      * @param pCurrentWidget the widget that was completed.
      */
-    public void notifyWidgetComplete(String pType, Element pElement, Container pCurrentWidget);
+    void notifyWidgetComplete(String pType, Element pElement, Container pCurrentWidget);
 }

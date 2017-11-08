@@ -2,10 +2,6 @@ package net.sf.cuf.csvviewfx;
 
 import javafx.stage.FileChooser;
 
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.List;
-
 /**
  * This class contains all keys for either the application model map,
  * for the properties or for the init map.

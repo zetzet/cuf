@@ -70,7 +70,7 @@ public abstract class AbstractTypeConverter<OwnT, SubjectT> extends AbstractValu
         mSubject                   = pSubject;
         mPropagateFailedConversions= pPropagateFailedConversions;
         setInSetValue(false, false);
-        mInSync                    = new ValueHolder<Boolean>(Boolean.TRUE);
+        mInSync                    = new ValueHolder<>(Boolean.TRUE);
         mSubject.addChangeListener(this);
     }
     
@@ -157,9 +157,7 @@ public abstract class AbstractTypeConverter<OwnT, SubjectT> extends AbstractValu
                     if (mPropagateFailedConversions)
                     {
                         // we can't convert and have no alternative value
-                        IllegalStateException ise= new IllegalStateException(ex.getMessage());
-                        ise.initCause(ex.getCause());
-                        throw ise;
+                        throw new IllegalStateException(ex.getMessage(), ex.getCause());
                     }
                     else
                     {
@@ -235,9 +233,7 @@ public abstract class AbstractTypeConverter<OwnT, SubjectT> extends AbstractValu
                 if (mPropagateFailedConversions)
                 {
                     // we can't convert and have no alternative value
-                    IllegalStateException ise= new IllegalStateException(ex.getMessage());
-                    ise.initCause(ex.getCause());
-                    throw ise;
+                    throw new IllegalStateException(ex.getMessage(), ex.getCause());
                 }
                 else
                 {

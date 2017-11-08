@@ -6,7 +6,7 @@ import java.util.List;
 
 /**
  * A IndexedAdapter is a ValueModel that takes an entry of
- * a List as its value.<br/>
+ * a List as its value.<br>
  * A IndexedAdapter is simular to an AspectAdapter, it provides
  * one item of a list as its own value.
  * To detect changes in the list, the list must be the value
@@ -15,9 +15,9 @@ import java.util.List;
  * the index of the IndexedAdapter follows the selection in the
  * list.
  * If the list is not wrapped in a ValueModel, a change of
- * the list can't be detected.<br/>
+ * the list can't be detected.<br>
  * When the wrapped list changes, the index in that list
- * is set to NO_SELECTION if there is no IndexProvider.<br/>
+ * is set to NO_SELECTION if there is no IndexProvider.<br>
  * We also support the notion of an external update.
  * @param <T> the type inside the list
  */

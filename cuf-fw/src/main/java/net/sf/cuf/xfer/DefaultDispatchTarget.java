@@ -42,9 +42,7 @@ public class DefaultDispatchTarget<T> implements DispatchTarget<T>
         }
         catch (NoSuchMethodException e)
         {
-            IllegalArgumentException ex = new IllegalArgumentException("No method: "+e.getMessage());
-            ex.initCause(e);
-            throw ex;
+            throw new IllegalArgumentException("No method: " + e.getMessage(), e);
         }
 
         mTargetObject= pTargetObject;

@@ -106,7 +106,7 @@ public class ListFilterConverter<T> extends AbstractTypeConverter<List<T>, List<
          * @param pEntry the entry in the original list
          * @return true if the entry should be included in the filtered list
          */
-        public boolean accept(T pEntry);
+        boolean accept(T pEntry);
     }
 
 }

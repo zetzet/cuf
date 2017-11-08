@@ -40,7 +40,7 @@ public class MainFx extends AbstractFxApplication
         MainDc mainDc= new MainDc(mainPc);
 
         // init the dialog hierarchy, we are already in the App Thread
-        final Map<String, ? super  Object> args= new HashMap<String, Object>();
+        final Map<String, ? super  Object> args= new HashMap<>();
         args.put(APPLICATION_KEY, this);
         args.put(AppData.MAIN_STAGE, pStage);
         mainDc.init(null, args);

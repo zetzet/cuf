@@ -2,7 +2,7 @@ package net.sf.cuf.state;
 
 /**
  * This class implements a MutableState and holds the necessary
- * state information inside the SimpleState object.</br>
+ * state information inside the SimpleState object.<br>
  */
 public class SimpleState extends AbstractState implements MutableState
 {

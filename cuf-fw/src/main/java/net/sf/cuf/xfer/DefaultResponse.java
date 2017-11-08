@@ -106,12 +106,10 @@ public class DefaultResponse<T> implements Response<T>
     @Override
     public String toString()
     {
-        StringBuilder sb = new StringBuilder(super.toString());
-        sb.append("[valid=");
-        sb.append(mIsValid);
-        sb.append(",errorOrResult=");
-        sb.append(mErrorOrResult);
-        sb.append(']');
-        return sb.toString();
+        return super.toString() + "[valid=" +
+               mIsValid +
+               ",errorOrResult=" +
+               mErrorOrResult +
+               ']';
     }
 }

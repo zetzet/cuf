@@ -132,8 +132,8 @@ public class CSVTableModel extends AbstractTableModel implements FilteredTableMo
         }
 
         LineNumberReader reader         = new LineNumberReader(pCSVData);
-        List<String[]>   data           = new ArrayList<String[]>();
-        List<String>     row            = new ArrayList<String>();
+        List<String[]>   data           = new ArrayList<>();
+        List<String>     row            = new ArrayList<>();
         String           csvMainString  =
                 "  \\G(?:^|"+mCSVSeparator+")\n"+
                 "  (?:\n"+

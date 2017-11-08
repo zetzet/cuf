@@ -114,18 +114,17 @@ public class BigDecimalStringConverter extends AbstractTypeConverter<String,BigD
      */
     public BigDecimal convertOwnToSubjectValue(final String pOwnValue) throws ConversionException
     {
-        String     ownValue= pOwnValue;
         BigDecimal subjectValue;
 
         try
         {
         	if (mFormat != null)
             {
-        		subjectValue = (BigDecimal)mFormat.parse(ownValue);
+        		subjectValue = (BigDecimal)mFormat.parse(pOwnValue);
         	}
             else
             {
-                subjectValue= new BigDecimal(ownValue);
+                subjectValue= new BigDecimal(pOwnValue);
             }
         }
         catch (Exception e)

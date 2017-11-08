@@ -34,10 +34,10 @@ import javax.swing.JViewport;
  * all elements in the component tree that have a a non-null name property
  * (all their parents must also have a non-null name property!) are
  * mapped to name by concatenating the names of all components on the
- * path separated with a "/".<br/>
- * As a special case, a Viewport inside a ScrollPane is silently skipped<br/>
+ * path separated with a "/".<br>
+ * As a special case, a Viewport inside a ScrollPane is silently skipped<br>
  * After a mapping was constructed, components can be accessed by name, e.g.
- * "myPanel/subPanel/okButton".<br/>
+ * "myPanel/subPanel/okButton".<br>
  * <p>
  * As a very useful feature ".." can be used inside a name to navigate to
  * another component, e.g.
@@ -237,9 +237,9 @@ public class SwingMapping
     {
         super();
         mRoot                = pRoot;
-        mNameToComponent     = new HashMap<String, JComponent>();
-        mShortNameToComponent= new HashMap<String, JComponent>();
-        mComponentToName     = new HashMap<JComponent, String>();
+        mNameToComponent     = new HashMap<>();
+        mShortNameToComponent= new HashMap<>();
+        mComponentToName     = new HashMap<>();
     }
 
     /**

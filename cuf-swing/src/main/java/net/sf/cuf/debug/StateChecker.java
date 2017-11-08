@@ -67,13 +67,9 @@ public class StateChecker
         mapping.add( new ListTableMapper.Mapping( "enabled", Boolean.class, new DoubleDelegateAccess( stateAA, new AttrAdapter("enabled","is","set"))));
         new ListTableMapper( stateTable, stateSIL, mapping, false);
         
-        final ChangeListener updateListener = new ChangeListener()
-        {
-            public void stateChanged(final ChangeEvent pE)
-            {
-                stateSIL.signalExternalUpdate();
-                stateSIL.selectionHolder().setValueForced( stateSIL.selectionHolder().getValue());
-            }
+        final ChangeListener updateListener = pE -> {
+            stateSIL.signalExternalUpdate();
+            stateSIL.selectionHolder().setValueForced( stateSIL.selectionHolder().getValue());
         };
         for (final Object pStateInfo : pStateInfos)
         {
@@ -84,18 +80,15 @@ public class StateChecker
         final JTextArea detailsTextArea = new JTextArea(30,100);
         contentPane.add( new JSplitPane( JSplitPane.VERTICAL_SPLIT, new JScrollPane( stateTable), new JScrollPane( detailsTextArea)));
         
-        stateSIL.selectionHolder().addChangeListener( new ChangeListener() {
-            public void stateChanged(final ChangeEvent pE)
+        stateSIL.selectionHolder().addChangeListener(pE -> {
+            if (stateSIL.selectionHolder().intValue()>=0)
             {
-                if (stateSIL.selectionHolder().intValue()>=0)
-                {
-                    detailsTextArea.setText( getDetailsFor( (StateInfo) pStateInfos.get( stateSIL.selectionHolder().intValue())));
-                    detailsTextArea.setCaretPosition( 0);
-                }
-                else
-                {
-                    detailsTextArea.setText("");
-                }
+                detailsTextArea.setText( getDetailsFor( (StateInfo) pStateInfos.get( stateSIL.selectionHolder().intValue())));
+                detailsTextArea.setCaretPosition( 0);
+            }
+            else
+            {
+                detailsTextArea.setText("");
             }
         });
         

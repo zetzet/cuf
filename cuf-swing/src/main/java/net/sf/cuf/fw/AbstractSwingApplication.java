@@ -20,7 +20,7 @@ public abstract class AbstractSwingApplication implements Application
     public AbstractSwingApplication()
     {
         mAppProperties= new Properties();
-        mAppModels    = new HashMap<String, Object>();
+        mAppModels    = new HashMap<>();
     }
 
     public String getProperty(final String pKey, final String pDefault)

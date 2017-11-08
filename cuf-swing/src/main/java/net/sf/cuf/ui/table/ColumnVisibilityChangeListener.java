@@ -16,12 +16,12 @@ extends EventListener
      *
      * @param  pEvent  information about the shown column
      */
-    public void columnShown(ColumnVisibilityChangeEvent pEvent);
+    void columnShown(ColumnVisibilityChangeEvent pEvent);
 
     /**
      * Table column was hidden.
      *
      * @param  pEvent  information about the hidden column
      */
-    public void columnHidden(ColumnVisibilityChangeEvent pEvent);
+    void columnHidden(ColumnVisibilityChangeEvent pEvent);
 }

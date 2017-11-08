@@ -136,7 +136,7 @@ implements AncestorListener
         if ( pTable instanceof SortingTable )
         {
             // additional sorting and visibility actions
-            ContextMenuAction[] a = {new ContextMenuActionSortColumn(true),
+            actions = new ContextMenuAction[]{new ContextMenuActionSortColumn(true),
                                      new ContextMenuActionSortColumn(false),
                                      new ContextMenuActionHideColumn(),
                                      new ContextMenuActionColumnToEdge(ContextMenuActionColumnToEdge.EDGE_LEFT),
@@ -147,16 +147,14 @@ implements AncestorListener
                     SEPARATOR,
                                      new ContextMenuActionSortDialog(),
                                      new ContextMenuActionVisibilityDialog()};
-            actions = a;
         }
         else
         {
             // standard actions for any table
-            ContextMenuAction[] a = {new ContextMenuActionColumnToEdge(ContextMenuActionColumnToEdge.EDGE_LEFT),
+            actions = new ContextMenuAction[]{new ContextMenuActionColumnToEdge(ContextMenuActionColumnToEdge.EDGE_LEFT),
                                      new ContextMenuActionColumnToEdge(ContextMenuActionColumnToEdge.EDGE_RIGHT),
                                      new ContextMenuActionOptimalColumnWidth(),
                                      new ContextMenuActionResetColumns()};
-            actions = a;
         }
         return actions;
     }

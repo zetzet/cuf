@@ -16,7 +16,7 @@ import net.sf.cuf.ui.table.TableFilterPlugin;
 
 /**
  * This class maps the content of List of a SelectionInList ValueModel to a
- * JTable TableModel and ListSelectionModel.<br/>
+ * JTable TableModel and ListSelectionModel.<br>
  * Each entry in the list describes a row, all entries are assumed to be objects
  * from the same class/interface. The column names and the mapping to the attributes
  * of a list entry can be configured.
@@ -25,7 +25,7 @@ import net.sf.cuf.ui.table.TableFilterPlugin;
  * The table data is read-write if a setter for the attribute exists.
  * When the user changes the selection in the
  * table, the selection holder of the SelectionInList is changed accordingly.
- * Only single-selection is supported.<br/>
+ * Only single-selection is supported.<br>
  * The initial selection is taken from the SelectionInList value model.
  * FIXME: currently we never unregister from the SelectionInList value model,
  * this might lead to memory leaks.
@@ -180,17 +180,16 @@ public class TableSelectionModel extends ListTableMapperBase
 
         try
         {
-            List<Mapping> columnMapping= new ArrayList(pMapping.size());
-            for (int i = 0, n = pMapping.size(); i < n; i++)
+            List<Mapping> columnMapping= new ArrayList<>(pMapping.size());
+            for (Mapping mapping : pMapping)
             {
-                Mapping mapping      = pMapping.get(i);
-                String  attributeName= mapping.getAttributeName();
+                String attributeName = mapping.getAttributeName();
 
-                Method  getter;
+                Method getter;
                 // try first for the get-getter
-                String  getterName = new StringBuffer("get").
-                    append(attributeName.substring(0, 1).toUpperCase()).
-                    append(attributeName.substring(1)).toString();
+                String getterName = "get" +
+                                    attributeName.substring(0, 1).toUpperCase() +
+                                    attributeName.substring(1);
                 try
                 {
                     getter = mListEntryClass.getMethod(getterName, NO_CLASS_ARGS);
@@ -198,76 +197,72 @@ public class TableSelectionModel extends ListTableMapperBase
                 catch (Exception e)
                 {
                     // not found - try the is-getter
-                    getterName = new StringBuffer("is").
-                        append(attributeName.substring(0, 1).toUpperCase()).
-                        append(attributeName.substring(1)).toString();
+                    getterName = "is" +
+                                 attributeName.substring(0, 1).toUpperCase() +
+                                 attributeName.substring(1);
                     try
                     {
                         getter = mListEntryClass.getMethod(getterName, NO_CLASS_ARGS);
-                    } 
+                    }
                     catch (Exception e1)
                     {
                         // not found - try the has-getter
-                        getterName = new StringBuffer("has").
-                            append(attributeName.substring(0, 1).toUpperCase()).
-                            append(attributeName.substring(1)).toString();
+                        getterName = "has" +
+                                     attributeName.substring(0, 1).toUpperCase() +
+                                     attributeName.substring(1);
                         try
                         {
                             getter = mListEntryClass.getMethod(getterName, NO_CLASS_ARGS);
-                        } 
+                        }
                         catch (Exception e2)
                         {
                             // no getter found - throw the original exception
-                            IllegalArgumentException iae= new IllegalArgumentException(e.getMessage());
-                            iae.initCause(e);
-                            throw iae;
+                            throw new IllegalArgumentException(e.getMessage(), e);
                         }
                     }
-                    
+
                 }
 
                 // determine the column class that the model should return to the JTable
                 Class columnClassForModel = mapping.getColumnClass();
-                if (columnClassForModel==null)
+                if (columnClassForModel == null)
                 {
                     // use the return type of the getter
-                    columnClassForModel= getter.getReturnType();
+                    columnClassForModel = getter.getReturnType();
                     if (columnClassForModel.isPrimitive())
                     {
                         // if the column is primitive, we must map it to the non-primitive peer,
                         // otherwise the table rendering doesn't find a suitable renderer
-                        columnClassForModel= (Class)PRIMITVE_MAPPER.get(columnClassForModel);
+                        columnClassForModel = (Class) PRIMITVE_MAPPER.get(columnClassForModel);
                     }
                 }
 
-                Method setter= null;
+                Method setter = null;
                 if (mapping.isEditable())
                 {
                     try
                     {
-                        String  setterName = new StringBuffer("set").
-                                append(attributeName.substring(0, 1).toUpperCase()).
-                                append(attributeName.substring(1)).toString();
+                        String setterName = "set" +
+                                            attributeName.substring(0, 1).toUpperCase() +
+                                            attributeName.substring(1);
                         // here we do not use the column class that might be defined in the mapping
                         // (messes up with primitive types)
                         setter = mListEntryClass.getMethod(setterName, new Class[]{getter.getReturnType()});
                     }
                     catch (Exception e)
                     {
-                        IllegalArgumentException iae= new IllegalArgumentException(e.getMessage());
-                        iae.initCause(e);
-                        throw iae;
+                        throw new IllegalArgumentException(e.getMessage(), e);
                     }
 
                 }
 
-                Mapping myMapping= new Mapping();
-                myMapping.setAttributeName  (mapping.getAttributeName());
-                myMapping.setColumnName     (mapping.getColumnName());
+                Mapping myMapping = new Mapping();
+                myMapping.setAttributeName(mapping.getAttributeName());
+                myMapping.setColumnName(mapping.getColumnName());
                 myMapping.setColumnAlignment(mapping.getColumnAlignment());
-                myMapping.setColumnClass    (columnClassForModel);
-                myMapping.setColumnGetter (getter);
-                if (setter!=null)
+                myMapping.setColumnClass(columnClassForModel);
+                myMapping.setColumnGetter(getter);
+                if (setter != null)
                 {
                     myMapping.setEditable(true);
                     myMapping.setColumnSetter(setter);

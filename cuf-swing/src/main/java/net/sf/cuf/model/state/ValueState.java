@@ -144,7 +144,7 @@ public class ValueState extends SimpleState implements MutableState, ChangeListe
             }
             else
             {
-                super.setEnabled(mMeaningOfNull.booleanValue(), mModel);
+                super.setEnabled(mMeaningOfNull, mModel);
             }
         }
         else

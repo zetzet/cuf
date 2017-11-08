@@ -13,7 +13,7 @@ public interface IndexConverter
      * @param pViewIndex the view index
      * @return the model index
      */
-    public int convert2ModelIndex(int pViewIndex);
+    int convert2ModelIndex(int pViewIndex);
 
     /**
      * This method converts the given model index of a table row to
@@ -21,5 +21,5 @@ public interface IndexConverter
      * @param pModelIndex the model index
      * @return the view index
      */
-    public int convert2ViewIndex(int pModelIndex);
+    int convert2ViewIndex(int pModelIndex);
 }

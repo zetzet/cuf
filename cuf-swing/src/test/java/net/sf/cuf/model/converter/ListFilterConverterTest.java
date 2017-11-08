@@ -39,12 +39,7 @@ public class ListFilterConverterTest extends TestCase
     {
         ValueHolder valueHolder = new ValueHolder();
         ListFilterConverter listFilterConverter = new ListFilterConverter( valueHolder);
-        listFilterConverter.setFilter( new ListFilterConverter.Filter() {
-            public boolean accept(final Object pEntry)
-            {
-                return ((String)pEntry).length()>4;
-            }
-        });
+        listFilterConverter.setFilter(pEntry -> ((String)pEntry).length() > 4);
         // null value
         assertNull( "null must be passed through", listFilterConverter.getValue());
         // empty list

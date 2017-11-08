@@ -13,7 +13,7 @@ import java.awt.Color;
  * to the editable/nonEditable  of a JTextComponent.
  * There is a special treatment for JTextArea: the background is set to
  * the same backgroundcolor as a JTextField.
- * FIXME: SwingEditableAdapter currently doesn't handle a Look&Feel change.
+ * FIXME: SwingEditableAdapter currently doesn't handle a Look&amp;Feel change.
  */
 public class SwingEditableAdapter extends AbstractStateAdapter
 {

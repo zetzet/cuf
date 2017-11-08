@@ -72,7 +72,7 @@ public abstract class AbstractSwingAppPc implements AppPc
 
     /**
      * This method is called by the dialog controller peer during
-     * the initialisation phase of an application.<br/>
+     * the initialisation phase of an application.<br>
      *
      * @param pDc our peer dialog controller, must implement AppEventSupport
      * @param pArgs variable argument list modeled as a key/value map,

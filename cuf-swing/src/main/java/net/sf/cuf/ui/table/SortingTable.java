@@ -16,7 +16,7 @@ import javax.swing.table.TableColumn;
 import javax.swing.table.TableModel;
 
 /**
- * A {@link <code>JTable</code>} with capabilities for sorting the rows and
+ * A {@link JTable} with capabilities for sorting the rows and
  * showing/hiding columns. Sorting is displayed in the table header. It can be
  * switched there by mouse clicking. With the SHIFT modifier sorting direction
  * can be changed to descending. With the CONTROL modifier further sorting

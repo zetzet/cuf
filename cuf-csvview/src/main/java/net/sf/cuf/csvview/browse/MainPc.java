@@ -420,9 +420,8 @@ public class MainPc implements Pc, SwingXMLBuilder.Backlink
 
         if (exeActive && (selectedRow>-1) && (selectedColumn>-1))
         {
-            int realRow   = selectedRow;
             int realColumn= table.convertColumnIndexToModel(selectedColumn);
-            String     cellData= table.getModel().getValueAt(realRow, realColumn).toString();
+            String     cellData= table.getModel().getValueAt(selectedRow, realColumn).toString();
             String     template= mApp.getProperty(AppData.EXE_PROGRAM_NAME_KEY, "");
             String     command = replaceAll(template, REPLACE_CELL, cellData);
 
@@ -433,7 +432,7 @@ public class MainPc implements Pc, SwingXMLBuilder.Backlink
                 int           n    = model.getColumnCount();
                 for (int i= 0; i < n; i++)
                 {
-                    sb.append(table.getValueAt(realRow,i));
+                    sb.append(table.getValueAt(selectedRow, i));
                     if (i<n-1)
                     {
                         sb.append(',');

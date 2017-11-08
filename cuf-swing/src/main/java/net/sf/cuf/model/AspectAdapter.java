@@ -7,23 +7,23 @@ import javax.swing.event.ChangeListener;
 
 /**
  * A AspectAdapter is a ValueModel that takes a part (=an aspect) of an
- * other object (called the source) as its value.<br/>
+ * other object (called the source) as its value.<br>
  * To detect changes of the aspect, the source must be the value of
  * a ValueModel. If the source is not wrapped in a ValueModel, a
- * change in the source can't be detected.<br/>
+ * change in the source can't be detected.<br>
  * The aspect is described via a string like "attribut1/attribut2"
  * and getting/setting the aspect is done via reflection like
  * source.getAttribut1().getAttribut2() or
- * source.getAttribut1().setAttribut2().<br/>
+ * source.getAttribut1().setAttribut2().<br>
  * An alternative to the reflection access is via usage of the Map
- * get/put interface.<br/>
+ * get/put interface.<br>
  * The normal mode of operation is that a ValueModel holds some
  * "transport" level type of object, which usally is quite dump,
- * i.e. just a structure ("Value Object") with JavaBeans semantics.<br/>
+ * i.e. just a structure ("Value Object") with JavaBeans semantics.<br>
  * When different AspectAdapters wrap different parts of such
  * a structure, it must be carefully avoided that more than one
  * AspectAdapter maps (parts of) the same data, because those
- * two adapters won't notice each other changes.<br/>
+ * two adapters won't notice each other changes.<br>
  * @param <T> the type we contain as our value
  * @param <S> the type the source is from
  */

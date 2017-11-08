@@ -86,35 +86,31 @@ public class MultiSelectionInList<T> extends AbstractValueModel<List<? extends T
      * specification, but it doesn't matter since we use it only as ==0).
      * <code>null</code> values are only equal to other <code>null</code> values.
      */
-    public static final Comparator<Object> EQUALS_COMPARATOR = new Comparator<Object>()
-    {
-        public int compare(final Object pO1, final Object pO2)
+    public static final Comparator<Object> EQUALS_COMPARATOR = (pO1, pO2) -> {
+        if (pO1==null)
         {
-            if (pO1==null)
+            if (pO2==null)
             {
-                if (pO2==null)
-                {
-                    return 0;
-                }
-                else
-                {
-                    return -1;
-                }
+                return 0;
             }
-            else 
+            else
             {
-                if (pO2==null)
-                {
-                    return -1;
-                }
-                else if (pO1.equals( pO2))
-                {
-                    return 0;
-                }
-                else
-                {
-                    return -1;
-                }
+                return -1;
+            }
+        }
+        else
+        {
+            if (pO2==null)
+            {
+                return -1;
+            }
+            else if (pO1.equals( pO2))
+            {
+                return 0;
+            }
+            else
+            {
+                return -1;
             }
         }
     };
@@ -124,18 +120,14 @@ public class MultiSelectionInList<T> extends AbstractValueModel<List<? extends T
      * Otherwise -1 is returned (in violation of the {@link Comparator#compare(Object, Object)}
      * specification, but it doesn't matter since we use it only as ==0).
      */
-    public static final Comparator<Object> IDENTITY_COMPARATOR = new Comparator<Object>()
-    {
-        public int compare(final Object pO1, final Object pO2)
+    public static final Comparator<Object> IDENTITY_COMPARATOR = (pO1, pO2) -> {
+        if (pO1 == pO2)
         {
-            if (pO1 == pO2)
-            {
-                return 0;
-            }
-            else
-            {
-                return -1;
-            }
+            return 0;
+        }
+        else
+        {
+            return -1;
         }
     };
 
@@ -218,7 +210,7 @@ public class MultiSelectionInList<T> extends AbstractValueModel<List<? extends T
      */
     public MultiSelectionInList( final List<? extends T> pList)
     {
-        init( new ValueHolder<List<? extends T>>( pList));
+        init(new ValueHolder<>(pList));
     }
 
     /**
@@ -444,7 +436,7 @@ public class MultiSelectionInList<T> extends AbstractValueModel<List<? extends T
             {
                 if (oldSelectedIndexes[i]!=newSelectedIndexes[i])
                 {
-                    mSelectedIndexSet.remove( new Integer( oldSelectedIndexes[i]));
+                    mSelectedIndexSet.remove(oldSelectedIndexes[i]);
                     if (newSelectedIndexes[i]<0)
                     {
                         // not in new list
@@ -533,14 +525,7 @@ public class MultiSelectionInList<T> extends AbstractValueModel<List<? extends T
         {
             referenceMap.put( pList.get(i), pReferenceOrder[i]);
         }
-        Collections.sort( pList, new Comparator<T>()
-        {
-            @Override
-            public int compare(final T pObj1, final T pObj2)
-            {
-                return referenceMap.get( pObj1).compareTo(referenceMap.get(pObj2));
-            }
-        });
+        pList.sort((Comparator<T>) Comparator.comparing(referenceMap::get));
     }
 
     /**
@@ -825,7 +810,7 @@ public class MultiSelectionInList<T> extends AbstractValueModel<List<? extends T
                 throw new IllegalArgumentException( "the new element must be in the base list as reference to be added to the selected list: "+pElement);
             }
             // ensure it is not a duplicate
-            if (mSelectedIndexSet.contains( new Integer( indexInBaseList)))
+            if (mSelectedIndexSet.contains(indexInBaseList))
             {
                 return false; // nothing to do
             }
@@ -1666,7 +1651,7 @@ public class MultiSelectionInList<T> extends AbstractValueModel<List<? extends T
          */
         private Object writeReplace()
         {
-            return new TreeSet<Integer>(this);
+            return new TreeSet<>(this);
         }
         
     }

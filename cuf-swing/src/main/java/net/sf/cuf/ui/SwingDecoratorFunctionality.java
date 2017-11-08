@@ -25,24 +25,24 @@ import javax.swing.border.TitledBorder;
 
 /**
  * This classes helps a lot for I18N management, and acts as a decorator for
- * Swing components.<br/>
+ * Swing components.<br>
  * Instead of hard-coding a lot of resources (Tooltip, shortcut, name, ..) in
- * Java code, use one or more resource files and SwingDecorator!<br/>
+ * Java code, use one or more resource files and SwingDecorator!<br>
  * The keys in a resource file are called I18nID's, and various aspects of
  * a component are addressed with various suffixes (.title, .text, .mnemonic,
- * .accelerator, .tooltip, .iconname).<br/>
- * Example:<br/>
- * A resource file contains the following lines:<br/>
+ * .accelerator, .tooltip, .iconname).<br>
+ * Example:<br>
+ * A resource file contains the following lines:<br>
  * <code>
  *   myButton.text=Hello<br>
- *   myButton.tooltip=just an example<br/>
- *   myButton.icon=myImage<br/>
+ *   myButton.tooltip=just an example<br>
+ *   myButton.icon=myImage<br>
  * </code>
- * The code to initialize the button would be something like:<br/>
+ * The code to initialize the button would be something like:<br>
  * <code>
- *   JButton b= new JButton();<br/>
- *   b.setName("button");<br/>
- *   SwingDecorator.initilize(b, "myButton");<br/>
+ *   JButton b= new JButton();<br>
+ *   b.setName("button");<br>
+ *   SwingDecorator.initilize(b, "myButton");<br>
  * </code>
  *
  * @author    Jürgen Zeller, jzeller@jzeller.eu
@@ -289,7 +289,7 @@ public class SwingDecoratorFunctionality
 
         if ( name        != null )  pAction.putValue(Action.NAME             , name);
         if ( accelerator != null )  pAction.putValue(Action.ACCELERATOR_KEY  , accelerator);
-        if ( mnemonic    != null )  pAction.putValue(Action.MNEMONIC_KEY     , (int) Character.toUpperCase(mnemonic.charValue()));
+        if ( mnemonic    != null )  pAction.putValue(Action.MNEMONIC_KEY     , (int) Character.toUpperCase(mnemonic));
         if ( tooltip     != null )  pAction.putValue(Action.SHORT_DESCRIPTION, tooltip);
         if ( icon        != null )  pAction.putValue(Action.SMALL_ICON       , icon);
     }
@@ -421,7 +421,7 @@ public class SwingDecoratorFunctionality
         Character mnemonic= getMnemonic(pI18nID);
         if (mnemonic != null)
         {
-            pMenuItem.setMnemonic(mnemonic.charValue());
+            pMenuItem.setMnemonic(mnemonic);
         }
 
         // Tooltip
@@ -482,7 +482,7 @@ public class SwingDecoratorFunctionality
         Character mnemonic= getMnemonic(pI18nID);
         if (mnemonic != null)
         {
-            pButton.setMnemonic(mnemonic.charValue());
+            pButton.setMnemonic(mnemonic);
         }
 
         // Tooltip
@@ -521,7 +521,7 @@ public class SwingDecoratorFunctionality
         Character mnemonic= getMnemonic(pI18nID);
         if (mnemonic != null)
         {
-            pLabel.setDisplayedMnemonic(mnemonic.charValue());
+            pLabel.setDisplayedMnemonic(mnemonic);
         }
 
         // Tooltip
@@ -606,7 +606,7 @@ public class SwingDecoratorFunctionality
     public static class MultiResourceBundle
     {
         /** Map for all key/value pairs, key and value are never null */
-        private Map<String, String> mMap = new HashMap<String, String>();
+        private Map<String, String> mMap = new HashMap<>();
 
         /**
          * Adds all non-null String key/value pairs of a bundle to

@@ -14,5 +14,5 @@ public interface RequestDelegate<T>
      * @param pRequest the request, never null
      * @return a response for the request
      */
-    public Response<T> execute(Request<T> pRequest);
+    Response<T> execute(Request<T> pRequest);
 }

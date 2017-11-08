@@ -28,7 +28,7 @@ import net.sf.cuf.ui.table.TableFilterPlugin;
 
 /**
  * This class maps the content of List of a {@link MultiSelectionInList} ValueModel to a
- * JTable TableModel and ListSelectionModel.<br/>
+ * JTable TableModel and ListSelectionModel.<br>
  * This is the multi selection version of the {@link ListTableMapper}.
  * <P>
  * Each entry in the list of the {@link MultiSelectionInList} ValueModel describes a
@@ -190,11 +190,10 @@ public class MultiSelectionTableModelAdapter implements TableModel, ListSelectio
             throw new IllegalArgumentException("mapping must not be null");
         }
 
-        List<Mapping> columnMapping= new ArrayList<Mapping>(pMapping.size());
-        for (int i = 0, n = pMapping.size(); i < n; i++)
+        List<Mapping> columnMapping= new ArrayList<>(pMapping.size());
+        for (Mapping mapping : pMapping)
         {
-            Mapping mapping  = pMapping.get(i);
-            Mapping myMapping= new Mapping(mapping);
+            Mapping myMapping = new Mapping(mapping);
             columnMapping.add(myMapping);
         }
         mColumnMapping= columnMapping;
@@ -208,33 +207,31 @@ public class MultiSelectionTableModelAdapter implements TableModel, ListSelectio
         {
             NewTableSorter sorter = new NewTableSorter(pTable.getModel());
             sorter.setTableHeader(pTable.getTableHeader());
-            sorter.setAttemptRestoreSelectionAfterSort(mTableFilterPlugin == null? true: false);
+            sorter.setAttemptRestoreSelectionAfterSort(mTableFilterPlugin == null);
             pTable.setModel(sorter);
 
             setIndexConverter(sorter);
 
             // add Comparator for sorting, if necessary
-            for (int i = 0, n = pMapping.size(); i < n; i++)
+            for (Mapping mapping : pMapping)
             {
-                Mapping mapping= pMapping.get(i);
-
-                if(mapping.getComparatorClass() != null)
+                if (mapping.getComparatorClass() != null)
                 {
                     try
                     {
                         Comparator<?> myComparator =
-                            (Comparator<?>) mapping
-                                .getComparatorClass()
-                                .getConstructor(NO_PARAMS)
-                                .newInstance(NO_ARGS);
+                                (Comparator<?>) mapping
+                                        .getComparatorClass()
+                                        .getConstructor(NO_PARAMS)
+                                        .newInstance(NO_ARGS);
 
                         sorter.setColumnComparator(mapping.getColumnClass(), myComparator);
                     }
                     catch (Exception e1)
                     {
                         throw SwingXMLBuilder.createException("could not instantiate ComparatorClass "
-                                + mapping.getComparatorClass() + " for "
-                                + mapping.getColumnClass(), e1);
+                                                              + mapping.getComparatorClass() + " for "
+                                                              + mapping.getColumnClass(), e1);
                     }
                 }
             }
@@ -321,15 +318,13 @@ public class MultiSelectionTableModelAdapter implements TableModel, ListSelectio
         DelegateAccess valueModel= mapping.getValueModel();
         List           list      = (List)mMultiSelectionInList.getValue();
         Object         value     = list.get(pRowIndex);
-        Object         back      = valueModel.getValue(value);
-        return back;
+        return valueModel.getValue(value);
     }
 
     public Object getRawValueAt(final int pRowIndex, final int pColumnIndex)
     {
         List   list = (List)mMultiSelectionInList.getValue();
-        Object value= list.get(pRowIndex);
-        return value;
+        return list.get(pRowIndex);
     }
 
     public Object getValueForSortingAt(final int pRowIndex, final int pColumnIndex)
@@ -338,8 +333,7 @@ public class MultiSelectionTableModelAdapter implements TableModel, ListSelectio
         DelegateAccess valueModelForSorting= mapping.getValueModelForSorting();
         List           list                = (List)mMultiSelectionInList.getValue();
         Object         value               = list.get(pRowIndex);
-        Object         back                = valueModelForSorting.getValue(value);
-        return back;
+        return valueModelForSorting.getValue(value);
     }
 
     public boolean isColumnSortable(final int pColumnIndex)
@@ -471,12 +465,12 @@ public class MultiSelectionTableModelAdapter implements TableModel, ListSelectio
         mInSelectionChange= true;
         try
         {
-            Set<Integer> selectionIndexSet = new HashSet<Integer>();
+            Set<Integer> selectionIndexSet = new HashSet<>();
             int [] selectedViewRows = mTable.getSelectedRows();
 
-            for (int i = 0; i< selectedViewRows.length; i++)
+            for (int selectedViewRow : selectedViewRows)
             {
-                int tableModelIndex = mTable.convertRowIndexToModel(selectedViewRows[i]);
+                int tableModelIndex = mTable.convertRowIndexToModel(selectedViewRow);
                 int modelIndex = mIndexConverter.convert2ModelIndex(tableModelIndex);
                 selectionIndexSet.add(modelIndex);
             }

@@ -12,7 +12,7 @@ import java.awt.event.ActionListener;
 /**
  * This class offers the <code>Action</code> benefits and also acts as a dispatcher.
  * It is most useful in the context of SwingXMLBuilder, and if there are e.g. both toolbar and
- * menu entries for one action.<br/>
+ * menu entries for one action.<br>
  * DispatcherAction also adds support for "selected" buttons (through a shared
  * ButtonModel).
  */
@@ -90,9 +90,8 @@ public class DispatcherAction extends AbstractAction
     public String getEntryAccelerator()
     {
         KeyStroke keyStroke= (KeyStroke)getValue(ACCELERATOR_KEY);
-        String    back     = (keyStroke==null) ? null :
-                                                 (new Character(keyStroke.getKeyChar())).toString();
-        return back;
+        return (keyStroke == null) ? null :
+               (new Character(keyStroke.getKeyChar())).toString();
     }
 
     /**
@@ -102,8 +101,7 @@ public class DispatcherAction extends AbstractAction
     public String getEntryMnemonic()
     {
         Integer mnemonicKey= (Integer)getValue(MNEMONIC_KEY);
-        String  back       = (mnemonicKey==null) ? null : mnemonicKey.toString();
-        return back;
+        return (mnemonicKey == null) ? null : mnemonicKey.toString();
     }
 
     /**

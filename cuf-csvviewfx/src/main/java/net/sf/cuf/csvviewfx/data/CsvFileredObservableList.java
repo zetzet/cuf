@@ -108,7 +108,7 @@ public class CsvFileredObservableList extends AbstractFilteredObservableList
             csvSeparator= pCSVSeparator;
         }
 
-        List<List<String>> data         = new ArrayList<List<String>>();
+        List<List<String>> data         = new ArrayList<>();
         LineNumberReader   reader       = new LineNumberReader(pCSVData);
         int                maxColumns   = 0;
         String           csvMainString  =
@@ -131,7 +131,7 @@ public class CsvFileredObservableList extends AbstractFilteredObservableList
         while (line!=null)
         {
             // parse line
-            List<String> row= new ArrayList<String>();
+            List<String> row= new ArrayList<>();
             csvMain.reset(line);
             while ( csvMain.find() )
             {
@@ -164,7 +164,7 @@ public class CsvFileredObservableList extends AbstractFilteredObservableList
             if (pFirstRowIsHeader && mRowHeaders==null)
             {
                 // in the first line are the headers + first line
-                mRowHeaders= new HashMap<Integer, String>();
+                mRowHeaders= new HashMap<>();
                 for (int i = 0, n = row.size(); i < n; i++)
                 {
                     String header = row.get(i);
@@ -191,7 +191,7 @@ public class CsvFileredObservableList extends AbstractFilteredObservableList
         }
         else
         {
-            mRowHeaders= new HashMap<Integer, String>();
+            mRowHeaders= new HashMap<>();
             for (int i = 0; i < maxColumns; i++)
             {
                 mRowHeaders.put(i, Integer.toString(i));
@@ -199,10 +199,10 @@ public class CsvFileredObservableList extends AbstractFilteredObservableList
         }
 
         // re-fit data to our map based backing
-        mAllRows= new ArrayList<Map<String, String>>(data.size());
+        mAllRows= new ArrayList<>(data.size());
         for (final List<String>row : data)
         {
-            Map<String, String> mapRow= new HashMap<String, String>(mRowHeaders.size());
+            Map<String, String> mapRow= new HashMap<>(mRowHeaders.size());
             for (int i = 0, n = row.size(); i < n; i++)
             {
                 String entry = row.get(i);

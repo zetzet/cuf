@@ -21,6 +21,7 @@ public class Popup
 
     /**
      * This method initializes everything.
+     * @param pBuilder the builder that build us
      */
     public void init(final SwingXMLBuilder pBuilder)
     {

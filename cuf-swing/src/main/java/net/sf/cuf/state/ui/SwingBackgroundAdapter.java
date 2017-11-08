@@ -66,7 +66,7 @@ public class SwingBackgroundAdapter extends AbstractStateAdapter
         {
             throw new IllegalArgumentException("Color must not be null");
         }
-        mOriginalBackground= new HashMap<JComponent, Color>(1);
+        mOriginalBackground= new HashMap<>(1);
         mDisabledColor= pDisabledColor;
     }
 

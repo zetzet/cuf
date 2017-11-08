@@ -187,11 +187,9 @@ public class MixedAccessAdapter implements AspectAccessAdapter
         }
         catch (Exception e)
         {
-            IllegalArgumentException iae= new IllegalArgumentException(
+            throw new IllegalArgumentException(
                     "While extracting aspect "+pAspectName+
-                    " on object of class "+aspectClass+": "+e.getMessage());
-            iae.initCause(e.getCause());
-            throw iae;
+                    " on object of class "+aspectClass+": "+e.getMessage(), e.getCause());
         }
 
         return pAspect;
@@ -253,14 +251,13 @@ public class MixedAccessAdapter implements AspectAccessAdapter
                 }
                 catch (NoSuchMethodException e)
                 {
-                    StringBuilder sb = new StringBuilder("Class ");
-                    sb.append(sourceClass.getName());
-                    sb.append(" does not have a method ");
-                    sb.append(setterName);
-                    sb.append('(');
-                    sb.append(getterReturnClass.getName());
-                    sb.append(')');
-                    throw new IllegalArgumentException(sb.toString());
+                    String sb = "Class " + sourceClass.getName() +
+                                " does not have a method " +
+                                setterName +
+                                '(' +
+                                getterReturnClass.getName() +
+                                ')';
+                    throw new IllegalArgumentException(sb);
                 }
             }
 
@@ -271,12 +268,10 @@ public class MixedAccessAdapter implements AspectAccessAdapter
             }
             catch (Exception e)
             {
-                IllegalArgumentException iae= new IllegalArgumentException(
+                throw new IllegalArgumentException(
                         "While setting aspect "+lastAspectName +
                         " on object of class "+sourceClass +": "+
-                        e.getMessage());
-                iae.initCause(e.getCause());
-                throw iae;
+                        e.getMessage(), e.getCause());
             }
         }
     }

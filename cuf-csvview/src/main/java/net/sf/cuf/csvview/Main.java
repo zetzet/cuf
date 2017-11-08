@@ -47,13 +47,12 @@ public class Main extends AbstractSwingApplication
     {
         super.doStart(pArgs);
 
-        StringBuilder version = new StringBuilder("error report for csvview");
-        version.append(", Version ");
-        version.append(Version.VERSION);
-        version.append(" (");
-        version.append(Version.DATE);
-        version.append(')');
-        EDTExceptionUtil.setVersion('.' +AppData.APP_NAME, version.toString());
+        String version = "error report for csvview" + ", Version " +
+                         Version.VERSION +
+                         " (" +
+                         Version.DATE +
+                         ')';
+        EDTExceptionUtil.setVersion('.' +AppData.APP_NAME, version);
 
         // load properties
         loadProperties();
@@ -93,8 +92,8 @@ public class Main extends AbstractSwingApplication
         // the PLAF is modeled with a LOV that maps a list of display items, to a list
         // of class names
 
-        List<String> plafDisplayNames= new ArrayList<String>();
-        List<String> plafClassnNames = new ArrayList<String>();
+        List<String> plafDisplayNames= new ArrayList<>();
+        List<String> plafClassnNames = new ArrayList<>();
 
         plafDisplayNames.add("System");
         plafClassnNames.add(UIManager.getSystemLookAndFeelClassName());
@@ -119,7 +118,7 @@ public class Main extends AbstractSwingApplication
         {
             plafClassName= AppData.PLAF_DEFAULT_NAME;
         }
-        ValueModel<String> selectedPlafClassName= new ValueHolder<String>(plafClassName);
+        ValueModel<String> selectedPlafClassName= new ValueHolder<>(plafClassName);
 
         // store the PLAF item/key list as well as the current selection holder in our app model
         getAppModel().put(AppData.PLAF_ITEMS,         plafDisplayNames);
@@ -136,7 +135,7 @@ public class Main extends AbstractSwingApplication
         catch (Exception ignored) { }
 
         // setup input source model
-        List<String>  inputKeys= new ArrayList<String>();
+        List<String>  inputKeys= new ArrayList<>();
         inputKeys.add(AppData.CSV_SOURCE_FILE);
         inputKeys.add(AppData.CSV_SOURCE_URL);
         inputKeys.add(AppData.CSV_SOURCE_TREE);
@@ -146,7 +145,7 @@ public class Main extends AbstractSwingApplication
         {
             csvSource= AppData.CSV_SOURCE_FILE;
         }
-        ValueModel<String> inputSelection= new ValueHolder<String>(csvSource);
+        ValueModel<String> inputSelection= new ValueHolder<>(csvSource);
 
         // store the input item/key list as well as the current selection holder in our app model
         // because we have no real items to display, we use the keys as items
@@ -161,7 +160,7 @@ public class Main extends AbstractSwingApplication
         {
             encoding= AppData.ENCODING_DEFAULT_NAME;
         }
-        ValueModel<String> encodingSelection= new ValueHolder<String>(encoding);
+        ValueModel<String> encodingSelection= new ValueHolder<>(encoding);
 
         // store the encoding item/key list as well as the current selection holder in our app model
         // because we have no real items to display, we use the keys as items
@@ -171,7 +170,7 @@ public class Main extends AbstractSwingApplication
 
         // we need the application properties in the XML to create
         // the PropertiesAdapter ValueModels, we also merge in all AppModel's
-        Map<String, ? super Object> nonVisual= new HashMap<String, Object>();
+        Map<String, ? super Object> nonVisual= new HashMap<>();
         nonVisual.put("AppProperties", getProperties());
         nonVisual.putAll(getAppModel());
 
@@ -201,17 +200,11 @@ public class Main extends AbstractSwingApplication
          * init Dc's/Pc's
          */
         final Dc  dc  = (Dc)builder.getNonVisualObject("MainDc");
-        final Map<String, ? super  Object> args= new HashMap<String, Object>();
+        final Map<String, ? super  Object> args= new HashMap<>();
         args.put(Application.APPLICATION_KEY, this);
 
         // to be consistent with the default thread behaviour, we init the Dc in the EDT
-        SwingUtilities.invokeLater(new Runnable()
-        {
-           public void run()
-           {
-               dc.init(null, args);
-           }
-       });
+        SwingUtilities.invokeLater(() -> dc.init(null, args));
     }
 
     /**

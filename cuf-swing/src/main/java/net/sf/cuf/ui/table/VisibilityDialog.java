@@ -114,26 +114,14 @@ public class VisibilityDialog extends BasicDialog
         JButton buttonShow = new JButton();
         SwingDecorator.initialize(buttonShow, "TABLEVIS_DIALOG_SHOW");
         buttonShow.setDefaultCapable(false);
-        buttonShow.addActionListener(new ActionListener()
-        {
-            public void actionPerformed(final ActionEvent pEvent)
-            {
-                processColumnsShowHide(true);
-            }
-        });
+        buttonShow.addActionListener(pEvent -> processColumnsShowHide(true));
         gbc.gridx = 1;
         pane.add(buttonShow, gbc);
 
         JButton buttonHide = new JButton();
         SwingDecorator.initialize(buttonHide, "TABLEVIS_DIALOG_HIDE");
         buttonHide.setDefaultCapable(false);
-        buttonHide.addActionListener(new ActionListener()
-        {
-            public void actionPerformed(final ActionEvent pEvent)
-            {
-                processColumnsShowHide(false);
-            }
-        });
+        buttonHide.addActionListener(pEvent -> processColumnsShowHide(false));
         gbc.gridy++;
         gbc.weighty = 100;
         gbc.anchor = GridBagConstraints.NORTHWEST;
@@ -144,13 +132,9 @@ public class VisibilityDialog extends BasicDialog
         JButton buttonSelectAll = new JButton();
         SwingDecorator.initialize(buttonSelectAll, "TABLEVIS_DIALOG_SELECTALL");
         buttonSelectAll.setDefaultCapable(false);
-        buttonSelectAll.addActionListener(new ActionListener()
-        {
-            public void actionPerformed(final ActionEvent pEvent)
-            {
-                // select all list entries
-                mColumnHeaders.setSelectionInterval(0, mColumnHeaders.getModel().getSize() - 1);
-            }
+        buttonSelectAll.addActionListener(pEvent -> {
+            // select all list entries
+            mColumnHeaders.setSelectionInterval(0, mColumnHeaders.getModel().getSize() - 1);
         });
         gbc.gridy++;
         pane.add(buttonSelectAll, gbc);
@@ -158,13 +142,9 @@ public class VisibilityDialog extends BasicDialog
         JButton buttonSelectNone = new JButton();
         SwingDecorator.initialize(buttonSelectNone, "TABLEVIS_DIALOG_SELECTNONE");
         buttonSelectNone.setDefaultCapable(false);
-        buttonSelectNone.addActionListener(new ActionListener()
-        {
-            public void actionPerformed(final ActionEvent pEvent)
-            {
-                // clear any selection
-                mColumnHeaders.clearSelection();
-            }
+        buttonSelectNone.addActionListener(pEvent -> {
+            // clear any selection
+            mColumnHeaders.clearSelection();
         });
         gbc.gridy++;
         pane.add(buttonSelectNone, gbc);
@@ -300,7 +280,7 @@ public class VisibilityDialog extends BasicDialog
         public ColumnListModel(final Object[] pHeaders, final boolean[] pVisible)
         {
             int count = pHeaders.length;
-            mColumns = new ArrayList<ColumnListElement>(count);
+            mColumns = new ArrayList<>(count);
             for (int i = 0; i < count; i++)
             {
                 mColumns.add(new ColumnListElement(pHeaders[i].toString(), pVisible[i]));

@@ -134,9 +134,7 @@ public class BindEvent<T extends AppEvent> extends AppEvent
                 {
                     // this should never happen, because we checked it
                     // during creation of the BindEvent
-                    IllegalStateException e = new IllegalStateException(iae.toString());
-                    e.initCause(iae);
-                    throw e;
+                    throw new IllegalStateException(iae.toString(), iae);
 
                 }
                 catch (InvocationTargetException ite)
@@ -154,9 +152,7 @@ public class BindEvent<T extends AppEvent> extends AppEvent
                         throw (Error) cause;
                     }
 
-                    IllegalArgumentException e = new IllegalArgumentException(cause != null ? cause.getMessage() : ite.getMessage());
-                    e.initCause(cause);
-                    throw e;
+                    throw new IllegalArgumentException(cause != null ? cause.getMessage() : ite.getMessage(), cause);
                 }
 
             };

@@ -9,7 +9,7 @@ import javax.swing.event.ChangeListener;
 
 /**
  * The SwingSelectedState class models a State with a Swing ButtonModel
- * as the state source.<br/>
+ * as the state source.<br>
  */
 public class SwingSelectedState extends AbstractSwingState implements State, ChangeListener
 {

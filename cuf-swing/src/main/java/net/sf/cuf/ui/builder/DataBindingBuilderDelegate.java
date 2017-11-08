@@ -313,9 +313,8 @@ class DataBindingBuilderDelegate implements SwingXMLBuilder.BuilderDelegate
     {
         String            triggerId     = pElement.getAttributeValue(SwingXMLBuilder.TRIGGER_ATTRIBUTE);
         ValueModel<?>     trigger       = getValueModel(pElement, triggerId, pBuilder);
-        IndexedAdapter<?> indexedAdapter= new IndexedAdapter(trigger);
 
-        return indexedAdapter;
+        return (IndexedAdapter<?>) new IndexedAdapter(trigger);
     }
 
     /**
@@ -336,9 +335,8 @@ class DataBindingBuilderDelegate implements SwingXMLBuilder.BuilderDelegate
         {
             throw SwingXMLBuilder.createException("no IndexedAdapter found for "+triggerId, pElement);
         }
-        ValueModel<?> indexInList= ((IndexedAdapter<?>)trigger).isIndexInList();
 
-        return indexInList;
+        return ((IndexedAdapter<?>)trigger).isIndexInList();
     }
 
     /**
@@ -542,9 +540,8 @@ class DataBindingBuilderDelegate implements SwingXMLBuilder.BuilderDelegate
         {
             throw SwingXMLBuilder.createException("no TypeConverter found for "+triggerId, pElement);
         }
-        ValueModel<Boolean> converterInSync= ((TypeConverter<?,?>)trigger).getSyncState();
 
-        return converterInSync;
+        return ((TypeConverter<?,?>)trigger).getSyncState();
     }
 
     /**
@@ -916,11 +913,10 @@ class DataBindingBuilderDelegate implements SwingXMLBuilder.BuilderDelegate
             }
 
             // create adapter
-            TableSelectionModel tableSelectionModel= new TableSelectionModel(
+
+            back= new TableSelectionModel(
                     (JTable)table, (SelectionInList<?>)valueModel,
                     listEntryClass, mappings, sortable, tableFilter);
-
-            back= tableSelectionModel;
         }
         else
         {
@@ -986,25 +982,21 @@ class DataBindingBuilderDelegate implements SwingXMLBuilder.BuilderDelegate
             // create adapter
             if (valueModel instanceof SelectionInList)
             {
-                ListTableMapper listTableMapper=
-                       new ListTableMapper((JTable)table,
-                                           (SelectionInList<?>)valueModel,
-                                           mappings,
-                                           sortable,
-                                           columnForInitialSorting,
-                                           tableFilter);
-                back= listTableMapper;
+                back= new ListTableMapper((JTable)table,
+                                   (SelectionInList<?>)valueModel,
+                                   mappings,
+                                   sortable,
+                                   columnForInitialSorting,
+                                   tableFilter);
             }
             else
             {
-                MultiSelectionTableModelAdapter multiListTableAdapter=
-                        new MultiSelectionTableModelAdapter((JTable)table,
-                                                            (MultiSelectionInList)valueModel,
-                                                            mappings,
-                                                            sortable,
-                                                            columnForInitialSorting,
-                                                            tableFilter);
-                back= multiListTableAdapter;
+                back= new MultiSelectionTableModelAdapter((JTable)table,
+                                                  (MultiSelectionInList)valueModel,
+                                                  mappings,
+                                                  sortable,
+                                                  columnForInitialSorting,
+                                                  tableFilter);
             }
         }
 

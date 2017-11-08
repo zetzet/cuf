@@ -5,7 +5,7 @@ import net.sf.cuf.appevent.AppEventSupport;
 
 /**
  * A DialogDc enhances the basic Dc interface with a more powerful
- * dialog lifecycle and support for AppEvent's.<br/>
+ * dialog lifecycle and support for AppEvent's.<br>
  * A DialogDc object is in one of the following five states:
  * <ul>
  * <li>not exist (before new was called)
@@ -24,16 +24,16 @@ import net.sf.cuf.appevent.AppEventSupport;
  * when the dialog is in the passive state.
  * <code>
  *                          init()
- * [not exist] -> [created] -----> [initialized]
+ * [not exist] -&gt; [created] -----&gt; [initialized]
  *
  *               doActivate()          doPassivate()
- * [initialized] -----------> [active] ------------> [passive]
- *                                     <------------
+ * [initialized] -----------&gt; [active] ------------&gt; [passive]
+ *                                     &lt;------------
  *                                     doActivate()
  *            dispose()
- *  [passive] --------> [destroyed]
+ *  [passive] --------&gt; [destroyed]
  * </code>
- * <br/>
+ * <br>
  * The parent of a DialogDc is never null and always implements
  * the AppEventSupport interface.
  */

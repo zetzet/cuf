@@ -124,7 +124,7 @@ public class TableHeaderRenderer extends JPanel implements TableCellRenderer
     }
 
     /**
-     * Notification from the UIFactory that the L&F has changed. 
+     * Notification from the UIFactory that the L&amp;F has changed.
      * We call JPanel's updateUI and update our own widgets.
      */
     public void updateUI()

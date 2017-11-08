@@ -8,7 +8,7 @@ import java.util.Collections;
 import java.util.HashMap;
 
 /**
-  * A OpenDialogEvent signals that a dialog should be opend.<br/>
+  * A OpenDialogEvent signals that a dialog should be opend.<br>
  * For dialogs following the SimpleLifeCycle interface this will
  * trigger a call to the doActivate() method.
  * The dialog is referenced either by a Dc object or a symbolic name.
@@ -81,7 +81,7 @@ public class OpenDialogEvent extends AppEvent
         mDialog= pDialog;
 
         if (pDialogArguments==null)
-            mDialogArguments= new HashMap<String, Object>();
+            mDialogArguments= new HashMap<>();
         else
             mDialogArguments= pDialogArguments;
 

@@ -9,7 +9,7 @@ import java.beans.PropertyChangeListener;
 
 /**
  * The SwingSelectedState class models a State with a Swing JComponent or
- * Action as the state source.<br/>
+ * Action as the state source.<br>
  */
 public class SwingEnabledState extends AbstractSwingState implements State, PropertyChangeListener
 {

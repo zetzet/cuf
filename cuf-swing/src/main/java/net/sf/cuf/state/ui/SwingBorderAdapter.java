@@ -67,7 +67,7 @@ public class SwingBorderAdapter extends AbstractStateAdapter
         {
             throw new IllegalArgumentException("Border must not be null");
         }
-        mOriginalBorder= new HashMap<JComponent, Border>(1);
+        mOriginalBorder= new HashMap<>(1);
         mDisabledBorder= pDisabledBorder;
     }
 

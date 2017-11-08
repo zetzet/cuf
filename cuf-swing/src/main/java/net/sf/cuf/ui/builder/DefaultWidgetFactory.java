@@ -90,8 +90,7 @@ public class DefaultWidgetFactory implements WidgetFactory
 
     protected JFrame createFrame(final Element pElement)
     {
-        JFrame frame = new JFrame();
-        return frame;
+        return new JFrame();
     }
 
     protected JDialog createDialog(final Element pElement, final Container pParent)
@@ -240,8 +239,7 @@ public class DefaultWidgetFactory implements WidgetFactory
     protected JPopupMenu createPopup(final Element pElement)
     {
         PopupManager popupManager= new PopupManager(SwingXMLBuilder.getTitleDefaultLocale(pElement));
-        JPopupMenu   popup       = popupManager.getPopup();
-        return popup;
+        return popupManager.getPopup();
     }
 
     protected JSpinner createSpinner(final Element pElement)

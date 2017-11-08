@@ -77,9 +77,7 @@ public class MethodAccessAdapter implements AspectAccessAdapter
         catch (Exception e)
         {
             // this will handle also some NPE's from above
-            IllegalArgumentException iae= new IllegalArgumentException();
-            iae.initCause(e);
-            throw iae;
+            throw new IllegalArgumentException(e);
         }
     }
 
@@ -115,22 +113,16 @@ public class MethodAccessAdapter implements AspectAccessAdapter
                 }
                 catch (IllegalArgumentException e)
                 {
-                    IllegalArgumentException iae =
-                            new IllegalArgumentException("While invoking method " + getMethod +
-                                                         " on object of class " + aspect.getClass() + ": " +
-                                                         e.getMessage());
-                    iae.initCause(e);
-                    throw iae;
+                    throw new IllegalArgumentException("While invoking method " + getMethod +
+                                               " on object of class " + aspect.getClass() + ": " +
+                                               e.getMessage(), e);
                 }
             }
         }
         catch (IllegalAccessException e)
         {
             // map e to a IllegalArgumentException
-            IllegalArgumentException iae=
-                new IllegalArgumentException(e.getMessage());
-            iae.initCause(e);
-            throw iae;
+            throw new IllegalArgumentException(e.getMessage(), e);
         }
         catch (InvocationTargetException e)
         {
@@ -171,18 +163,14 @@ public class MethodAccessAdapter implements AspectAccessAdapter
         }
         catch (IllegalArgumentException e)
         {
-            IllegalArgumentException ex = new IllegalArgumentException( "Error while calling "+mSetMethod+
-                                                " (setting value "+pValue+"): "+
-                                                e.getMessage());
-            ex.initCause( e);
-            throw ex;
+            throw new IllegalArgumentException("Error while calling " + mSetMethod +
+                                               " (setting value " + pValue + "): " +
+                                               e.getMessage(), e);
         }
         catch (IllegalAccessException e)
         {
             // map e to a IllegalArgumentException
-            IllegalArgumentException ex = new IllegalArgumentException(e.getMessage());
-            ex.initCause( e);
-            throw ex;
+            throw new IllegalArgumentException(e.getMessage(), e);
         }
         catch (InvocationTargetException e)
         {

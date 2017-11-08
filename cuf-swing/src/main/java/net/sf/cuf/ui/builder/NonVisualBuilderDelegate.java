@@ -297,8 +297,7 @@ class NonVisualBuilderDelegate implements SwingXMLBuilder.BuilderDelegate
             String intString= pElement.getAttributeValue(SwingXMLBuilder.INT_ATTRIBUTE);
             try
             {
-                int intValue= Integer.parseInt(intString);
-                value= intValue;
+                value= Integer.parseInt(intString);
             }
             catch (NumberFormatException e)
             {

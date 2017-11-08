@@ -9,7 +9,7 @@ import java.awt.Component;
 
 /**
  * A MenuToolBaarEvent can be used by a DialogPc to change the
- * Menu/Toolbar. </br>
+ * Menu/Toolbar. <br>
  * The key in the menu map is hierarchical name starting with a /. The name
  * of a menu is not the displayed name but the widget name. The value in the
  * menu map is either JMenuItem or a List of JMenuItem objects. A fine tuning of the

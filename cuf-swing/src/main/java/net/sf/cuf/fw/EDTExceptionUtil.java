@@ -120,14 +120,14 @@ public class EDTExceptionUtil implements Thread.UncaughtExceptionHandler
     /**
      * Interface to provide error reporting
      */
-    public static interface FatalErrorReporter
+    public interface FatalErrorReporter
     {
         /**
          * report the fatal error to the user and write it to the log
          * in an appropriate way.
          * @param pThrowable the exception that is fatal
          */
-        public void reportFatalError( Throwable pThrowable);
+        void reportFatalError(Throwable pThrowable);
     }
  
     /**

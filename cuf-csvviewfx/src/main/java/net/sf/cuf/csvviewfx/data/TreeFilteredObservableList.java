@@ -34,14 +34,14 @@ public class TreeFilteredObservableList extends AbstractFilteredObservableList
         }
 
         // our columns are fixed
-        mRowHeaders= new HashMap<Integer, String>(HEADER.length);
+        mRowHeaders= new HashMap<>(HEADER.length);
         for (int i = 0, n = HEADER.length; i < n; i++)
         {
             mRowHeaders.put(i, HEADER[i]);
         }
 
         // traverseTree adds all data to the list
-        mAllRows= new ArrayList<Map<String, String>>();
+        mAllRows= new ArrayList<>();
         traverseTree(pRootNode);
 
         mFilteredRows= FXCollections.observableArrayList(mAllRows);
@@ -58,7 +58,7 @@ public class TreeFilteredObservableList extends AbstractFilteredObservableList
             return;
         }
 
-        Map<String, String> row= new HashMap<String, String>(HEADER.length);
+        Map<String, String> row= new HashMap<>(HEADER.length);
         row.put(HEADER[0], pCurrentNode.getPath());
         row.put(HEADER[1], pCurrentNode.getName());
         row.put(HEADER[2], Long.toString(pCurrentNode.length()));

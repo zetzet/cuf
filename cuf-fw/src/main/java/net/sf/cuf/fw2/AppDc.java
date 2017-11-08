@@ -7,7 +7,7 @@ import java.util.List;
 
 /**
  * A AppDc enhances the basic Dc interface with support for AppEvent's and
- * serves as a dialog coordinator for any number of DialogDc objects.<br/>
+ * serves as a dialog coordinator for any number of DialogDc objects.<br>
  * There is one AppDc/AppPc pair per top-level application window.
  * If a AppDc is passivated, it usally hides its window(s). If an AppDc
  * is disposed, all windows are usally disposed, too.
@@ -22,7 +22,7 @@ public interface AppDc extends Dc, SimpleLifeCycle, AppEventSupport, Disposable
      * object, depending on the applications architecure.
      * @return null or the active dialog
      */
-    public Dc   getActiveDialog();
+    Dc   getActiveDialog();
 
     /**
      * Returns a list of the active dialogs. If there is no active dialog,
@@ -30,5 +30,5 @@ public interface AppDc extends Dc, SimpleLifeCycle, AppEventSupport, Disposable
      * from Dc.
      * @return a list with the active dialogs, never null
      */
-    public List<Dc> getActiveDialogs();
+    List<Dc> getActiveDialogs();
 }

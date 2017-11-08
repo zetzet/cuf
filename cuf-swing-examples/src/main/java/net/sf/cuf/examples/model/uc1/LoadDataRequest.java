@@ -19,7 +19,7 @@ import java.text.DateFormat;
  * If the initial file is not available, the data is generated.
  * The file is never loaded if the delegate is used, this can be triggered from
  * the command line with
- *   java -Dnet.sf.cuf.examples.model.uc1.LoadDataRequest.delegate=<some class implementing RequestDelegate>
+ *   java -Dnet.sf.cuf.examples.model.uc1.LoadDataRequest.delegate=&lt;some class implementing RequestDelegate&gt;
  */
 public class LoadDataRequest extends AbstractRequest<List<UserData>> implements RequestDelegate<List<UserData>>
 {

@@ -49,7 +49,7 @@ public class StatePc implements Pc, SwingXMLBuilder.Backlink
 
     /**
      * This method is called by the dialog controller peer during
-     * the initialisation phase of an application.<br/>
+     * the initialisation phase of an application.<br>
      * All arguments are handed in with a map object, that map always
      * contains the application object with the key
      * <code>Application.APPLICATION_KEY</code>.

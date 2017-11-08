@@ -18,14 +18,14 @@ import java.util.Collections;
 
 /**
  * This class maps the content of List of a SelectionInList ValueModel to a
- * JTable TableModel and ListSelectionModel.<br/>
+ * JTable TableModel and ListSelectionModel.<br>
  * Each entry in the list of the SelectionInList ValueModel describes a
  * row, all entries are assumed to be objects from the same class/interface.
  * Whenever the either the list or the selection changes, the table is
  * adjusted accordingly.
  * The table data is read-only, when the user changes the selection in the
  * table, the selection holder of the SelectionInList is changed accordingly.
- * Only single-selection is therefore supported.<br/>
+ * Only single-selection is therefore supported.<br>
  * The initial selection is taken from the SelectionInList value model.
  * FIXME: currently we never unregister from the SelectionInList value model,
  * this might lead to memory leaks.
@@ -124,11 +124,10 @@ public class ListTableMapper extends ListTableMapperBase
             throw new IllegalArgumentException("mapping must not be null");
         }
 
-        List<Mapping> columnMapping= new ArrayList<Mapping>(pMapping.size());
-        for (int i = 0, n = pMapping.size(); i < n; i++)
+        List<Mapping> columnMapping= new ArrayList<>(pMapping.size());
+        for (Mapping mapping : pMapping)
         {
-            Mapping mapping= pMapping.get(i);
-            Mapping myMapping= new Mapping(mapping);
+            Mapping myMapping = new Mapping(mapping);
             columnMapping.add(myMapping);
         }
         mColumnMapping= columnMapping;
@@ -147,27 +146,25 @@ public class ListTableMapper extends ListTableMapperBase
             setIndexConverter(sorter);
 
             // add Comparator for sorting, if necessary
-            for (int i = 0, n = pMapping.size(); i < n; i++)
+            for (Mapping mapping : pMapping)
             {
-                Mapping mapping  = pMapping.get(i);
-
-                if(mapping.getComparatorClass() != null)
+                if (mapping.getComparatorClass() != null)
                 {
                     try
                     {
                         Comparator myComparator =
-                            (Comparator) mapping
-                                .getComparatorClass()
-                                .getConstructor(NO_CLASSES)
-                                .newInstance(NO_OBJECTS);
+                                (Comparator) mapping
+                                        .getComparatorClass()
+                                        .getConstructor(NO_CLASSES)
+                                        .newInstance(NO_OBJECTS);
 
                         sorter.setColumnComparator(mapping.getColumnClass(), myComparator);
                     }
                     catch (Exception e1)
                     {
                         throw SwingXMLBuilder.createException("could not instantiate ComparatorClass "
-                                + mapping.getComparatorClass() + " for "
-                                + mapping.getColumnClass(), e1);
+                                                              + mapping.getComparatorClass() + " for "
+                                                              + mapping.getColumnClass(), e1);
                     }
                 }
             }
@@ -254,15 +251,13 @@ public class ListTableMapper extends ListTableMapperBase
         DelegateAccess valueModel= mapping.getValueModel();
         List           list      = mSelectionInList.getValue();
         Object         value     = list.get(pRowIndex);
-        Object         back      = valueModel.getValue(value);
-        return back;
+        return valueModel.getValue(value);
     }
 
     public Object getRawValueAt(final int pRowIndex, final int pColumnIndex)
     {
         List   list = mSelectionInList.getValue();
-        Object value= list.get(pRowIndex);
-        return value;
+        return list.get(pRowIndex);
     }
 
     public Object getValueForSortingAt(final int pRowIndex, final int pColumnIndex)
@@ -271,8 +266,7 @@ public class ListTableMapper extends ListTableMapperBase
         DelegateAccess valueModelForSorting= mapping.getValueModelForSorting();
         List           list                = mSelectionInList.getValue();
         Object         value               = list.get(pRowIndex);
-        Object         back                = valueModelForSorting.getValue(value);
-        return back;
+        return valueModelForSorting.getValue(value);
     }
 
     public boolean isColumnSortable(final int pColumnIndex)

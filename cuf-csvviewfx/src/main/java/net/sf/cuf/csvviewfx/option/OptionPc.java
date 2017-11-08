@@ -118,14 +118,9 @@ public class OptionPc implements Pc, AppEventSupport
         mStage.setScene(scene);
         mStage.setTitle("Optionen");
         mStage.initModality(Modality.WINDOW_MODAL);
-        mStage.setOnCloseRequest(new EventHandler<WindowEvent>()
-        {
-            @Override
-            public void handle(final WindowEvent pWindowEvent)
-            {
-                pWindowEvent.consume();
-                cancel();
-            }
+        mStage.setOnCloseRequest(pWindowEvent -> {
+            pWindowEvent.consume();
+            cancel();
         });
         mStage.getIcons().add(mAppIcon);
         initData();

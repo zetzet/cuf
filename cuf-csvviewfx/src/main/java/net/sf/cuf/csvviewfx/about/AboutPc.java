@@ -4,7 +4,6 @@ import javafx.scene.layout.StackPane;
 import net.sf.cuf.fw.Dc;
 import net.sf.cuf.fw.Pc;
 import javafx.animation.FadeTransition;
-import javafx.animation.SequentialTransition;
 import javafx.animation.SequentialTransitionBuilder;
 import javafx.animation.Transition;
 import javafx.event.ActionEvent;
@@ -63,7 +62,7 @@ public class AboutPc implements Pc
     /** the main stage we belong to, never null after init was called */
     private Stage mMainStage;
     /** our fade transitions, never null */
-    private List<Transition> mTransitions= new ArrayList<Transition>();
+    private List<Transition> mTransitions= new ArrayList<>();
 
     /** {@inheritDoc} */
     @Override
@@ -72,19 +71,17 @@ public class AboutPc implements Pc
         mMainStage= (Stage)pArgs.get(AppData.MAIN_STAGE);
 
         // init our labels
-        StringBuilder versionText = new StringBuilder(mVersion.getText());
-        versionText.append(", Version ");
-        versionText.append(Version.VERSION);
-        versionText.append(" (");
-        versionText.append(Version.DATE);
-        versionText.append(" )");
-        mVersion.setText(versionText.toString());
+        String versionText = mVersion.getText() + ", Version " +
+                             Version.VERSION +
+                             " (" +
+                             Version.DATE +
+                             " )";
+        mVersion.setText(versionText);
 
-        StringBuilder jdkText = new StringBuilder("Java VM from ");
-        jdkText.append(System.getProperty("java.vendor"));
-        jdkText.append(", Version ");
-        jdkText.append(System.getProperty("java.version"));
-        mJdk.setText(jdkText.toString());
+        String jdkText = "Java VM from " + System.getProperty("java.vendor") +
+                         ", Version " +
+                         System.getProperty("java.version");
+        mJdk.setText(jdkText);
 
         // fix the size of the logo area
         double maxWidth= Math.max(mAuthorImage.getWidth(), mAboutImage.getWidth());
@@ -97,19 +94,14 @@ public class AboutPc implements Pc
         final Transition transitionBackward = createTransition(mAboutLogo, mAboutImage);
         mTransitions.add(transitionBackward);
         mTransitions.add(transitionBackward);
-        mAboutLabel.setOnMouseClicked(new EventHandler<MouseEvent>()
-        {
-            @Override
-            public void handle(final MouseEvent pMouseEvent)
+        mAboutLabel.setOnMouseClicked(pMouseEvent -> {
+            if (mAboutLogo.getImage().equals(mAboutImage))
             {
-                if (mAboutLogo.getImage().equals(mAboutImage))
-                {
-                    transitionForward.play();
-                }
-                else
-                {
-                    transitionBackward.play();
-                }
+                transitionForward.play();
+            }
+            else
+            {
+                transitionBackward.play();
             }
         });
     }
@@ -127,24 +119,15 @@ public class AboutPc implements Pc
         FadeTransition fadeOutTransition = new FadeTransition(FADE_DURATION, pImageView);
         fadeOutTransition.setFromValue(1.0);
         fadeOutTransition.setToValue(0.0);
-        fadeOutTransition.setOnFinished(new EventHandler<ActionEvent>()
-        {
-            @Override
-            public void handle(final ActionEvent pActionEvent)
-            {
-                pImageView.setImage(pNewImage);
-            }
-        });
+        fadeOutTransition.setOnFinished(pActionEvent -> pImageView.setImage(pNewImage));
 
         FadeTransition fadeInTransition = new FadeTransition(FADE_DURATION, pImageView);
         fadeInTransition.setFromValue(0.0);
         fadeInTransition.setToValue(1.0);
 
-        SequentialTransition sequentialTransition = SequentialTransitionBuilder.create()
+        return SequentialTransitionBuilder.create()
                 .children(fadeOutTransition, fadeInTransition)
                 .build();
-
-        return sequentialTransition;
     }
 
     /**
@@ -159,14 +142,9 @@ public class AboutPc implements Pc
         mStage.setScene(scene);
         mStage.setTitle("Über");
         mStage.initModality(Modality.WINDOW_MODAL);
-        mStage.setOnCloseRequest(new EventHandler<WindowEvent>()
-        {
-            @Override
-            public void handle(final WindowEvent pWindowEvent)
-            {
-                pWindowEvent.consume();
-                ok();
-            }
+        mStage.setOnCloseRequest(pWindowEvent -> {
+            pWindowEvent.consume();
+            ok();
         });
         mStage.getIcons().add(mAppIcon);
         mAboutLogo.setImage(mAboutImage);

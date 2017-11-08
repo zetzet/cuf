@@ -6,10 +6,10 @@ import java.util.List;
 /**
  * Java version of the Smalltalk/VisualWorks Value Model framework.
  * See http://c2.com/ppr/vmodels.html for an introduction of the
- * Smalltalk version.<br/>
+ * Smalltalk version.<br>
  * Because i was not sure what is the "right" listener registration
  * method, i included both the smalltalk-like onChangeSend() as well
- * as the Java-like addChangeListener() method.<br/>
+ * as the Java-like addChangeListener() method.<br>
  * In any case, a change of the value of a ValueModel object will
  * call the dependent method with a ChangeEvent as sole
  * argument, the source of the event is always the ValueModel firing
@@ -26,7 +26,7 @@ public interface ValueModel<T>
      * Get the current value, during a callback this is the new value.
      * @return null or the value object
      */
-    public T getValue();
+    T getValue();
 
     /**
      * Set a new value in this model. The method will fire a ChangeEvent
@@ -35,13 +35,13 @@ public interface ValueModel<T>
      * @param pValue the new value (null is o.k.)
      * @throws UnsupportedOperationException if this ValueModel is not mutable
      */
-    public void   setValue(T pValue);
+    void   setValue(T pValue);
 
     /**
      * Needed since we generified everything, if we have no type given.
      * @param pValue the value to be casted and set as new value
      */
-    public void setObjectValue(Object pValue);
+    void setObjectValue(Object pValue);
 
     /**
      * Set a new value in this model. The method will always fire a ChangeEvent
@@ -49,7 +49,7 @@ public interface ValueModel<T>
      * @param pValue the new value (null is o.k.)
      * @throws UnsupportedOperationException if this ValueModel is not mutable
      */
-    public void   setValueForced(T pValue);
+    void   setValueForced(T pValue);
 
     /**
      * Set a new value, either forced or without force. The method might fire
@@ -59,20 +59,20 @@ public interface ValueModel<T>
      *        #setValueForced for details)
      * @throws UnsupportedOperationException if this ValueModel is not mutable
      */
-    public void   setValue(T pValue, boolean pIsSetForced);
+    void   setValue(T pValue, boolean pIsSetForced);
 
     /**
      * Returns true if setValueForced() was called, only useful during a callback.
      * @return false if we are not inside a callback or a "normal" setValue() was issued
      */
-    public boolean isSetForced();
+    boolean isSetForced();
 
     /**
      * Returns true if a setValue() is possible, and doesn't throw an
      * UnsupportedOperationException,
      * @return true if setValue() can be called
      */
-    public boolean isEditable();
+    boolean isEditable();
 
     /*
      * observer stuff
@@ -87,28 +87,28 @@ public interface ValueModel<T>
      *         "public void pMethodName(ChangeEvent e)"
      *         is found for pDependent.
      */
-    public void   onChangeSend        (Object pDependent, String pMethodName);
+    void   onChangeSend(Object pDependent, String pMethodName);
 
     /**
      * Add an dependent listener to a ValueModel, "Java style".
      * @param pDependent  the object to call
      * @throws IllegalArgumentException if pDependent is null
      */
-    public void   addChangeListener   (ChangeListener pDependent);
+    void   addChangeListener(ChangeListener pDependent);
 
     /**
      * Remove a dependent listener, "Smalltalk style".
      * If pDependent is null or not known, nothing happens.
      * @param pDependent object to de-register
      */
-    public void   retractInterestsFor (Object pDependent);
+    void   retractInterestsFor(Object pDependent);
 
     /**
      * Remove a dependent listener, "Java style".
      * If pDependent is null or not known, nothing happens.
      * @param pDependent object to de-register
      */
-    public void   removeChangeListener(ChangeListener pDependent);
+    void   removeChangeListener(ChangeListener pDependent);
 
     /**
      * Cleanup all resources: disconnect from any input sources (like
@@ -116,19 +116,19 @@ public interface ValueModel<T>
      * Any method besides isDisposed, dispose or getName will throw an
      * IllegalStateException after the ValueModel was disposed.
      */
-    public void dispose();
+    void dispose();
 
     /**
      * Check if the value model is disposed.
      * @return true if the value model is disposed (= no longer valid)
      */
-    public boolean isDisposed();
+    boolean isDisposed();
 
     /**
      * Return a immutable list of all direct dependents of the value model.
      * @return an immutable List of all direct dependents
      */
-    public List<Object> getDependents();
+    List<Object> getDependents();
 
 
     /*
@@ -139,14 +139,14 @@ public interface ValueModel<T>
      * Return the name of the state.
      * @return the name of the state (never null)
      */
-    public String getName();
+    String getName();
 
     /**
      * Set the name of the state.
      * @param pName the name of the state (must not be null)
      * @throws IllegalArgumentException if pState is null
      */
-    public void   setName(String pName);
+    void   setName(String pName);
 
 
     /*
@@ -160,13 +160,13 @@ public interface ValueModel<T>
      * @return the boolean version of our value
      * @throws NumberFormatException if the value can't be converted to a boolean
      */
-    public boolean booleanValue();
+    boolean booleanValue();
     /**
      * Converts the given <code>boolean</code> to an object and
      * sets it as new value.
      * @param pValue the value to be converted and set as new value
      */
-    public void setValue(boolean pValue);
+    void setValue(boolean pValue);
 
     /**
      * Converts our value to an int. If the value is not an Integer,
@@ -175,13 +175,13 @@ public interface ValueModel<T>
      * @return the int version of our value
      * @throws NumberFormatException if the value can't be converted to a int
      */
-    public int intValue();
+    int intValue();
     /**
      * Converts the given <code>int</code> to an object and
      * sets it as new value.
      * @param pValue the value to be converted and set as new value
      */
-    public void setValue(int pValue);
+    void setValue(int pValue);
 
     /**
      * Converts our value to an long. If the value is not an Long,
@@ -190,13 +190,13 @@ public interface ValueModel<T>
      * @return the long version of our value
      * @throws NumberFormatException if the value can't be converted to a long
      */
-    public long longValue();
+    long longValue();
     /**
      * Converts the given <code>long</code> to an object and
      * sets it as new value.
      * @param pValue the value to be converted and set as new value
      */
-    public void setValue(long pValue);
+    void setValue(long pValue);
 
     /**
      * Converts our value to a float. If the value is not a Float,
@@ -205,13 +205,13 @@ public interface ValueModel<T>
      * @return the float version of our value
      * @throws NumberFormatException if the value can't be converted to a float
      */
-    public float floatValue();
+    float floatValue();
     /**
      * Converts the given <code>float</code> to an object and
      * sets it as new value.
      * @param pValue the value to be converted and set as new value
      */
-    public void setValue(float pValue);
+    void setValue(float pValue);
 
     /**
      * Converts our value to a double. If the value is not a Double,
@@ -220,13 +220,13 @@ public interface ValueModel<T>
      * @return the double version of our value
      * @throws NumberFormatException if the value can't be converted to a double
      */
-    public double doubleValue();
+    double doubleValue();
     /**
      * Converts the given <code>double</code> to an object and
      * sets it as new value.
      * @param pValue the value to be converted and set as new value
      */
-    public void setValue(double pValue);
+    void setValue(double pValue);
 
     /**
      * Converts our value to a String. If the value is not a String,
@@ -234,5 +234,5 @@ public interface ValueModel<T>
      * null is returned.
      * @return the String version of our value
      */
-    public String stringValue();
+    String stringValue();
 }

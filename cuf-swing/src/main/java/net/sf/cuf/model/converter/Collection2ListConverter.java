@@ -43,7 +43,6 @@ public class Collection2ListConverter extends AbstractTypeConverter<List<?>, Col
         {
             return null;
         }
-        List<?> result = new ArrayList(pSubjectValue);
-        return result;
+        return (List<?>) new ArrayList(pSubjectValue);
     }
 }

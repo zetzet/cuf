@@ -12,61 +12,61 @@ public interface StateExpression extends State
      * @param pState the state to add
      * @throws IllegalArgumentException if pState is null
      */
-    public void and   (State pState);
+    void and(State pState);
     /**
      * Add the negation of a state to our current combined with a 
      * logical and expression.
      * @param pState the state to add, the value of the state is inverted
      * @throws IllegalArgumentException if pState is null
      */
-    public void andNot(State pState);
+    void andNot(State pState);
     /**
      * Add a state to our current combined with a logical and expression.
      * @param pState the state to add
      * @param pInvert if true, invert the boolean state of pState
      * @throws IllegalArgumentException if pState is null
      */
-    public void and   (State pState, boolean pInvert);
+    void and(State pState, boolean pInvert);
 
     /**
      * Add a state to our current combined with a logical or expression.
      * @param pState the state to add
      * @throws IllegalArgumentException if pState is null
      */
-    public void or    (State pState);
+    void or(State pState);
     /**
      * Add the negation of a state to our current combined with a 
      * logical or expression.
      * @param pState the state to add, the value of the state is inverted
      * @throws IllegalArgumentException if pState is null
      */
-    public void orNot (State pState);
+    void orNot(State pState);
     /**
      * Add a state to our current combined with a logical or expression.
      * @param pState the state to add
      * @param pInvert if true, invert the boolean state of pState
      * @throws IllegalArgumentException if pState is null
      */
-    public void or    (State pState, boolean pInvert);
+    void or(State pState, boolean pInvert);
 
     /**
      * Add a state to our current combined with a logical xor expression.
      * @param pState the state to add
      * @throws IllegalArgumentException if pState is null
      */
-    public void xor   (State pState);
+    void xor(State pState);
     /**
      * Add the negation of a state to our current combined with a 
      * logical xor expression.
      * @param pState the state to add, the value of the state is inverted
      * @throws IllegalArgumentException if pState is null
      */
-    public void xorNot(State pState);
+    void xorNot(State pState);
     /**
      * Add a state to our current combined with a logical xor expression.
      * @param pState the state to add
      * @param pInvert if true, invert the boolean state of pState
      * @throws IllegalArgumentException if pState is null
      */
-    public void xor   (State pState, boolean pInvert);
+    void xor(State pState, boolean pInvert);
 }

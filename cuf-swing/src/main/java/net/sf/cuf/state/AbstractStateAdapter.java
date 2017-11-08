@@ -37,7 +37,7 @@ public abstract class AbstractStateAdapter implements StateAdapter, ChangeListen
      * 
      * @see #checkDuplicateTarget(Object)
      */
-    private static final Map<String,List<WeakReference<Object>>> CONSISTENCY_MAP = new HashMap<String, List<WeakReference<Object>>>();
+    private static final Map<String,List<WeakReference<Object>>> CONSISTENCY_MAP = new HashMap<>();
     
     /**
      * Creates a new adapter, that monitors no state and has an
@@ -45,7 +45,7 @@ public abstract class AbstractStateAdapter implements StateAdapter, ChangeListen
      */
     public AbstractStateAdapter()
     {
-        mTargets= new HashMap<Object, Boolean>();
+        mTargets= new HashMap<>();
         mState  = null;
         mName   = "";
     }
@@ -159,9 +159,9 @@ public abstract class AbstractStateAdapter implements StateAdapter, ChangeListen
         List<WeakReference<Object>> targetList = CONSISTENCY_MAP.get(category);
         if (targetList==null)
         {
-            targetList = new ArrayList<WeakReference<Object>>();
+            targetList = new ArrayList<>();
             CONSISTENCY_MAP.put(category, targetList);
-            targetList.add(new WeakReference<Object>(pTarget));
+            targetList.add(new WeakReference<>(pTarget));
             return; // OK
         }
         // we have to check the whole list, since we can't assume reasonable hash values for the targets
@@ -181,7 +181,7 @@ public abstract class AbstractStateAdapter implements StateAdapter, ChangeListen
             }
         }
         // not found
-        targetList.add(new WeakReference<Object>(pTarget));
+        targetList.add(new WeakReference<>(pTarget));
     }
     
     /**

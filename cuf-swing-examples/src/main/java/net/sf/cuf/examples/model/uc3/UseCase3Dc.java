@@ -26,7 +26,7 @@ public class UseCase3Dc extends AbstractDialogDc implements DialogDc
 
     /**
      * This method is called by the parent dialog controller during
-     * the initialisation phase of an application.<br/>
+     * the initialisation phase of an application.<br>
      *
      * @param pParent our parent must implement AppEventSupport
      * @param pArgs variable argument list modeled as a key/value map, never null.

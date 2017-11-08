@@ -77,13 +77,11 @@ public class UserData implements Serializable
 
     public String getDisplay()
     {
-        StringBuilder sb = new StringBuilder();
-        sb.append(mFirstName).append(',');
-        sb.append(mMiddleName).append(',');
-        sb.append(mLastName).append(',');
-        sb.append(mBorn);
 
-        return sb.toString();
+        return mFirstName + ',' +
+               mMiddleName + ',' +
+               mLastName + ',' +
+               mBorn;
     }
 
     public boolean equals(final Object o)
@@ -113,11 +111,11 @@ public class UserData implements Serializable
 
     public String toString()
     {
-        return new StringBuffer("UserData{")
-                .append("FirstName='").append(mFirstName).append('\'')
-                .append("; LastName='").append(mLastName).append('\'')
-                .append("; MiddleName='").append(mMiddleName).append('\'')
-                .append("; Born=").append(mBorn)
-                .append('}').append(super.toString()).toString();
+        return "UserData{" +
+               "FirstName='" + mFirstName + '\'' +
+               "; LastName='" + mLastName + '\'' +
+               "; MiddleName='" + mMiddleName + '\'' +
+               "; Born=" + mBorn +
+               '}' + super.toString();
     }
 }

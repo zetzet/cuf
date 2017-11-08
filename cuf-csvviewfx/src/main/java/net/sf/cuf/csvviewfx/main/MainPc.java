@@ -94,14 +94,9 @@ public class MainPc implements Pc
         stage.setTitle("CsvView: die CSV CUF Testanwendung");
         mScene = new Scene(mRootContainer);
         stage.setScene(mScene);
-        stage.setOnCloseRequest(new EventHandler<WindowEvent>()
-        {
-            @Override
-            public void handle(final WindowEvent pWindowEvent)
-            {
-                pWindowEvent.consume();
-                quit();
-            }
+        stage.setOnCloseRequest(pWindowEvent -> {
+            pWindowEvent.consume();
+            quit();
         });
         stage.getIcons().add(mAppIcon);
 
@@ -143,15 +138,10 @@ public class MainPc implements Pc
         mOldBackground= mFilter.getStyle();
 
         // attach the on-the-fly callback we use if the user wants auto filter
-        mFilter.textProperty().addListener(new ChangeListener<String>()
-        {
-            @Override
-            public void changed(ObservableValue<? extends String> pObservableValue, String pOldValue, String pNewValue)
+        mFilter.textProperty().addListener((pObservableValue, pOldValue, pNewValue) -> {
+            if (mAutoFilter.isSelected() && !pNewValue.equals(mOldFilterText))
             {
-                if (mAutoFilter.isSelected() && !pNewValue.equals(mOldFilterText))
-                {
-                    doFilter(pNewValue);
-                }
+                doFilter(pNewValue);
             }
         });
 
@@ -159,14 +149,7 @@ public class MainPc implements Pc
         mCsvTable.getSelectionModel().setSelectionMode(SelectionMode.MULTIPLE);
         BooleanProperty copyRow= (BooleanProperty)mApplication.getAppModel().get(AppData.COPY_WHOLE_ROW_PROPERTY);
         mCsvTable.setOnKeyReleased(new TableCopyAction(copyRow));
-        mCsvTable.getSelectionModel().getSelectedIndices().addListener(new ListChangeListener()
-        {
-            @Override
-            public void onChanged(final Change pChange)
-            {
-                updateStatusLabel();
-            }
-        });
+        mCsvTable.getSelectionModel().getSelectedIndices().addListener((ListChangeListener) pChange -> updateStatusLabel());
 
         // set initial status text line
         updateStatusLabel();
@@ -347,12 +330,12 @@ public class MainPc implements Pc
      */
     public void setModel(final FilteredObservableList pModel)
     {
-        List<TableColumn<Map, String>> columns= new ArrayList<TableColumn<Map, String>>(pModel.getColumnCount());
+        List<TableColumn<Map, String>> columns= new ArrayList<>(pModel.getColumnCount());
         for (int i = 0, n = pModel.getColumnCount(); i < n; i++)
         {
             String columnName=  pModel.getColumnName(i);
-            TableColumn<Map, String> tableColumn = new TableColumn<Map, String>(columnName);
-            tableColumn.setCellValueFactory(new MapValueFactory<String>(columnName));
+            TableColumn<Map, String> tableColumn = new TableColumn<>(columnName);
+            tableColumn.setCellValueFactory(new MapValueFactory<>(columnName));
             columns.add(tableColumn);
         }
         mCsvTable.getColumns().clear();

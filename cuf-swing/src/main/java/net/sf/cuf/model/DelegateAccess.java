@@ -1,7 +1,7 @@
 package net.sf.cuf.model;
 
 /**
- * This interface should be implemented by ValueModels that map or transform their value.<br/>
+ * This interface should be implemented by ValueModels that map or transform their value.<br>
  * This is mainly usefull for users of AspectAdapter's and TypeConverter's that
  * monitor a value inside a List to transform the values of the same list, but
  * do not to want to change the selection of the list.
@@ -18,5 +18,5 @@ public interface DelegateAccess
      * @param pValue the value we should assume as our value
      * @return null or the transformed/mapped value object
      */
-    public Object getValue(Object pValue);
+    Object getValue(Object pValue);
 }

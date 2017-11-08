@@ -33,7 +33,7 @@ public class TableLayout2 extends TableLayout
     public TableLayout2()
     {
         super();
-        mSymbolicCR= new HashMap<String, String>();
+        mSymbolicCR= new HashMap<>();
     }
 
     /**

@@ -85,15 +85,13 @@ public class DialogDescription
         }
         catch (IOException e)
         {
-            IllegalArgumentException iae= new IllegalArgumentException(
-                    "Could not load input resource for name "+pFileName);
-            iae.initCause(e);
-            throw iae;
+            throw new IllegalArgumentException(
+                    "Could not load input resource for name "+pFileName, e);
         }
 
         // check for each property key if it is "valid" (one of our tokens + any positive number)
         // create a DialogDescription (if needed) and store it on the right spot in dialogs
-        List<DialogDescription> dialogs= new ArrayList<DialogDescription>();
+        List<DialogDescription> dialogs= new ArrayList<>();
         for (final Map.Entry<Object, Object> entry : props.entrySet())
         {
             String key  = (String)entry.getKey();
@@ -163,20 +161,12 @@ public class DialogDescription
         }
 
         // remove garbage or "holes"
-        for (Iterator<DialogDescription> i = dialogs.iterator(); i.hasNext();)
-        {
-            DialogDescription dialogDescription= i.next();
-            if ((dialogDescription==null)        ||
-                (!dialogDescription.isComplete())  )
-            {
-                i.remove();
-            }
-        }
+        dialogs.removeIf(dialogDescription -> (dialogDescription == null) ||
+                                              !dialogDescription.isComplete());
 
-        Map<String, DialogDescription> knownDialogs= new LinkedHashMap<String, DialogDescription>(dialogs.size());
-        for (int i = 0, n = dialogs.size(); i < n; i++)
+        Map<String, DialogDescription> knownDialogs= new LinkedHashMap<>(dialogs.size());
+        for (DialogDescription dialogDescription : dialogs)
         {
-            DialogDescription dialogDescription = dialogs.get(i);
             knownDialogs.put(dialogDescription.getDialogId(), dialogDescription);
         }
         return knownDialogs;
@@ -223,7 +213,7 @@ public class DialogDescription
                 try
                 {
                     dc = c.newInstance();
-                    Map<String, Object> args = new HashMap<String, Object>();
+                    Map<String, Object> args = new HashMap<>();
                     if (description.getParameters() != null)
                     {
                         args.putAll(description.getParameters());
@@ -306,9 +296,7 @@ public class DialogDescription
         }
         catch (Exception ignored)
         {
-            IllegalArgumentException iae= new IllegalArgumentException("could not load class "+pDialogClassName);
-            iae.initCause(ignored);
-            throw iae;
+            throw new IllegalArgumentException("could not load class " + pDialogClassName, ignored);
         }
         setDialogClass(dialogClass);
     }
@@ -362,7 +350,7 @@ public class DialogDescription
             throw new IllegalArgumentException("dialog parameter value must not be null");
         if (mParameters==null)
         {
-            mParameters= new HashMap<String, Object>();
+            mParameters= new HashMap<>();
         }
         mParameters.put(pKey, pValue);
     }

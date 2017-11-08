@@ -10,24 +10,24 @@ import java.util.ResourceBundle;
 
 /**
  * This classes helps a lot for I18N management, and acts as a decorator for
- * Swing components.<br/>
+ * Swing components.<br>
  * Instead of hard-coding a lot of resources (Tooltip, shortcut, name, ..) in
- * Java code, use one or more resource files and SwingDecorator!<br/>
+ * Java code, use one or more resource files and SwingDecorator!<br>
  * The keys in a resource file are called I18nID's, and various aspects of
  * a component are addressed with various suffixes (.title, .text, .mnemonic,
- * .accelerator, .tooltip, .iconname).<br/>
- * Example:<br/>
- * A resource file contains the following lines:<br/>
+ * .accelerator, .tooltip, .iconname).<br>
+ * Example:<br>
+ * A resource file contains the following lines:<br>
  * <code>
  *   myButton.text=Hello<br>
- *   myButton.tooltip=just an example<br/>
- *   myButton.icon=myImage<br/>
+ *   myButton.tooltip=just an example<br>
+ *   myButton.icon=myImage<br>
  * </code>
- * The code to initialize the button would be something like:<br/>
+ * The code to initialize the button would be something like:<br>
  * <code>
- *   JButton b= new JButton();<br/>
- *   b.setName("button");<br/>
- *   SwingDecorator.initilize(b, "myButton");<br/>
+ *   JButton b= new JButton();<br>
+ *   b.setName("button");<br>
+ *   SwingDecorator.initilize(b, "myButton");<br>
  * </code>
  *
  * @author    Jürgen Zeller, jzeller@jzeller.eu

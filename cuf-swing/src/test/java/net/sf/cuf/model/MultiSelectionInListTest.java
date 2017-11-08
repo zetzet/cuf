@@ -31,7 +31,7 @@ public class MultiSelectionInListTest extends TestCase
 
         {
             List<String> baseList = Arrays.asList("Some", "Values");
-            ValueHolder<List<? extends String>> baseListVM = new ValueHolder<List<? extends String>>(baseList);
+            ValueHolder<List<? extends String>> baseListVM = new ValueHolder<>(baseList);
             MultiSelectionInList<String> multiSIL = new MultiSelectionInList<>(baseListVM);
             checkNoSelection(multiSIL);
             multiSIL = new MultiSelectionInList<>(baseList);
@@ -71,22 +71,22 @@ public class MultiSelectionInListTest extends TestCase
         checkDoubleSelection( multiSIL, 0, obj0, 1, obj1);
         multiSIL.getSelectedIndexSetValueModel().getValue().add(2);
         checkTripleSelection( multiSIL, 0, obj0, 1, obj1, 2, obj2);
-        multiSIL.getSelectedIndexSetValueModel().getValue().remove(new Integer(1));
+        multiSIL.getSelectedIndexSetValueModel().getValue().remove(1);
         checkDoubleSelection( multiSIL, 0, obj0, 2, obj2);
-        multiSIL.getSelectedIndexSetValueModel().getValue().remove(new Integer(0));
+        multiSIL.getSelectedIndexSetValueModel().getValue().remove(0);
         checkSingleSelection( multiSIL, 2, obj2);
-        multiSIL.getSelectedIndexSetValueModel().getValue().remove(new Integer(2));
+        multiSIL.getSelectedIndexSetValueModel().getValue().remove(2);
         checkNoSelection(multiSIL);
         
         multiSIL = new MultiSelectionInList<>( baseListVM);
         checkNoSelection(multiSIL);
-        multiSIL.setSelectedIndexes( Arrays.asList(1));
+        multiSIL.setSelectedIndexes(Collections.singletonList(1));
         checkSingleSelection( multiSIL, 1, obj1);
-        multiSIL.setSelectedIndexes( Arrays.asList(2));
+        multiSIL.setSelectedIndexes(Collections.singletonList(2));
         checkSingleSelection( multiSIL, 2, obj2);
         multiSIL.setSelectedIndexes( Arrays.asList(0, 1));
         checkDoubleSelection( multiSIL, 0, obj0, 1, obj1);
-        multiSIL.setSelectedIndexes( Arrays.<Integer>asList());
+        multiSIL.setSelectedIndexes(Collections.<Integer>emptyList());
         checkNoSelection( multiSIL);
         
     }
@@ -152,14 +152,14 @@ public class MultiSelectionInListTest extends TestCase
         assertFalse( "no change notified", selIndexCallbackTarget.isStateChangedCalled());
         assertFalse( "no change notified", selValueCallbackTarget.isStateChangedCalled());
         
-        multiSIL.setSelectedElements( Arrays.asList(obj1));
+        multiSIL.setSelectedElements(Collections.singletonList(obj1));
         checkSingleSelection( multiSIL, 1, obj1);
         assertTrue( "change notified", selIndexCallbackTarget.isStateChangedCalled());
         assertTrue( "change notified", selValueCallbackTarget.isStateChangedCalled());
         selIndexCallbackTarget.reset();
         selValueCallbackTarget.reset();
         
-        multiSIL.setSelectedElements( Arrays.asList(obj2));
+        multiSIL.setSelectedElements(Collections.singletonList(obj2));
         checkSingleSelection( multiSIL, 2, obj2);
         assertTrue( "change notified", selIndexCallbackTarget.isStateChangedCalled());
         assertTrue( "change notified", selValueCallbackTarget.isStateChangedCalled());
@@ -173,7 +173,7 @@ public class MultiSelectionInListTest extends TestCase
         selIndexCallbackTarget.reset();
         selValueCallbackTarget.reset();
         
-        multiSIL.setSelectedElements( Arrays.<NamedObject>asList());
+        multiSIL.setSelectedElements(Collections.<NamedObject>emptyList());
         checkNoSelection( multiSIL);
         assertTrue( "change notified", selIndexCallbackTarget.isStateChangedCalled());
         assertTrue( "change notified", selValueCallbackTarget.isStateChangedCalled());
@@ -248,14 +248,14 @@ public class MultiSelectionInListTest extends TestCase
         assertFalse( "no change notified", selIndexCallbackTarget.isStateChangedCalled());
         assertFalse( "no change notified", selValueCallbackTarget.isStateChangedCalled());
         
-        multiSIL.setSelectedElements( Arrays.asList(new NamedObject( "obj1")));
+        multiSIL.setSelectedElements(Collections.singletonList(new NamedObject("obj1")));
         checkSingleSelection( multiSIL, 1, obj1);
         assertTrue( "change notified", selIndexCallbackTarget.isStateChangedCalled());
         assertTrue( "change notified", selValueCallbackTarget.isStateChangedCalled());
         selIndexCallbackTarget.reset();
         selValueCallbackTarget.reset();
         
-        multiSIL.setSelectedElements( Arrays.asList(new NamedObject( "obj2")));
+        multiSIL.setSelectedElements(Collections.singletonList(new NamedObject("obj2")));
         checkSingleSelection( multiSIL, 2, obj2);
         assertTrue( "change notified", selIndexCallbackTarget.isStateChangedCalled());
         assertTrue( "change notified", selValueCallbackTarget.isStateChangedCalled());
@@ -269,7 +269,7 @@ public class MultiSelectionInListTest extends TestCase
         selIndexCallbackTarget.reset();
         selValueCallbackTarget.reset();
         
-        multiSIL.setSelectedElements(Arrays.<NamedObject>asList());
+        multiSIL.setSelectedElements(Collections.<NamedObject>emptyList());
         checkNoSelection( multiSIL);
         assertTrue( "change notified", selIndexCallbackTarget.isStateChangedCalled());
         assertTrue( "change notified", selValueCallbackTarget.isStateChangedCalled());

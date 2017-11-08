@@ -3,7 +3,6 @@ import java.awt.*;
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 import com.jgoodies.forms.layout.FormLayout;
-import com.jgoodies.forms.layout.Sizes;
 import com.jgoodies.forms.builder.DefaultFormBuilder;
 /**
  * ToDo: Kommentieren Wichtig: Immer eine Instanz eigene Instanz pro Container!

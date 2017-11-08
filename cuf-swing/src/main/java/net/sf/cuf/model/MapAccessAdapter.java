@@ -54,8 +54,7 @@ public class MapAccessAdapter implements AspectAccessAdapter
         for (final String mKey : mKeys)
         {
             Map source = (Map) aspect;
-            String key = mKey;
-            aspect = source.get(key);
+            aspect = source.get(mKey);
         }
         return aspect;
     }
@@ -72,8 +71,7 @@ public class MapAccessAdapter implements AspectAccessAdapter
         for (final String mKey : mKeys)
         {
             source = (Map) aspect;
-            String key = mKey;
-            aspect = source.get(key);
+            aspect = source.get(mKey);
         }
         source.put(mKeys[mKeys.length-1], pValue);
     }

@@ -11,7 +11,7 @@ import javax.swing.table.TableModel;
 /**
  * Helper for setting and getting JTable-Properties such as Order of Columns or Columnwidths.
  *
- * @author  J&oum;rg Eichhorn, sd&amp;m AG
+ * @author  J&ouml;rg Eichhorn, sd&amp;m AG
  */
 public class TableProperties
 {
@@ -195,9 +195,8 @@ public class TableProperties
 
                     if (sortOrder != null)
                     {
-                        String ascendingVal = sortOrder;
 
-                        sorter.sortByColumn(column, ascendingVal.equalsIgnoreCase(ASC_VAL));
+                        sorter.sortByColumn(column, sortOrder.equalsIgnoreCase(ASC_VAL));
                     }
                 }
             }

@@ -25,6 +25,6 @@ public interface ContactHandler
      * @param pData the data object provided by the new application instance
      * @return an object to return to the new application instance
      */
-    public Serializable handleContactFromOtherInstance(Serializable pData);
+    Serializable handleContactFromOtherInstance(Serializable pData);
     
 }

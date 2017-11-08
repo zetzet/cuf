@@ -88,20 +88,18 @@ public class AboutPc implements Pc, ActionListener, SwingXMLBuilder.Backlink
         mIcon = mIcon1;
 
         JLabel versionLabel = (JLabel) mBuilder.getComponentByName("Frame/AboutDialog/Panel/Version");
-        StringBuilder versionText = new StringBuilder(versionLabel.getText());
-        versionText.append(", Version ");
-        versionText.append(Version.VERSION);
-        versionText.append(" (");
-        versionText.append(Version.DATE);
-        versionText.append(" )");
-        versionLabel.setText(versionText.toString());
+        String versionText = versionLabel.getText() + ", Version " +
+                             Version.VERSION +
+                             " (" +
+                             Version.DATE +
+                             " )";
+        versionLabel.setText(versionText);
 
         JLabel        jdkLabel= (JLabel) mBuilder.getComponentByName("Frame/AboutDialog/Panel/JDK");
-        StringBuilder jdkText = new StringBuilder("Java VM from ");
-        jdkText.append(System.getProperty("java.vendor"));
-        jdkText.append(", Version ");
-        jdkText.append(System.getProperty("java.version"));
-        jdkLabel.setText(jdkText.toString());
+        String jdkText = "Java VM from " + System.getProperty("java.vendor") +
+                         ", Version " +
+                         System.getProperty("java.version");
+        jdkLabel.setText(jdkText);
 
         JLabel magicLabel= (JLabel) mBuilder.getComponentByName("Frame/AboutDialog/Panel/Magic");
         magicLabel.addMouseListener(new MouseAdapter()

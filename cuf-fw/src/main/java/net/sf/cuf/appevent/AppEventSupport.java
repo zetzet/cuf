@@ -17,5 +17,5 @@ public interface AppEventSupport
      * @param pAppEvent event that should be routed/processes
      * @throws IllegalArgumentException if pAppEvent is null
      */
-    public void postAppEvent(AppEvent pAppEvent);
+    void postAppEvent(AppEvent pAppEvent);
 }

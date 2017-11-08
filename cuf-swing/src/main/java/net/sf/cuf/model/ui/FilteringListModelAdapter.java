@@ -6,7 +6,6 @@ import java.awt.event.KeyAdapter;
 import java.awt.event.KeyEvent;
 import java.util.ArrayList;
 import java.util.Collections;
-import java.util.Iterator;
 import java.util.List;
 
 import javax.swing.AbstractListModel;
@@ -271,14 +270,14 @@ public class FilteringListModelAdapter
             private void filter(final String pPattern)
             {
                 mFilteredData = new ArrayList();
-                List list = (List) mSil.getValue();
+                List list = mSil.getValue();
                 if (list == null)
                 {
                     return;
                 }
-                for (Iterator i = list.iterator(); i.hasNext();)
+                for (Object aList : list)
                 {
-                    Object value = getValueFromObject(i.next());
+                    Object value = getValueFromObject(aList);
                     filterElement(pPattern, value);
                 }
             }

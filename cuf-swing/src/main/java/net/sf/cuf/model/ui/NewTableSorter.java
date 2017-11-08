@@ -38,7 +38,7 @@ import java.util.Map;
  * have been translated via the internal mapping array. This way,
  * the NewTableSorter appears to hold another copy of the table
  * with the rows in a different order.
- * <p/>
+ * <p>
  * NewTableSorter registers itself as a listener to the underlying model,
  * just as the JTable itself would. Events recieved from the model
  * are examined, sometimes manipulated (typically widened), and then
@@ -46,12 +46,12 @@ import java.util.Map;
  * If a change to the model has invalidated the order of NewTableSorter's
  * rows, a note of this is made and the sorter will resort the
  * rows the next time a value is requested.
- * <p/>
+ * <p>
  * The NewTableSorter implements an IndexConverter
  * {@link IndexConverter}, so the ListTableMapperBase
  * {@link ListTableMapperBase} has access to the modelIndex
  * of the sorted table for using them in the ListSelectionModel callback methods.
- * <p/>
+ * <p>
  * When the tableHeader property is set, either by using the
  * setTableHeader() method or the two argument constructor, the
  * table header may be used as a complete UI for NewTableSorter.
@@ -72,7 +72,6 @@ import java.util.Map;
  * that the changes to the column do cancel the statuses of columns
  * that are already sorting, so the table is sorted by only one column.
  * </ul>
- * <p/>
  * <p>
  * Any sorting will clear the selection in the table because
  * the table reacts that way to the change event.
@@ -87,10 +86,10 @@ import java.util.Map;
  * @author Dan van Enckevort
  * @author Parwinder Sekhon
  * @version 2.0 02/27/04
- *          <p/>
+ *          <p>
  *          Taken originally from "The Java Tutorial" by Sun Microsystems.
  *          Modified by Andreas Schober, 10.05.2004, sd&amp;m AG.
- *          Modified by Michael Brade, 08.05.2009, capgemini sd&m.
+ *          Modified by Michael Brade, 08.05.2009, capgemini sd&amp;m.
  *          Modified by Marco Berroth, 22.11.2011, msg-systems.
  */
 
@@ -113,48 +112,38 @@ public class NewTableSorter extends AbstractTableModel implements IndexConverter
     /**
      * static Comparable-Comparator
      */
-    public static final Comparator COMPARABLE_COMAPRATOR = new Comparator()
-    {
-        public int compare(final Object pO1, final Object pO2)
-        {
-            return ((Comparable) pO1).compareTo(pO2);
-        }
-    };
+    public static final Comparator COMPARABLE_COMAPRATOR = (pO1, pO2) -> ((Comparable) pO1).compareTo(pO2);
 
     /**
      * Static Lexical-Comparator with a special handling of String[]'s.
      */
-    public static final Comparator LEXICAL_COMPARATOR = new Comparator()
-    {
-        public int compare(final Object pO1, final Object pO2)
+    public static final Comparator LEXICAL_COMPARATOR = (pO1, pO2) -> {
+        // compare the first element of each array
+        if (pO1 instanceof String[] && pO2 instanceof String[])
         {
-            // compare the first element of each array
-            if (pO1 instanceof String[] && pO2 instanceof String[])
+            String[] s1 = (String[]) pO1;
+            String[] s2 = (String[]) pO2;
+            if (s1.length > 0 && s2.length > 0)
             {
-                String[] s1 = (String[]) pO1;
-                String[] s2 = (String[]) pO2;
-                if (s1.length > 0 && s2.length > 0)
-                {
-                    return s1[0].compareTo(s2[0]);
-                }
+                return s1[0].compareTo(s2[0]);
             }
-            String s1 = pO1.toString();
-            String s2 = pO2.toString();
-            //noinspection StringEquality
-            if (s1 == s2)
-            {
-                return 0;
-            }
-            if (s1 == null)
-            {
-                return -1;
-            }
-            if (s2 == null)
-            {
-                return 1;
-            }
-            return s1.compareTo(s2);
         }
+        String s1 = pO1.toString();
+        String s2 = pO2.toString();
+        //noinspection StringEquality
+        if (s1 == s2)
+        {
+            return 0;
+        }
+        if (s1 == null)
+        {
+            return -1;
+        }
+        if (s2 == null)
+        {
+            return 1;
+        }
+        return s1.compareTo(s2);
     };
 
     private Row[] mViewToModel;

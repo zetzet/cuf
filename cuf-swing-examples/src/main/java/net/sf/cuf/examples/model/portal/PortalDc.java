@@ -44,7 +44,7 @@ public class PortalDc extends AbstractAppDc implements DialogManager.DialogCallb
 
         // load our Pc and its UI, this also loads the AboutDc
         InputStream in= Thread.currentThread().getContextClassLoader().getResourceAsStream(AppData.XML_APP_UI_NAME);
-        Map<String, Object>  nonVisual= new HashMap<String, Object>();
+        Map<String, Object>  nonVisual= new HashMap<>();
         nonVisual.put("PortalDc", this);
         mBuilder= SwingXMLBuilder.create(in, nonVisual);
 
@@ -69,7 +69,7 @@ public class PortalDc extends AbstractAppDc implements DialogManager.DialogCallb
 
         // now initialize our Pc
         mPc= (PortalPc)mBuilder.getNonVisualObject("PortalPc");
-        Map<String, Object> args= new HashMap<String, Object>(pArgs);
+        Map<String, Object> args= new HashMap<>(pArgs);
         args.put(KNOWN_DIALOGS, knownDialogs);
         mPc.init(this, args);
     }
@@ -168,12 +168,12 @@ public class PortalDc extends AbstractAppDc implements DialogManager.DialogCallb
         boolean canPassivate= true;
 
         List<Dc> activeDialogs= mDialogManager.getActiveDialogs();
-        for (int i = 0, n = activeDialogs.size(); i < n; i++)
+        for (Dc activeDialog : activeDialogs)
         {
-            DialogDc         dialogDc= (DialogDc) activeDialogs.get(i);
-            CloseDialogEvent close   = new CloseDialogEvent(this, dialogDc);
+            DialogDc dialogDc = (DialogDc) activeDialog;
+            CloseDialogEvent close = new CloseDialogEvent(this, dialogDc);
             postAppEvent(close);
-            canPassivate= canPassivate && close.getWasClosed();
+            canPassivate = canPassivate && close.getWasClosed();
         }
 
         if (canPassivate)

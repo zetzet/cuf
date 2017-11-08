@@ -23,7 +23,7 @@ public class TableSortInfo
      */
     public TableSortInfo()
     {
-        mSortingCriteria = new ArrayList<Entry>();
+        mSortingCriteria = new ArrayList<>();
     }
 
     /**
