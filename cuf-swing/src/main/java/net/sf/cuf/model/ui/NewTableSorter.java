@@ -133,13 +133,14 @@ public class NewTableSorter extends AbstractTableModel implements IndexConverter
             {
                 String[] s1 = (String[]) pO1;
                 String[] s2 = (String[]) pO2;
-                if (s1 != null && s1.length > 0 && s2 != null && s2.length > 0)
+                if (s1.length > 0 && s2.length > 0)
                 {
                     return s1[0].compareTo(s2[0]);
                 }
             }
             String s1 = pO1.toString();
             String s2 = pO2.toString();
+            //noinspection StringEquality
             if (s1 == s2)
             {
                 return 0;
@@ -501,15 +502,7 @@ public class NewTableSorter extends AbstractTableModel implements IndexConverter
                 }
                 else
                 {
-                    if (Comparable.class.isAssignableFrom(o1.getClass())
-                        && Comparable.class.isAssignableFrom(o2.getClass()))
-                    {
-                        comparison = ((Comparable) o1).compareTo(o2);
-                    }
-                    else
-                    {
-                        comparison = getComparator(column).compare(o1, o2);
-                    }
+                    comparison = getComparator(column).compare(o1, o2);
                 }
                 if (comparison != 0)
                 {
