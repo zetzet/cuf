@@ -109,7 +109,7 @@ public class AspectAdapter<T, S> extends AbstractValueModel<T>
     /**
      * Creates a new AspectAdapter.
      * @param pTrigger the source object of our aspect is the trigger's value
-     * @param pAspectName a string describing the attributes (seperated by SEPARATOR)
+     * @param pAspectName a string describing the attributes (separated by SEPARATOR)
      *                       to our aspect.
      * @param pGetterPrefix the prefix we use for the "getter", must not be null nor empty
      * @param pSetterPrefix the prefix we use for the "getter", must not be null nor empty nor the getter prefix
@@ -329,6 +329,16 @@ public class AspectAdapter<T, S> extends AbstractValueModel<T>
     public ValueModel<? extends S> getTrigger()
     {
         return mTrigger;
+    }
+
+
+    /**
+     * Returns null or the source object of this aspect adapter.
+     * @return the source, may be null
+     */
+    public Object getSource()
+    {
+        return mSource;
     }
 
     /**

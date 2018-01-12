@@ -1,20 +1,20 @@
 package net.sf.cuf.model.ui;
 
+import net.sf.cuf.model.AspectAdapter;
+import net.sf.cuf.model.DelegateAccess;
 import net.sf.cuf.model.SelectionInList;
 import net.sf.cuf.model.ValueHolder;
-import net.sf.cuf.model.DelegateAccess;
 import net.sf.cuf.ui.builder.SwingXMLBuilder;
 import net.sf.cuf.ui.table.TableFilterPlugin;
 
 import javax.swing.JTable;
 import javax.swing.JTextField;
 import javax.swing.event.TableModelEvent;
-
+import java.util.ArrayList;
+import java.util.Collections;
 import java.util.Comparator;
 import java.util.Date;
 import java.util.List;
-import java.util.ArrayList;
-import java.util.Collections;
 
 /**
  * This class maps the content of List of a SelectionInList ValueModel to a
@@ -98,6 +98,21 @@ public class ListTableMapper extends ListTableMapperBase
     /*
      * "our" handling code (=no Swing or ValueModel callback/handling stuff)
      */
+
+    public Object getValueForSortingAt(final int pRowIndex, final int pColumnIndex)
+    {
+        Mapping        mapping             = mColumnMapping.get(pColumnIndex);
+        DelegateAccess valueModelForSorting= mapping.getValueModelForSorting();
+        List           list                = mSelectionInList.getValue();
+        Object         value               = list.get(pRowIndex);
+        return valueModelForSorting.getValue(value);
+    }
+
+    public boolean isColumnSortable(final int pColumnIndex)
+    {
+        Mapping mapping= mColumnMapping.get(pColumnIndex);
+        return mapping.isSortable();
+    }
 
     /**
      * Getter for TableFilterPlugin
@@ -254,33 +269,41 @@ public class ListTableMapper extends ListTableMapperBase
         return valueModel.getValue(value);
     }
 
-    public Object getRawValueAt(final int pRowIndex, final int pColumnIndex)
+    /**
+     * Checks if the cell is editable
+     * @param pRowIndex the row index
+     * @param pColumnIndex the column index
+     * @return the value
+     */
+    @Override
+    public boolean isCellEditable(final int pRowIndex, final int pColumnIndex)
     {
-        List   list = mSelectionInList.getValue();
-        return list.get(pRowIndex);
+        final ListTableMapper.Mapping columnMapping= mColumnMapping.get(pColumnIndex);
+        return columnMapping.isEditable();
     }
 
-    public Object getValueForSortingAt(final int pRowIndex, final int pColumnIndex)
+    /**
+     * Sets value to the cell
+     * @param pValue the value
+     * @param pRowIndex the row index
+     * @param pColumnIndex the column index
+     */
+    @Override
+    public void setValueAt(final Object pValue, final int pRowIndex, final int pColumnIndex)
     {
-        Mapping        mapping             = mColumnMapping.get(pColumnIndex);
-        DelegateAccess valueModelForSorting= mapping.getValueModelForSorting();
-        List           list                = mSelectionInList.getValue();
-        Object         value               = list.get(pRowIndex);
-        return valueModelForSorting.getValue(value);
+        final List    list                          = mSelectionInList.getValue();
+        final Object  listEntry                     = list.get(pRowIndex);
+        final ListTableMapper.Mapping columnMapping = mColumnMapping.get(pColumnIndex);
+        // cast will work, columnMapping.isEditable() will otherwise return false
+        ((AspectAdapter)columnMapping.getValueModel()).getAccessAdapter().setValue(listEntry, pValue);
+        // and now notify the list of the change
+        mSelectionInList.signalExternalUpdate();
     }
-
-    public boolean isColumnSortable(final int pColumnIndex)
-    {
-        Mapping mapping= mColumnMapping.get(pColumnIndex);
-        return mapping.isSortable();
-    }
-
-    /******************************************************************/
 
     /******************************************************************/
 
     /**
-     * Small helper class to describe the attribut/column mapping.
+     * Small helper class to describe the attribute/column mapping.
      */
     public static class Mapping
     {
@@ -300,6 +323,8 @@ public class ListTableMapper extends ListTableMapperBase
         private boolean         mSortable;
         /** comparator-class for sorting, may be null */
         private Class           mComparatorClass;
+        /** marker if the column is editable */
+        private boolean         mIsEditable;
 
         public Mapping()
         {
@@ -311,13 +336,15 @@ public class ListTableMapper extends ListTableMapperBase
             mValueModelForSorting= null;
             mSortable            = false;
             mComparatorClass     = null;
+            mIsEditable          = false;
         }
 
         public Mapping(final Mapping pCopyFrom)
         {
             this(pCopyFrom.getColumnTitle(), pCopyFrom.getColumnAlignment(), pCopyFrom.getColumnPrefWidth(),
                  pCopyFrom.getColumnClass(), pCopyFrom.getValueModel(),
-                 pCopyFrom.getValueModelForSorting(), pCopyFrom.isSortable(), pCopyFrom.getComparatorClassName());
+                 pCopyFrom.getValueModelForSorting(), pCopyFrom.isSortable(), pCopyFrom.getComparatorClassName(),
+                 pCopyFrom.isEditable());
         }
 
         public Mapping(final String pColumnTitle)
@@ -352,7 +379,7 @@ public class ListTableMapper extends ListTableMapperBase
 
         public Mapping(final String pColumnTitle, final String pColumnAlignment, final String pColumnPrefWidth, final Class pColumnClass,
                        final DelegateAccess pValueModel, final DelegateAccess pValueModelForSorting, final boolean pSortable,
-                       final String pComparatorClassName)
+                       final String pComparatorClassName, final boolean pEditable)
         {
             this();
             setColumnTitle         (pColumnTitle);
@@ -363,6 +390,7 @@ public class ListTableMapper extends ListTableMapperBase
             setValueModelForSorting(pValueModelForSorting);
             setSortable            (pSortable);
             setComparatorClassName (pComparatorClassName);
+            setEditable            (pEditable);
         }
 
         public String getColumnTitle()
@@ -490,6 +518,21 @@ public class ListTableMapper extends ListTableMapperBase
             mSortable = pSortable;
         }
 
+        public boolean isEditable()
+        {
+            return mIsEditable;
+        }
+
+        private void setEditable(final boolean pEditable)
+        {
+            if (pEditable &&
+                (!(mValueModel instanceof AspectAdapter) || !((AspectAdapter)mValueModel).isEditable()))
+            {
+                throw new IllegalArgumentException("mapping should be editable, but mValueModel is not editable: mValueModel= "+mValueModel);
+            }
+            mIsEditable = pEditable;
+        }
+
         public boolean equals(final Object pOther)
         {
             if (this == pOther) return true;
@@ -497,6 +540,7 @@ public class ListTableMapper extends ListTableMapperBase
 
             final Mapping mapping = (Mapping) pOther;
 
+            if (mIsEditable != mapping.mIsEditable) return false;
             if (mColumnPrefWidth != mapping.mColumnPrefWidth) return false;
             if (mSortable != mapping.mSortable) return false;
             if (mColumnAlignment != null ? !mColumnAlignment.equals(mapping.mColumnAlignment) : mapping.mColumnAlignment != null) return false;
@@ -521,6 +565,7 @@ public class ListTableMapper extends ListTableMapperBase
             result = 29 * result + (mValueModelForSorting != null ? mValueModelForSorting.hashCode() : 0);
             result = 29 * result + (mSortable ? 1 : 0);
             result = 29 * result + (mComparatorClass != null ? mComparatorClass.hashCode() : 0);
+            result = 29 * result + (mIsEditable ? 1 : 0);
             return result;
         }
 
@@ -535,6 +580,7 @@ public class ListTableMapper extends ListTableMapperBase
                     ", ValueModelForSorting=" + mValueModelForSorting +
                     ", Sortable=" + mSortable +
                     ", ComparatorClass=" + mComparatorClass +
+                    ", IsEditable=" + mIsEditable +
                    '}';
         }
     }

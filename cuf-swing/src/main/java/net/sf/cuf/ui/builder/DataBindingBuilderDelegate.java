@@ -948,6 +948,7 @@ class DataBindingBuilderDelegate implements SwingXMLBuilder.BuilderDelegate
                     DelegateAccess columnValueModelSort = (DelegateAccess)pBuilder.getNonVisualObject(columnModelSortRef);
                     boolean        columnSortable       = "true".equals(element.getAttributeValue(SwingXMLBuilder.SORTABLE_ATTRIBUTE));
                     String         columnComparatorClass= element.getAttributeValue(SwingXMLBuilder.COMPARATORCLASS_ATTRIBUTE);
+                    boolean        columnEditable       = "true".equals(element.getAttributeValue(SwingXMLBuilder.EDITABLE_ATTRIBUTE));
 
                     ListTableMapper.Mapping mapping=
                             new ListTableMapper.Mapping(columnTitle,
@@ -957,7 +958,8 @@ class DataBindingBuilderDelegate implements SwingXMLBuilder.BuilderDelegate
                                                         columnValueModel,
                                                         columnValueModelSort,
                                                         columnSortable,
-                                                        columnComparatorClass);
+                                                        columnComparatorClass,
+                                                        columnEditable);
                     mappings.add(mapping);
                 }
                 catch (Exception e)
