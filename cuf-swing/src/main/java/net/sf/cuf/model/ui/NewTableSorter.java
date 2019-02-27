@@ -112,38 +112,38 @@ public class NewTableSorter extends AbstractTableModel implements IndexConverter
     /**
      * static Comparable-Comparator
      */
-    public static final Comparator COMPARABLE_COMAPRATOR = (pO1, pO2) -> ((Comparable) pO1).compareTo(pO2);
+    public static final Comparator COMPARABLE_COMPARATOR = (pO1, pO2) -> ((Comparable) pO1).compareTo(pO2);
 
     /**
      * Static Lexical-Comparator with a special handling of String[]'s.
      */
     public static final Comparator LEXICAL_COMPARATOR = (pO1, pO2) -> {
-        // compare the first element of each array
-        if (pO1 instanceof String[] && pO2 instanceof String[])
-        {
-            String[] s1 = (String[]) pO1;
-            String[] s2 = (String[]) pO2;
-            if (s1.length > 0 && s2.length > 0)
+            // compare the first element of each array
+            if (pO1 instanceof String[] && pO2 instanceof String[])
             {
-                return s1[0].compareTo(s2[0]);
+                String[] s1 = (String[]) pO1;
+                String[] s2 = (String[]) pO2;
+            if (s1.length > 0 && s2.length > 0)
+                {
+                    return s1[0].compareTo(s2[0]);
+                }
             }
-        }
-        String s1 = pO1.toString();
-        String s2 = pO2.toString();
+            String s1 = pO1.toString();
+            String s2 = pO2.toString();
         //noinspection StringEquality
-        if (s1 == s2)
-        {
-            return 0;
-        }
-        if (s1 == null)
-        {
-            return -1;
-        }
-        if (s2 == null)
-        {
-            return 1;
-        }
-        return s1.compareTo(s2);
+            if (s1 == s2)
+            {
+                return 0;
+            }
+            if (s1 == null)
+            {
+                return -1;
+            }
+            if (s2 == null)
+            {
+                return 1;
+            }
+            return s1.compareTo(s2);
     };
 
     private Row[] mViewToModel;
@@ -152,9 +152,9 @@ public class NewTableSorter extends AbstractTableModel implements IndexConverter
     private JTableHeader mTableHeader;
     private MouseListener mMouseListener;
     private TableModelListener mTableModelListener;
-    private Map mColumnComparators = new HashMap();
-    private List mSortingColumns = new ArrayList();
-    private List mSortingColumnsReverse = new ArrayList();
+    private Map<Integer, Comparator> mColumnComparators;
+    private List<Directive> mSortingColumns;
+    private List<Directive> mSortingColumnsReverse;
     /**
      * if true we attempt to restore the selection after
      * the user has initiated a sort.
@@ -167,9 +167,9 @@ public class NewTableSorter extends AbstractTableModel implements IndexConverter
     {
         mMouseListener = new MouseHandler();
         mTableModelListener = new TableModelHandler();
-        mColumnComparators = new HashMap();
-        mSortingColumns = new ArrayList();
-        mSortingColumnsReverse = new ArrayList();
+        mColumnComparators = new HashMap<>();
+        mSortingColumns = new ArrayList<>();
+        mSortingColumnsReverse = new ArrayList<>();
         mAttemptRestoreSelectionAfterSort = true;
     }
 
@@ -259,9 +259,8 @@ public class NewTableSorter extends AbstractTableModel implements IndexConverter
 
     private Directive getDirective(final int pColumn)
     {
-        for (final Object mSortingColumn : mSortingColumns)
+        for (final Directive directive : mSortingColumns)
         {
-            Directive directive = (Directive) mSortingColumn;
             if (directive.mColumn == pColumn)
             {
                 return directive;
@@ -326,29 +325,29 @@ public class NewTableSorter extends AbstractTableModel implements IndexConverter
         sortingStatusChanged();
     }
 
-    public void setColumnComparator(final Class pType, final Comparator pComparator)
+    public void setColumnComparator(final int pColumn, final Comparator pComparator)
     {
         if (pComparator == null)
         {
-            mColumnComparators.remove(pType);
+            mColumnComparators.remove(pColumn);
         }
         else
         {
-            mColumnComparators.put(pType, pComparator);
+            mColumnComparators.put(pColumn, pComparator);
         }
     }
 
     protected Comparator getComparator(final int pColumn)
     {
-        Class columnType = mTableModel.getColumnClass(pColumn);
-        Comparator comparator = (Comparator) mColumnComparators.get(columnType);
+        Comparator comparator =  mColumnComparators.get(pColumn);
         if (comparator != null)
         {
             return comparator;
         }
+        Class columnType = mTableModel.getColumnClass(pColumn);
         if (Comparable.class.isAssignableFrom(columnType))
         {
-            return COMPARABLE_COMAPRATOR;
+            return COMPARABLE_COMPARATOR;
         }
         return LEXICAL_COMPARATOR;
     }
@@ -427,9 +426,8 @@ public class NewTableSorter extends AbstractTableModel implements IndexConverter
             int row1 = mModelIndex;
             int row2 = rowOther.mModelIndex;
 
-            for (final Object aMSortingColumnsReverse : mSortingColumnsReverse)
+            for (final Directive directive : mSortingColumnsReverse)
             {
-                Directive directive = (Directive) aMSortingColumnsReverse;
                 int column = directive.mColumn;
 
                 Object o1;

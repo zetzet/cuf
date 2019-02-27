@@ -142,7 +142,7 @@ public class ListTableMapper extends ListTableMapperBase
         List<Mapping> columnMapping= new ArrayList<>(pMapping.size());
         for (Mapping mapping : pMapping)
         {
-            Mapping myMapping = new Mapping(mapping);
+            Mapping myMapping= new Mapping(mapping);
             columnMapping.add(myMapping);
         }
         mColumnMapping= columnMapping;
@@ -161,25 +161,27 @@ public class ListTableMapper extends ListTableMapperBase
             setIndexConverter(sorter);
 
             // add Comparator for sorting, if necessary
-            for (Mapping mapping : pMapping)
+            for (int i = 0, n = pMapping.size(); i < n; i++)
             {
-                if (mapping.getComparatorClass() != null)
+                Mapping mapping  = pMapping.get(i);
+
+                if(mapping.getComparatorClass() != null)
                 {
                     try
                     {
                         Comparator myComparator =
-                                (Comparator) mapping
-                                        .getComparatorClass()
-                                        .getConstructor(NO_CLASSES)
-                                        .newInstance(NO_OBJECTS);
+                            (Comparator) mapping
+                                .getComparatorClass()
+                                .getConstructor(NO_CLASSES)
+                                .newInstance(NO_OBJECTS);
 
-                        sorter.setColumnComparator(mapping.getColumnClass(), myComparator);
+                        sorter.setColumnComparator(i, myComparator);
                     }
                     catch (Exception e1)
                     {
                         throw SwingXMLBuilder.createException("could not instantiate ComparatorClass "
-                                                              + mapping.getComparatorClass() + " for "
-                                                              + mapping.getColumnClass(), e1);
+                                + mapping.getComparatorClass() + " for "
+                                + mapping.getColumnClass(), e1);
                     }
                 }
             }
