@@ -221,12 +221,12 @@ public class DialogManager implements Disposable
         Map<String, Object> args= new HashMap<>();
         boolean closed= true;
 
-        // passivation is only usefull for dialogs that implement SimpleLifeCycle
+        // passivation is only useful for dialogs that implement SimpleLifeCycle
         if (dc instanceof SimpleLifeCycle)
         {
             // check if we can close at all
             SimpleLifeCycle lifeCycle= (SimpleLifeCycle)dc;
-            if (lifeCycle.canPassivate())
+            if (pEvent.isForceClose() || lifeCycle.canPassivate())
             {
                 // the result is what ever doPassivate() + dispose() will put in args
                 lifeCycle.doPassivate(args);

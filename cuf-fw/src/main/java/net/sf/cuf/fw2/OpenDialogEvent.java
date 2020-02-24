@@ -19,7 +19,7 @@ public class OpenDialogEvent extends AppEvent
 {
     /** either a String or a Dc, never null */
     private Object                  mDialog;
-    /** our argmuents, never null */
+    /** our arguments, never null */
     private Map<String, Object>     mDialogArguments;
     /** our results, never null */
     private Map<String, Object>     mDialogResults;

@@ -27,6 +27,8 @@ public class CloseDialogEvent extends AppEvent
     private Map<String, Object> mResult;
     /** true if the close should also trigger a dispose of the dialog, the default is false */
     private boolean             mDispose;
+    /** true if the close should skip asking the Dc if it can passivate, the default is false */
+    private boolean             mForceClose;
     /** true if the dialog was closed */
     private boolean             mWasClosed;
 
@@ -37,7 +39,7 @@ public class CloseDialogEvent extends AppEvent
      */
     public CloseDialogEvent(final Object pSource, final String pDialogName)
     {
-        this(pSource, (Object)pDialogName, false);
+        this(pSource, (Object)pDialogName, false, false);
     }
 
     /**
@@ -48,7 +50,20 @@ public class CloseDialogEvent extends AppEvent
      */
     public CloseDialogEvent(final Object pSource, final String pDialogName, final boolean pDispose)
     {
-        this(pSource, (Object)pDialogName, pDispose);
+        this(pSource, (Object)pDialogName, pDispose, false);
+    }
+
+    /**
+     * Creates a new close dialog.
+     * @param pSource the sender
+     * @param pDialogName the dialog name
+     * @param pDispose flag if we should also dispose the dialog
+     * @param pForceClose flag if we should skip asking the Dc if it can passivate
+     */
+    public CloseDialogEvent(final Object pSource, final String pDialogName,
+                            final boolean pDispose, final boolean pForceClose)
+    {
+        this(pSource, (Object)pDialogName, pDispose, pForceClose);
     }
 
     /**
@@ -58,7 +73,7 @@ public class CloseDialogEvent extends AppEvent
      */
     public CloseDialogEvent(final Object pSource, final Dc pDialog)
     {
-        this(pSource, (Object)pDialog, false);
+        this(pSource, pDialog, false, false);
     }
 
     /**
@@ -69,7 +84,20 @@ public class CloseDialogEvent extends AppEvent
      */
     public CloseDialogEvent(final Object pSource, final Dc pDialog, final boolean pDispose)
     {
-        this(pSource, (Object)pDialog, pDispose);
+        this(pSource, pDialog, pDispose, false);
+    }
+
+    /**
+     * Creates a new close dialog.
+     * @param pSource the sender
+     * @param pDialog the dialog object
+     * @param pDispose flag if we should also dispose the dialog
+     * @param pForceClose flag if we should skip asking the Dc if it can passivate
+     */
+    public CloseDialogEvent(final Object pSource, final Dc pDialog,
+                            final boolean pDispose, final boolean pForceClose)
+    {
+        this(pSource, (Object)pDialog, pDispose, pForceClose);
     }
 
     /**
@@ -77,16 +105,19 @@ public class CloseDialogEvent extends AppEvent
      * @param pSource the sender
      * @param pDialog the dialog string or object we should close
      * @param pDispose flag if we should also dispose the dialog
+     * @param pForceClose flag if we should skip asking the Dc if it can passivate
      */
-    private CloseDialogEvent(final Object pSource, final Object pDialog, final boolean pDispose)
+    private CloseDialogEvent(final Object pSource, final Object pDialog,
+                             final boolean pDispose, final boolean pForceClose)
     {
         super(pSource);
 
         if (pDialog==null)
             throw new IllegalArgumentException("dialog (name) must not be null");
-        mDialog   = pDialog;
-        mDispose  = pDispose;
-        mWasClosed= false;
+        mDialog    = pDialog;
+        mDispose   = pDispose;
+        mForceClose= pForceClose;
+        mWasClosed = false;
     }
 
     /**
@@ -133,6 +164,15 @@ public class CloseDialogEvent extends AppEvent
     public boolean isDispose()
     {
         return mDispose;
+    }
+
+    /**
+     * Returns if the close is forced.
+     * @return true if we should not ask the Dc if it can passivate
+     */
+    public boolean isForceClose()
+    {
+        return mForceClose;
     }
 
     /**
