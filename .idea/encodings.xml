@@ -1,13 +1,25 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project version="4">
-  <component name="Encoding" useUTFGuessing="true" native2AsciiForPropertiesFiles="false">
+  <component name="Encoding">
     <file url="file://$PROJECT_DIR$" charset="UTF-8" />
     <file url="file://$PROJECT_DIR$/cuf-csvview" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/cuf-csvview/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/cuf-csvview/src/main/resources" charset="UTF-8" />
     <file url="file://$PROJECT_DIR$/cuf-csvviewfx" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/cuf-csvviewfx/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/cuf-csvviewfx/src/main/resources" charset="UTF-8" />
     <file url="file://$PROJECT_DIR$/cuf-fw" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/cuf-fw/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/cuf-fw/src/main/resources" charset="UTF-8" />
     <file url="file://$PROJECT_DIR$/cuf-javafx" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/cuf-javafx/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/cuf-javafx/src/main/resources" charset="UTF-8" />
     <file url="file://$PROJECT_DIR$/cuf-swing" charset="UTF-8" />
     <file url="file://$PROJECT_DIR$/cuf-swing-examples" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/cuf-swing-examples/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/cuf-swing-examples/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/cuf-swing/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/cuf-swing/src/main/resources" charset="UTF-8" />
     <file url="file://$PROJECT_DIR$/cuf-swing/src/main/resources/xml2swing-1.0.dtd" charset="ISO-8859-1" />
     <file url="file://$PROJECT_DIR$/cuf-swing/src/main/resources/xml2swing-1.1.dtd" charset="ISO-8859-1" />
     <file url="file://$PROJECT_DIR$/cuf-swing/src/main/resources/xml2swing-1.2.dtd" charset="ISO-8859-1" />
