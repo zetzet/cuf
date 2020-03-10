@@ -228,8 +228,10 @@ public class DialogManager implements Disposable
             SimpleLifeCycle lifeCycle= (SimpleLifeCycle)dc;
             if (pEvent.isForceClose() || lifeCycle.canPassivate())
             {
+                args.put(SimpleLifeCycle.FORCE_CLOSE_KEY, true);
                 // the result is what ever doPassivate() + dispose() will put in args
                 lifeCycle.doPassivate(args);
+                args.remove(SimpleLifeCycle.FORCE_CLOSE_KEY);
                 if (pEvent.isDispose() && (dc instanceof Disposable))
                 {
                     //noinspection CastConflictsWithInstanceof
