@@ -446,6 +446,11 @@ public class NewTableSorter extends AbstractTableModel implements IndexConverter
                     {
                         o1 = ((ListTableMapper) mTableModel).getValueForSortingAt(row1, column);
                     }
+                    else if ((mTableModel instanceof MultiSelectionTableModelAdapter) &&
+                        ((MultiSelectionTableModelAdapter) mTableModel).isColumnSortable(column))
+                    {
+                        o1 = ((MultiSelectionTableModelAdapter) mTableModel).getValueForSortingAt(row1, column);
+                    }
                     else
                     {
                         o1 = mTableModel.getValueAt(row1, column);

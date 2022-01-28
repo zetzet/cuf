@@ -19,6 +19,7 @@ import javax.swing.event.TableModelEvent;
 import javax.swing.event.TableModelListener;
 import javax.swing.table.TableModel;
 
+import net.sf.cuf.model.AspectAdapter;
 import net.sf.cuf.model.DelegateAccess;
 import net.sf.cuf.model.MultiSelectionInList;
 import net.sf.cuf.model.ui.ListTableMapper.Mapping;
@@ -54,7 +55,7 @@ public class MultiSelectionTableModelAdapter implements TableModel, ListSelectio
     /** our JTable, never null */
     private   JTable               mTable;
     /** value model holding the list, never null */
-    protected MultiSelectionInList mMultiSelectionInList;
+    protected MultiSelectionInList<?> mMultiSelectionInList;
     /** helper for the TableModel callback handling */
     private   EventListenerList    mListenerList;
     /** marker if we are inside a selection change, we then ignore selection
@@ -66,7 +67,7 @@ public class MultiSelectionTableModelAdapter implements TableModel, ListSelectio
       * or each column, never null */
     private List<Mapping>          mColumnMapping;
     /** our table filter plugin */
-    private TableFilterPlugin mTableFilterPlugin;
+    private TableFilterPlugin      mTableFilterPlugin;
 
     /** the shared identity converter */
     private static final IndexConverter IDENTITY_CONVERTER= new IdentityIndexConverter();
@@ -85,7 +86,7 @@ public class MultiSelectionTableModelAdapter implements TableModel, ListSelectio
      * @param pSortable true if table is sortable
      * @throws IllegalArgumentException if a parameter is bogus
      */
-    public MultiSelectionTableModelAdapter(final JTable pTable, final MultiSelectionInList pValueModel, final List<Mapping> pMapping, final boolean pSortable)
+    public MultiSelectionTableModelAdapter(final JTable pTable, final MultiSelectionInList<?> pValueModel, final List<Mapping> pMapping, final boolean pSortable)
     {
        this(pTable, pValueModel, pMapping, pSortable, -1);
     }
@@ -101,8 +102,11 @@ public class MultiSelectionTableModelAdapter implements TableModel, ListSelectio
      * @param pColumnForInitialSorting -1 or the column index for initial sorting
      * @throws IllegalArgumentException if a parameter is bogus
      */
-    public MultiSelectionTableModelAdapter(final JTable pTable, final MultiSelectionInList pValueModel, final List<Mapping> pMapping,
-                           final boolean pSortable, final int pColumnForInitialSorting)
+    public MultiSelectionTableModelAdapter(final JTable pTable,
+                                           final MultiSelectionInList<?> pValueModel,
+                                           final List<Mapping> pMapping,
+                                           final boolean pSortable,
+                                           final int pColumnForInitialSorting)
     {
         this(pTable, pValueModel, pMapping, pSortable, pColumnForInitialSorting, null);
     }
@@ -119,8 +123,12 @@ public class MultiSelectionTableModelAdapter implements TableModel, ListSelectio
      * @param pTableFilterPlugin our table filter plugin, may be null
      * @throws IllegalArgumentException if a parameter is bogus
      */
-    public MultiSelectionTableModelAdapter(final JTable pTable, final MultiSelectionInList pValueModel, final List<Mapping> pMapping,
-                                           final boolean pSortable, final int pColumnForInitialSorting, final TableFilterPlugin pTableFilterPlugin)
+    public MultiSelectionTableModelAdapter(final JTable pTable,
+                                           final MultiSelectionInList<?> pValueModel,
+                                           final List<Mapping> pMapping,
+                                           final boolean pSortable,
+                                           final int pColumnForInitialSorting,
+                                           final TableFilterPlugin pTableFilterPlugin)
     {
         mTableFilterPlugin= pTableFilterPlugin;
         mColumnMapping= Collections.emptyList();
@@ -150,7 +158,7 @@ public class MultiSelectionTableModelAdapter implements TableModel, ListSelectio
      *                    and gets updated by the table (selection only)
      * @throws IllegalArgumentException if a parameter is bogus
      */
-    protected void init(final JTable pTable, final MultiSelectionInList pValueModel)
+    protected void init(final JTable pTable, final MultiSelectionInList<?> pValueModel)
     {
         if (pTable==null)
         {
@@ -318,14 +326,14 @@ public class MultiSelectionTableModelAdapter implements TableModel, ListSelectio
     {
         Mapping        mapping   = mColumnMapping.get(pColumnIndex);
         DelegateAccess valueModel= mapping.getValueModel();
-        List           list      = (List)mMultiSelectionInList.getValue();
+        List<?>        list      = mMultiSelectionInList.getValue();
         Object         value     = list.get(pRowIndex);
         return valueModel.getValue(value);
     }
 
     public Object getRawValueAt(final int pRowIndex, final int pColumnIndex)
     {
-        List   list = (List)mMultiSelectionInList.getValue();
+        List<?>  list = mMultiSelectionInList.getValue();
         return list.get(pRowIndex);
     }
 
@@ -333,7 +341,7 @@ public class MultiSelectionTableModelAdapter implements TableModel, ListSelectio
     {
         Mapping        mapping             = mColumnMapping.get(pColumnIndex);
         DelegateAccess valueModelForSorting= mapping.getValueModelForSorting();
-        List           list                = (List)mMultiSelectionInList.getValue();
+        List<?>        list                = mMultiSelectionInList.getValue();
         Object         value               = list.get(pRowIndex);
         return valueModelForSorting.getValue(value);
     }
@@ -428,7 +436,7 @@ public class MultiSelectionTableModelAdapter implements TableModel, ListSelectio
         // DefaultListSelectionModel it is nearly impossible
         // to keep anchor and lead index the same. 
         // Right now we don't even try.
-        Set selectedIndexes = (Set) mMultiSelectionInList.getSelectedIndexSetValueModel().getValue();
+        Set<?> selectedIndexes = mMultiSelectionInList.getSelectedIndexSetValueModel().getValue();
         ListSelectionModel selectionModel = mTable.getSelectionModel();
         selectionModel.clearSelection();
         for (final Object selectedIndexe : selectedIndexes)
@@ -491,18 +499,39 @@ public class MultiSelectionTableModelAdapter implements TableModel, ListSelectio
 
     public int getRowCount()
     {
-        List list= (List) mMultiSelectionInList.getValue();
+        List<?> list= mMultiSelectionInList.getValue();
         return list==null ? 0 : list.size();
     }
 
+    /**
+     * Checks if the cell is editable
+     * @param pRowIndex the row index
+     * @param pColumnIndex the column index
+     * @return the value
+     */
+    @Override
     public boolean isCellEditable(final int pRowIndex, final int pColumnIndex)
     {
-        return false;
+        final ListTableMapper.Mapping columnMapping= mColumnMapping.get(pColumnIndex);
+        return columnMapping.isEditable();
     }
 
+    /**
+     * Sets value to the cell
+     * @param pValue the value
+     * @param pRowIndex the row index
+     * @param pColumnIndex the column index
+     */
+    @Override
     public void setValueAt(final Object pValue, final int pRowIndex, final int pColumnIndex)
     {
-        throw new UnsupportedOperationException("this is a read-only table model");
+        final List<?>    list                       = mMultiSelectionInList.getValue();
+        final Object  listEntry                     = list.get(pRowIndex);
+        final ListTableMapper.Mapping columnMapping = mColumnMapping.get(pColumnIndex);
+        // cast will work, columnMapping.isEditable() will otherwise return false
+        ((AspectAdapter)columnMapping.getValueModel()).getAccessAdapter().setValue(listEntry, pValue);
+        // and now notify the list of the change
+        mMultiSelectionInList.signalExternalUpdate();
     }
 
     public void addTableModelListener(final TableModelListener pTableModelListener)
