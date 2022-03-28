@@ -1,5 +1,6 @@
 package net.sf.cuf.model.ui;
 
+import net.sf.cuf.model.RowColumnChangeEvent;
 import net.sf.cuf.model.SelectionInList;
 
 import javax.swing.table.TableModel;
@@ -107,7 +108,7 @@ public abstract class ListTableMapperBase<T> implements TableModel, ListSelectio
         mInSelectionChange= true;
         try
         {
-            TableModelEvent e= new TableModelEvent(this);
+            TableModelEvent e = createTableModelEvent(pEvent);
             fireTableChanged(e);
             setTableSelection(modelIndex);
         }
@@ -115,6 +116,43 @@ public abstract class ListTableMapperBase<T> implements TableModel, ListSelectio
         {
             mInSelectionChange= false;
         }
+    }
+
+    /**
+     * Create a event for updating the table, takes extra info from a RowColumnChangeEvent
+     * (like row and column) into account.
+     * @param pEvent the change event that triggered us
+     * @return a matching TableModelEvent
+     */
+    private TableModelEvent createTableModelEvent(ChangeEvent pEvent)
+    {
+        TableModelEvent e;
+        if (pEvent instanceof RowColumnChangeEvent)
+        {
+            RowColumnChangeEvent event= (RowColumnChangeEvent) pEvent;
+            if (event.hasRowInfo())
+            {
+                int viewRowIndex = mIndexConverter.convert2ViewIndex(event.getRow());
+                if (event.hasColumnInfo())
+                {
+                    e= new TableModelEvent(this, viewRowIndex);
+                }
+                else
+                {
+                    e= new TableModelEvent(this, viewRowIndex, viewRowIndex, event.getColumn());
+
+                }
+            }
+            else
+            {
+                e= new TableModelEvent(this);
+            }
+        }
+        else
+        {
+            e= new TableModelEvent(this);
+        }
+        return e;
     }
 
     /**
@@ -188,7 +226,7 @@ public abstract class ListTableMapperBase<T> implements TableModel, ListSelectio
             {
                 return;
             }
-            Integer modelIndex;
+            int modelIndex;
             if (viewIndex < 0)
             {
                 modelIndex= SelectionInList.NO_SELECTION;

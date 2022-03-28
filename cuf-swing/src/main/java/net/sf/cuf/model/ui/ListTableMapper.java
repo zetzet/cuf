@@ -2,6 +2,7 @@ package net.sf.cuf.model.ui;
 
 import net.sf.cuf.model.AspectAdapter;
 import net.sf.cuf.model.DelegateAccess;
+import net.sf.cuf.model.RowColumnChangeEvent;
 import net.sf.cuf.model.SelectionInList;
 import net.sf.cuf.model.ValueHolder;
 import net.sf.cuf.ui.builder.SwingXMLBuilder;
@@ -9,12 +10,15 @@ import net.sf.cuf.ui.table.TableFilterPlugin;
 
 import javax.swing.JTable;
 import javax.swing.JTextField;
+import javax.swing.event.ChangeEvent;
 import javax.swing.event.TableModelEvent;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Comparator;
 import java.util.Date;
 import java.util.List;
+
+import static net.sf.cuf.model.RowColumnChangeEvent.UNKNOWN_ROW_OR_COLUMN;
 
 /**
  * This class maps the content of List of a SelectionInList ValueModel to a
@@ -298,8 +302,10 @@ public class ListTableMapper extends ListTableMapperBase
         final ListTableMapper.Mapping columnMapping = mColumnMapping.get(pColumnIndex);
         // cast will work, columnMapping.isEditable() will otherwise return false
         ((AspectAdapter)columnMapping.getValueModel()).getAccessAdapter().setValue(listEntry, pValue);
-        // and now notify the list of the change
-        mSelectionInList.signalExternalUpdate();
+        // and now notify the list of the change, but as we can't convert columns we don't provide it
+        mSelectionInList.signalExternalUpdate(new RowColumnChangeEvent(this,
+                                                                       pRowIndex,
+                                                                       UNKNOWN_ROW_OR_COLUMN));
     }
 
     /******************************************************************/

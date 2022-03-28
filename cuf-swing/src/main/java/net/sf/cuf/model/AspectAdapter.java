@@ -424,6 +424,7 @@ public class AspectAdapter<T, S> extends AbstractValueModel<T>
      * If we have a trigger, we notify it, and assume that it will notify us,
      * otherwise we notify our children directly.
      */
+    @Override
     public void signalExternalUpdate()
     {
         if (mTrigger instanceof ExternalUpdate)
@@ -434,6 +435,26 @@ public class AspectAdapter<T, S> extends AbstractValueModel<T>
         {
             super.signalExternalUpdate();
         }
+    }
+
+    /**
+     * Signal this object that portions of its data changed.
+     * If we have a trigger, we notify it, and assume that it will notify us,
+     * otherwise we notify our children directly.
+     * @param pChangeEvent the specific change information
+     */
+    @Override
+    public void signalExternalUpdate(ChangeEvent pChangeEvent)
+    {
+        if (mTrigger instanceof ExternalUpdate)
+        {
+            ((ExternalUpdate)mTrigger).signalExternalUpdate(pChangeEvent);
+        }
+        else
+        {
+            super.signalExternalUpdate(pChangeEvent);
+        }
+
     }
 
     /**

@@ -47,21 +47,19 @@ public class AbstractValueModelTest extends TestCase
         }
         CallbackTarget callbackTarget = new CallbackTarget();
         avm.onChangeSend(callbackTarget, "stateChanged");
-        assertFalse(
-                "Initial value of callbackTarget.wasCalledChange() must be false",
-                callbackTarget.isStateChangedCalled());
-        assertNull(
-                "Initial value of callbackTarget.getChangeEvent() must be null",
-                callbackTarget.getStateChangedEvent());
+        assertFalse("Initial value of callbackTarget.wasCalledChange() must be false", callbackTarget.isStateChangedCalled());
+        assertNull("Initial value of callbackTarget.getChangeEvent() must be null", callbackTarget.getStateChangedEvent());
         avm.fireStateChanged();
         assertTrue("While fireStateChange the callback method must be called.", callbackTarget.isStateChangedCalled());
-        assertTrue(
-                "While fireStateChange the callback method must be called with a ChangeEvent",
-                callbackTarget.getStateChangedEvent() instanceof ChangeEvent);
-        assertSame(
-                "While fireStateChange the callback method must be called with a ChangeEvent that refers to the model",
-                avm,
-                callbackTarget.getStateChangedEvent().getSource());
+        assertNotNull("While fireStateChange the callback method must be called with a ChangeEvent", callbackTarget.getStateChangedEvent());
+        assertSame("While fireStateChange the callback method must be called with a ChangeEvent that refers to the model",
+                   avm,
+                   callbackTarget.getStateChangedEvent().getSource());
+        callbackTarget.reset();
+        RowColumnChangeEvent changeEvent= new RowColumnChangeEvent(this);
+        avm.fireStateChanged(changeEvent);
+        assertTrue("While fireStateChange the callback method must be called.", callbackTarget.isStateChangedCalled());
+        assertSame("If we provide fireStateChange with an event, we want exactly that event", changeEvent, callbackTarget.getStateChangedEvent());
         callbackTarget.reset();
         avm.retractInterestsFor(callbackTarget);
         assertFalse(
@@ -117,9 +115,7 @@ public class AbstractValueModelTest extends TestCase
                 callbackTarget.getStateChangedEvent());
         avm.fireStateChanged();
         assertTrue("While fireStateChange the callback method must be called.", callbackTarget.isStateChangedCalled());
-        assertTrue(
-                "While fireStateChange the callback method must be called with a ChangeEvent",
-                callbackTarget.getStateChangedEvent() instanceof ChangeEvent);
+        assertNotNull("While fireStateChange the callback method must be called with a ChangeEvent", callbackTarget.getStateChangedEvent());
         assertSame(
                 "While fireStateChange the callback method must be called with a ChangeEvent that refers to the model",
                 avm,
@@ -229,20 +225,23 @@ public class AbstractValueModelTest extends TestCase
      */
     public void testSignalExternalUpdate()
     {
-        final AVMTestImpl avm = new AVMTestImpl();
-        avm.addChangeListener(new ChangeListener()
-        {
-            /**
-             * @see javax.swing.event.ChangeListener#stateChanged(javax.swing.event.ChangeEvent)
-             */
-            public void stateChanged(final ChangeEvent e)
-            {
-                assertSame("Event must come from the avm", avm, e.getSource());
-                assertFalse("avm must not be in setValue", avm.isInSetValue());
-                assertTrue("avm must be in forced mode", avm.isSetForced());
-            }
+        final AVMTestImpl avm1 = new AVMTestImpl();
+        avm1.addChangeListener(e -> {
+            assertSame("Event must come from the avm", avm1, e.getSource());
+            assertFalse("avm must not be in setValue", avm1.isInSetValue());
+            assertTrue("avm must be in forced mode", avm1.isSetForced());
         });
-        avm.signalExternalUpdate();
+        avm1.signalExternalUpdate();
+
+        final AVMTestImpl avm2 = new AVMTestImpl();
+        ChangeEvent myEvent= new ChangeEvent(this);
+        avm2.addChangeListener(e -> {
+            assertSame("Event must be ours", myEvent, e);
+            assertSame("Event must come from us", this, e.getSource());
+            assertFalse("avm must not be in setValue", avm2.isInSetValue());
+            assertTrue("avm must be in forced mode", avm2.isSetForced());
+        });
+        avm2.signalExternalUpdate(myEvent);
     }
 
     /**
@@ -386,7 +385,7 @@ public class AbstractValueModelTest extends TestCase
         }
         avm.mValue = null;
         int avmInt= avm.intValue();
-        assertTrue("intValue() must return 0 for value null", avmInt==0);
+        assertEquals("intValue() must return 0 for value null", 0, avmInt);
     }
 
     /**
@@ -451,7 +450,7 @@ public class AbstractValueModelTest extends TestCase
         }
         avm.mValue = null;
         long avmLong= avm.longValue();
-        assertTrue("longValue() must return 0 for value null", avmLong==0);
+        assertEquals("longValue() must return 0 for value null", 0, avmLong);
     }
 
     /**
@@ -506,7 +505,7 @@ public class AbstractValueModelTest extends TestCase
         assertEquals("floatValue() must return 17.75 for value '17.75'", 17.75, avm.floatValue(), 0);
         avm.mValue = String.valueOf(-5.15e-17);
         assertEquals(
-                "floatValue() must return " + String.valueOf(-5.15e-17) + " for value '" + avm.mValue + '\'',
+                "floatValue() must return " + -5.15e-17 + " for value '" + avm.mValue + '\'',
                 Float.parseFloat((String) avm.mValue),
                 avm.floatValue(),
                 0);
@@ -577,7 +576,7 @@ public class AbstractValueModelTest extends TestCase
         assertEquals("doubleValue() must return 17.75 for value '17.75'", 17.75, avm.doubleValue(), 0);
         avm.mValue = String.valueOf(-5.15e-17);
         assertEquals(
-                "doubleValue() must return " + String.valueOf(-5.15e-17) + " for value '" + avm.mValue + '\'',
+                "doubleValue() must return " + -5.15e-17 + " for value '" + avm.mValue + '\'',
                 Double.parseDouble((String) avm.mValue),
                 avm.doubleValue(),
                 0);

@@ -34,6 +34,7 @@ import java.util.Arrays;
  * special handling.
  * @param <T> the type of the value we contain
  */
+@SuppressWarnings("unchecked")
 public abstract class AbstractValueModel<T> implements ValueModel<T>, ExternalUpdate
 {
     /** our "Java style" listeners */
@@ -364,7 +365,20 @@ public abstract class AbstractValueModel<T> implements ValueModel<T>, ExternalUp
      * Signal this object that portions of its data changed. If the ValueModel
      * is currently firing a ChangeEvent to its listeners, the call is ignored.
      */
+    @Override
     public void signalExternalUpdate()
+    {
+        signalExternalUpdate(null);
+    }
+
+    /**
+     * Signal this object that portions of its data changed. If the ValueModel
+     * is currently firing a ChangeEvent to its listeners, the call is ignored.
+     * @param pChangeEvent a specific change event, if not null it will be used instead of
+     *                     our shared generic change event
+     */
+    @Override
+    public void signalExternalUpdate(ChangeEvent pChangeEvent)
     {
         checkDisposed();
         if (isInSetValue())
@@ -374,7 +388,7 @@ public abstract class AbstractValueModel<T> implements ValueModel<T>, ExternalUp
         setInSetValue(false, true);
         try
         {
-            fireStateChanged();
+            fireStateChanged(pChangeEvent);
         }
         finally
         {
@@ -387,6 +401,14 @@ public abstract class AbstractValueModel<T> implements ValueModel<T>, ExternalUp
      */
     protected void fireStateChanged()
     {
+        fireStateChanged(null);
+    }
+
+    /**
+     * Helper method for our subclasses to fire ChangeEvents.
+     */
+    protected void fireStateChanged(ChangeEvent pChangeEvent)
+    {
         // copy the listener array references to local variables, so when a listener
         // array changes during callback, we still iterate over the old array
         ChangeListener[] jListeners= mJListeners;
@@ -396,26 +418,44 @@ public abstract class AbstractValueModel<T> implements ValueModel<T>, ExternalUp
         // notify Java style listeners last to first
         for (int i = jListeners.length-1; i>=0; i--)
         {
-            // lazy initialisation
-            if (mChangeEvent==null)
+            ChangeEvent changeEvent;
+            if (pChangeEvent==null)
             {
-                mChangeEvent= new ChangeEvent(this);
+                // lazy initialisation
+                if (mChangeEvent==null)
+                {
+                    mChangeEvent= new ChangeEvent(this);
+                }
+                changeEvent= mChangeEvent;
+            }
+            else
+            {
+                changeEvent= pChangeEvent;
             }
             ChangeListener jListener = jListeners[i];
-            jListener.stateChanged(mChangeEvent);
+            jListener.stateChanged(changeEvent);
         }
 
         // notify Smalltalk style listeners last to first
         for (int i = sListeners.length-1; i>=0; i--)
         {
-            // lazy initialisation
-            if (mChangeEvent==null)
+            Object[] changeArgs;
+            if (pChangeEvent==null)
             {
-                mChangeEvent= new ChangeEvent(this);
+                // lazy initialisation
+                if (mChangeEvent==null)
+                {
+                    mChangeEvent= new ChangeEvent(this);
+                }
+                if (mChangeArgs==null)
+                {
+                    mChangeArgs= new Object[]{mChangeEvent};
+                }
+                changeArgs= mChangeArgs;
             }
-            if (mChangeArgs==null)
+            else
             {
-                mChangeArgs= new Object[]{mChangeEvent};
+               changeArgs= new Object[]{pChangeEvent};
             }
             Object sListener = sListeners[i];
             Method sMethod   = sMethods  [i];
@@ -423,7 +463,7 @@ public abstract class AbstractValueModel<T> implements ValueModel<T>, ExternalUp
             try
             {
                 // doit: call the method with property change event
-                sMethod.invoke(sListener, mChangeArgs);
+                sMethod.invoke(sListener, changeArgs);
             }
             catch (IllegalAccessException iae)
             {
@@ -503,7 +543,7 @@ public abstract class AbstractValueModel<T> implements ValueModel<T>, ExternalUp
         }
         else
         {
-            back= Boolean.valueOf(value.toString());
+            back= Boolean.parseBoolean(value.toString());
         }
         return back;
     }
@@ -587,7 +627,7 @@ public abstract class AbstractValueModel<T> implements ValueModel<T>, ExternalUp
         }
         else
         {
-            back= Float.valueOf(value.toString());
+            back= Float.parseFloat(value.toString());
         }
         return back;
     }
@@ -615,7 +655,7 @@ public abstract class AbstractValueModel<T> implements ValueModel<T>, ExternalUp
         }
         else
         {
-            back= Double.valueOf(value.toString());
+            back= Double.parseDouble(value.toString());
         }
         return back;
     }
