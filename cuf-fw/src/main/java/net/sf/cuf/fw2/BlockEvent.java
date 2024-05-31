@@ -10,10 +10,27 @@ public class BlockEvent extends AppEvent
 {
     /** true if the event is sent to block the GUI, false if the GUI should
       * be unblocked */
-    private boolean mBlock;
+    private final boolean mBlock;
 
     /** time we estimate the block will take, -1 if we don't know */
-    private long    mEstimatedBlockDuration;
+    private final long    mEstimatedBlockDuration;
+
+    private final boolean mReFocus;
+
+    public static BlockEvent createBlockEvent(final Object pSource)
+    {
+        return new BlockEvent(pSource, true);
+    }
+
+    public static BlockEvent createUnBlockEvent(final Object pSource)
+    {
+        return new BlockEvent(pSource, false);
+    }
+
+    public static BlockEvent createNoRefocusUnBlockEvent(final Object pSource)
+    {
+        return new BlockEvent(pSource, false, -1, false);
+    }
 
     /**
      * Create a non-consumed event to block or unblock the GUI.
@@ -22,9 +39,7 @@ public class BlockEvent extends AppEvent
      */
     public BlockEvent(final Object pSource, final boolean pBlock)
     {
-        super(pSource);
-        mBlock                 = pBlock;
-        mEstimatedBlockDuration= -1;
+        this(pSource, pBlock, -1, true);
     }
 
     /**
@@ -34,15 +49,26 @@ public class BlockEvent extends AppEvent
      */
     public BlockEvent(final Object pSource, final long pEstimatedBlockDuration)
     {
-        super(pSource);
+        this(pSource, true, pEstimatedBlockDuration, true);
+    }
 
+    /**
+     * Common constructor code
+     * @param pSource null or event source
+     * @param pBlock flag if we should block (true) or unblock (false)
+     * @param pEstimatedBlockDuration -1 or the estimated duration of the block
+     * @param pReFocus flag if we should re-focus on unblock or not, ignored if pBlock is true
+     */
+    public BlockEvent(final Object pSource, final boolean pBlock, final long pEstimatedBlockDuration, final boolean pReFocus)
+    {
+        super(pSource);
         if (pEstimatedBlockDuration<0 && pEstimatedBlockDuration!=-1)
         {
-            throw new IllegalArgumentException("block duration must be -1 or >=0");
+            throw new IllegalArgumentException("block duration must be -1 or >=0 and not "+pEstimatedBlockDuration);
         }
-
-        mBlock                 = true;
+        mBlock                 = pBlock;
         mEstimatedBlockDuration= pEstimatedBlockDuration;
+        mReFocus               = pReFocus;
     }
 
     /**
@@ -62,5 +88,13 @@ public class BlockEvent extends AppEvent
     public long getEstimatedBlockDuration()
     {
         return mEstimatedBlockDuration;
+    }
+
+    /**
+     * @return true if we should refocus on unblocking
+     */
+    public boolean isReFocus()
+    {
+        return mReFocus;
     }
 }

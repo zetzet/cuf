@@ -346,7 +346,7 @@ public abstract class AbstractSwingAppPc implements AppPc
         {
             mGlassPane.setCursor(Cursor.getDefaultCursor());
             mGlassPane.setVisible(false);
-            if (mLastFocusOwner != null)
+            if (mLastFocusOwner != null && pEvent.isReFocus())
             {
                 if (mLastFocusOwner instanceof JComponent)
                 {
