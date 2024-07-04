@@ -3,11 +3,6 @@
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0
                              http://maven.apache.org/maven-v4_0_0.xsd">
     <modelVersion>4.0.0</modelVersion>
-    <parent>
-        <groupId>org.sonatype.oss</groupId>
-        <artifactId>oss-parent</artifactId>
-        <version>7</version>
-    </parent>
     <groupId>net.sf.cuf</groupId>
     <artifactId>cuf-parent</artifactId>
     <packaging>pom</packaging>
@@ -15,6 +10,7 @@
     <name>CUF2 Parent Project</name>
     <description>The parent for all CUF2 modules</description>
     <url>http://cuf.sourceforge.net</url>
+    <inceptionYear>2013</inceptionYear>
     <licenses>
         <license>
             <name>The Apache Software License, Version 2.0</name>

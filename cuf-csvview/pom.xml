@@ -18,6 +18,7 @@
             <plugin>
                 <groupId>org.codehaus.mojo</groupId>
                 <artifactId>build-helper-maven-plugin</artifactId>
+                <version>3.6.0</version>
                 <executions>
                   <execution>
                     <id>parse-version</id>
@@ -37,7 +38,7 @@
                         </goals>
                         <phase>generate-sources</phase>
                         <configuration>
-                            <tasks>
+                            <target>
                                 <property name="src.dir"        value="${project.build.sourceDirectory}" />
                                 <property name="buildversion"   value="${project.version}" />
                                 <property name="buildtime"      value="${maven.build.timestamp}" />
@@ -61,7 +62,7 @@ public class Version
     }
 }
 </echo>
-                            </tasks>
+                            </target>
                         </configuration>
                     </execution>
                 </executions>
@@ -92,6 +93,7 @@ public class Version
             <plugin>
                 <groupId>com.akathist.maven.plugins.launch4j</groupId>
                 <artifactId>launch4j-maven-plugin</artifactId>
+                <version>2.5.1</version>
                 <executions>
                     <execution>
                         <id>make-exe</id>
@@ -116,12 +118,10 @@ public class Version
                             <icon>src/main/resources/icons\CsvView.ico</icon>
                             <jre>
                                 <path/>
-                                <bundledJre64Bit>false</bundledJre64Bit>
-                                <bundledJreAsFallback>false</bundledJreAsFallback>
+                                <requires64Bit>false</requires64Bit>
                                 <minVersion>1.7.0</minVersion>
                                 <maxVersion/>
-                                <jdkPreference>preferJre</jdkPreference>
-                                <runtimeBits>64/32</runtimeBits>
+                                <requiresJdk>preferJre</requiresJdk>
                             </jre>
                             <versionInfo>
                                 <fileVersion>${parsedVersion.majorVersion}.${parsedVersion.minorVersion}.${parsedVersion.incrementalVersion}.0</fileVersion>
