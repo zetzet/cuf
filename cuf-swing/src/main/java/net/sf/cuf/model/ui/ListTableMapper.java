@@ -10,8 +10,8 @@ import net.sf.cuf.ui.table.TableFilterPlugin;
 
 import javax.swing.JTable;
 import javax.swing.JTextField;
-import javax.swing.event.ChangeEvent;
 import javax.swing.event.TableModelEvent;
+import javax.swing.table.TableModel;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Comparator;
@@ -155,12 +155,11 @@ public class ListTableMapper extends ListTableMapperBase
         TableModelEvent e= new TableModelEvent(this, TableModelEvent.HEADER_ROW);
         fireTableChanged(e);
 
-        // make table sortable with a NewTabelSorter-TableModel
+        // make table sortable with a CufTableRowSorter
         if (pSortable)
         {
-            NewTableSorter sorter = new NewTableSorter(pTable.getModel());
-            sorter.setTableHeader(pTable.getTableHeader());
-            pTable.setModel(sorter);
+            CufTableRowSorter<TableModel> sorter = new CufTableRowSorter<>(pTable.getModel());
+            pTable.setRowSorter(sorter);
 
             setIndexConverter(sorter);
 
@@ -191,7 +190,7 @@ public class ListTableMapper extends ListTableMapperBase
             }
 
             // force initial sorting
-            if(pColumnForInitialSorting >= 0 && pColumnForInitialSorting < sorter.getColumnCount())
+            if (pColumnForInitialSorting >= 0 && pColumnForInitialSorting < pTable.getModel().getColumnCount())
             {
                 sorter.forceInitialSorting(pColumnForInitialSorting);
             }

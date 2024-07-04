@@ -406,6 +406,7 @@ public abstract class AbstractValueModel<T> implements ValueModel<T>, ExternalUp
 
     /**
      * Helper method for our subclasses to fire ChangeEvents.
+     * @param pChangeEvent event
      */
     protected void fireStateChanged(ChangeEvent pChangeEvent)
     {

@@ -10,6 +10,7 @@ import java.util.Map;
 
 import javax.swing.JTable;
 import javax.swing.event.TableModelEvent;
+import javax.swing.table.TableModel;
 
 import net.sf.cuf.model.SelectionInList;
 import net.sf.cuf.ui.table.TableFilterPlugin;
@@ -168,12 +169,11 @@ public class TableSelectionModel extends ListTableMapperBase
             throw new IllegalArgumentException("mapping must not be null");
         }
 
-        // make table sortable with a NewTabelSorter-TableModel
+        // make table sortable with a CufTableRowSorter
         if (pSortable)
         {
-            NewTableSorter sorter = new NewTableSorter(pTable.getModel());
-            sorter.setTableHeader(pTable.getTableHeader());
-            pTable.setModel(sorter);
+            CufTableRowSorter<TableModel> sorter = new CufTableRowSorter<>(pTable.getModel());
+            pTable.setRowSorter(sorter);
 
             setIndexConverter(sorter);
         }

@@ -210,13 +210,11 @@ public class MultiSelectionTableModelAdapter implements TableModel, ListSelectio
         TableModelEvent e= new TableModelEvent(this, TableModelEvent.HEADER_ROW);
         fireTableChanged(e);
 
-        // make table sortable with a NewTabelSorter-TableModel
+        // make table sortable with a CufTableRowSorter
         if (pSortable)
         {
-            NewTableSorter sorter = new NewTableSorter(pTable.getModel());
-            sorter.setTableHeader(pTable.getTableHeader());
-            sorter.setAttemptRestoreSelectionAfterSort(mTableFilterPlugin == null);
-            pTable.setModel(sorter);
+            CufTableRowSorter<TableModel> sorter = new CufTableRowSorter<>(pTable.getModel());
+            pTable.setRowSorter(sorter);
 
             setIndexConverter(sorter);
 
@@ -247,7 +245,7 @@ public class MultiSelectionTableModelAdapter implements TableModel, ListSelectio
             }
 
             // force initial sorting
-            if(pColumnForInitialSorting >= 0 && pColumnForInitialSorting < sorter.getColumnCount())
+            if (pColumnForInitialSorting >= 0 && pColumnForInitialSorting < pTable.getModel().getColumnCount())
             {
                 sorter.forceInitialSorting(pColumnForInitialSorting);
             }
@@ -481,8 +479,7 @@ public class MultiSelectionTableModelAdapter implements TableModel, ListSelectio
             for (int selectedViewRow : selectedViewRows)
             {
                 int tableModelIndex = mTable.convertRowIndexToModel(selectedViewRow);
-                int modelIndex = mIndexConverter.convert2ModelIndex(tableModelIndex);
-                selectionIndexSet.add(modelIndex);
+                selectionIndexSet.add(tableModelIndex);
             }
             // now update in one call
             mMultiSelectionInList.setSelectedIndexes(selectionIndexSet);

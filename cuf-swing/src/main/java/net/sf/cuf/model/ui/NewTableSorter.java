@@ -81,6 +81,8 @@ import java.util.Map;
  * by <CODE>setRestoreSelectionAfterSort(false)</CODE>.
  * </P>
  *
+ * DEPRECATED: use {@link CufTableRowSorter} instead
+ *
  * @author Philip Milne
  * @author Brendon McLean
  * @author Dan van Enckevort
@@ -93,6 +95,7 @@ import java.util.Map;
  *          Modified by Marco Berroth, 22.11.2011, msg-systems.
  */
 
+@Deprecated
 public class NewTableSorter extends AbstractTableModel implements IndexConverter
 {
     /**
