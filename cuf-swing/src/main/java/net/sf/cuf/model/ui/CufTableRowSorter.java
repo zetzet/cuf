@@ -332,7 +332,12 @@ public class CufTableRowSorter<M extends TableModel> extends TableRowSorter<M> i
 
     /**
      * Adapted standard {@link TableRowSorter#getComparator} method in order to handle
-     * comparison of arrays.
+     * comparison of arrays, as well as supporting a default Collator.
+     * <p>
+     * The default comparator is a Collator, which is meant for String class.
+     * Because there could be a mismatch - xml table definition will say a column is a String,
+     * but in model (ValueModel) it is something else (e.g. Long) - then brute force casting from Collator won't work.
+     * That's why we need to get rid of Collator and use more generic comparator based on Comparable interface.
      *
      * @param pColumn the column to fetch the <code>Comparator</code> for, in
      *        terms of the underlying model
@@ -343,22 +348,21 @@ public class CufTableRowSorter<M extends TableModel> extends TableRowSorter<M> i
     {
         Comparator<?> comparator = super.getComparator(pColumn);
 
-        // we still need to check if Collator comes for String class, or as default one. In case of default one, this might cause troubles
+        // if comparator was set, and it's not default Collator - return it
         if (comparator != null && !(comparator instanceof Collator))
         {
             return comparator;
         }
+
         Class<?> columnClass = getModel().getColumnClass(pColumn);
 
-        if (columnClass == String.class)
-        {
-            return Collator.getInstance();
-        }
-
+        // standard case - make use of comparable interface
         if (Comparable.class.isAssignableFrom(columnClass))
         {
             return COMPARABLE_COMPARATOR;
         }
+
+        // handle arrays otherwise
         return LEXICAL_COMPARATOR;
     }
 

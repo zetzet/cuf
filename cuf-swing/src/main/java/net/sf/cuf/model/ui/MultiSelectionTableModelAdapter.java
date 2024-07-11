@@ -478,6 +478,7 @@ public class MultiSelectionTableModelAdapter implements TableModel, ListSelectio
 
             for (int selectedViewRow : selectedViewRows)
             {
+                // TODO RWE/JZE: it might be that we the correct call is mIndexConverter.convert2ModelIndex(selectedViewRow)
                 int tableModelIndex = mTable.convertRowIndexToModel(selectedViewRow);
                 selectionIndexSet.add(tableModelIndex);
             }

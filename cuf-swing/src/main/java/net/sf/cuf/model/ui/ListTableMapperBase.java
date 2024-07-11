@@ -233,9 +233,8 @@ public abstract class ListTableMapperBase<T> implements TableModel, ListSelectio
             }
             else
             {
-                //Bugfix to include the rowsorter from swing
-                int tableModelIndex = mTable.convertRowIndexToModel(viewIndex);
-                modelIndex= mIndexConverter.convert2ModelIndex(tableModelIndex);
+                // sorting is no more done by table model but by a sorter - index converter is then enough co handle sorting and filtering
+                modelIndex= mIndexConverter.convert2ModelIndex(viewIndex);
             }
             mSelectionInList.selectionHolder().setValueForced(modelIndex);
         }
