@@ -233,7 +233,7 @@ public abstract class ListTableMapperBase<T> implements TableModel, ListSelectio
             }
             else
             {
-                // sorting is no more done by table model but by a sorter - index converter is then enough co handle sorting and filtering
+                // sorting is no more done by table model but by a sorter - index converter is then enough to handle sorting and filtering
                 modelIndex= mIndexConverter.convert2ModelIndex(viewIndex);
             }
             mSelectionInList.selectionHolder().setValueForced(modelIndex);
