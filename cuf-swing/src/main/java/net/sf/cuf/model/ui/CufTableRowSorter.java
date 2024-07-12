@@ -389,7 +389,7 @@ public class CufTableRowSorter<M extends TableModel> extends TableRowSorter<M> i
         else if (pModelIndex >= getModel().getRowCount())
             return -1; // map bad indices to -1
         else
-            return convertRowIndexToModel(pModelIndex);
+            return convertRowIndexToView(pModelIndex);
     }
 
     /*
