@@ -161,8 +161,6 @@ public class ListTableMapper extends ListTableMapperBase
             CufTableRowSorter<TableModel> sorter = new CufTableRowSorter<>(pTable.getModel());
             pTable.setRowSorter(sorter);
 
-            setIndexConverter(sorter);
-
             // add Comparator for sorting, if necessary
             for (int i = 0, n = pMapping.size(); i < n; i++)
             {

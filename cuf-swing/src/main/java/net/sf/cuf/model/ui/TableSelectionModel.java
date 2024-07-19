@@ -174,8 +174,6 @@ public class TableSelectionModel extends ListTableMapperBase
         {
             CufTableRowSorter<TableModel> sorter = new CufTableRowSorter<>(pTable.getModel());
             pTable.setRowSorter(sorter);
-
-            setIndexConverter(sorter);
         }
 
         try

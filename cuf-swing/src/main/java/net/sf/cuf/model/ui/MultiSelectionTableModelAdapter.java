@@ -23,9 +23,11 @@ import net.sf.cuf.model.AspectAdapter;
 import net.sf.cuf.model.DelegateAccess;
 import net.sf.cuf.model.MultiSelectionInList;
 import net.sf.cuf.model.ui.ListTableMapper.Mapping;
-import net.sf.cuf.model.ui.ListTableMapperBase.IdentityIndexConverter;
 import net.sf.cuf.ui.builder.SwingXMLBuilder;
 import net.sf.cuf.ui.table.TableFilterPlugin;
+
+import static net.sf.cuf.model.ui.CufTableRowSorter.convertRowIndexToModel;
+import static net.sf.cuf.model.ui.CufTableRowSorter.convertRowIndexToView;
 
 /**
  * This class maps the content of List of a {@link MultiSelectionInList} ValueModel to a
@@ -61,16 +63,11 @@ public class MultiSelectionTableModelAdapter implements TableModel, ListSelectio
     /** marker if we are inside a selection change, we then ignore selection
       * changes from the "other" model */
     private   boolean              mInSelectionChange;
-    /** a IndexConverter maps the view index to the model index and vice versa, never null */
-    private   IndexConverter       mIndexConverter;
     /** List of Mapping objects, contains a DelegateAccess object
       * or each column, never null */
     private List<Mapping>          mColumnMapping;
     /** our table filter plugin */
     private TableFilterPlugin      mTableFilterPlugin;
-
-    /** the shared identity converter */
-    private static final IndexConverter IDENTITY_CONVERTER= new IdentityIndexConverter();
     /** shared no params array */
     private static final Class<?>[]     NO_PARAMS = {};
     /** shared no args array */
@@ -170,10 +167,9 @@ public class MultiSelectionTableModelAdapter implements TableModel, ListSelectio
         }
 
         mTable                 = pTable;
-        mMultiSelectionInList       = pValueModel;
+        mMultiSelectionInList  = pValueModel;
         mListenerList          = new EventListenerList();
         mInSelectionChange     = false;
-        mIndexConverter        = IDENTITY_CONVERTER;
 
         // this must stay at the end so that everything is setup first
         mMultiSelectionInList.onChangeSend                  (this, "vmDataChanged");
@@ -215,8 +211,6 @@ public class MultiSelectionTableModelAdapter implements TableModel, ListSelectio
         {
             CufTableRowSorter<TableModel> sorter = new CufTableRowSorter<>(pTable.getModel());
             pTable.setRowSorter(sorter);
-
-            setIndexConverter(sorter);
 
             // add Comparator for sorting, if necessary
             for (int i = 0, n = pMapping.size(); i < n; i++)
@@ -350,20 +344,6 @@ public class MultiSelectionTableModelAdapter implements TableModel, ListSelectio
         return mapping.isSortable();
     }
 
-    /**
-     * Setter for IndexConverter.
-     * @param pIndexConverter the new IndexConverter, must not be null
-     */
-    protected void setIndexConverter(final IndexConverter pIndexConverter)
-    {
-        if (pIndexConverter==null)
-        {
-            throw new IllegalArgumentException("IndexConverter must not be null");
-        }
-        mIndexConverter = pIndexConverter;
-        vmSelectionChanged(new ChangeEvent(this));
-    }
-    
     /******************************************************************/
     /* Event handling code from the model                             */
     /******************************************************************/
@@ -440,7 +420,7 @@ public class MultiSelectionTableModelAdapter implements TableModel, ListSelectio
         for (final Object selectedIndexe : selectedIndexes)
         {
             Integer selectedIndex = (Integer) selectedIndexe;
-            int viewIndex = mIndexConverter.convert2ViewIndex(selectedIndex);
+            int viewIndex = convertRowIndexToView(mTable, selectedIndex);
             if (0 <= viewIndex && viewIndex < mTable.getRowCount())
             {
                 selectionModel.addSelectionInterval(viewIndex, viewIndex);
@@ -478,8 +458,7 @@ public class MultiSelectionTableModelAdapter implements TableModel, ListSelectio
 
             for (int selectedViewRow : selectedViewRows)
             {
-                // sorting is no more done by table model but by a sorter - index converter is then enough to handle sorting and filtering
-                int tableModelIndex= mIndexConverter.convert2ModelIndex(selectedViewRow);
+                int tableModelIndex = convertRowIndexToModel(mTable, selectedViewRow);
                 selectionIndexSet.add(tableModelIndex);
             }
             // now update in one call

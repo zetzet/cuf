@@ -14,6 +14,9 @@ import javax.swing.event.EventListenerList;
 import javax.swing.event.ListSelectionEvent;
 import java.util.List;
 
+import static net.sf.cuf.model.ui.CufTableRowSorter.convertRowIndexToModel;
+import static net.sf.cuf.model.ui.CufTableRowSorter.convertRowIndexToView;
+
 /**
  * ListTableMapperBase contains the common code of TableSelectionModel and ListTableMapper.
  * The main difference between those is that the TableSelectionModel supports editing
@@ -32,11 +35,6 @@ public abstract class ListTableMapperBase<T> implements TableModel, ListSelectio
     /** marker if we are inside a selection change, we then ignore selection
      *  changes from the "other" model */
     private   boolean            mInSelectionChange;
-    /** a IndexConverter maps the view index to the model index and vice versa, never null */
-    private   IndexConverter     mIndexConverter;
-
-    /** the shared identity converter */
-    private static final IndexConverter IDENTITY_CONVERTER= new IdentityIndexConverter();
 
     /**
      * Common construction stuff, it creates a new adaption between
@@ -62,7 +60,6 @@ public abstract class ListTableMapperBase<T> implements TableModel, ListSelectio
         mSelectionInList       = pValueModel;
         mListenerList          = new EventListenerList();
         mInSelectionChange     = false;
-        mIndexConverter        = IDENTITY_CONVERTER;
 
         // we support only single-selection
         pTable.getSelectionModel().setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
@@ -74,20 +71,6 @@ public abstract class ListTableMapperBase<T> implements TableModel, ListSelectio
         pTable.getSelectionModel().addListSelectionListener(this);
     }
 
-    /**
-     * Setter for IndexConverter, see ListTableMapper for details.
-     * @param pIndexConverter the new IndexConverter, must not be null
-     */
-    protected void setIndexConverter(final IndexConverter pIndexConverter)
-    {
-        if (pIndexConverter==null)
-        {
-            throw new IllegalArgumentException("IndexConverter must not be null");
-        }
-        mIndexConverter = pIndexConverter;
-        vmSelectionChanged(new ChangeEvent(this));
-    }
-    
     /**
      * Called whenever the data of the SelectionInList changes.
      * @param pEvent not used
@@ -132,7 +115,7 @@ public abstract class ListTableMapperBase<T> implements TableModel, ListSelectio
             RowColumnChangeEvent event= (RowColumnChangeEvent) pEvent;
             if (event.hasRowInfo())
             {
-                int viewRowIndex = mIndexConverter.convert2ViewIndex(event.getRow());
+                int viewRowIndex = convertRowIndexToView(mTable, event.getRow());
                 if (event.hasColumnInfo())
                 {
                     e= new TableModelEvent(this, viewRowIndex);
@@ -154,6 +137,7 @@ public abstract class ListTableMapperBase<T> implements TableModel, ListSelectio
         }
         return e;
     }
+
 
     /**
      * Called whenever the selection of the SelectionInList changes.
@@ -187,7 +171,7 @@ public abstract class ListTableMapperBase<T> implements TableModel, ListSelectio
      */
     private void setTableSelection(final int pModelIndex)
     {
-        int viewIndex = mIndexConverter.convert2ViewIndex(pModelIndex);
+        int viewIndex = convertRowIndexToView(mTable, pModelIndex);
         if (viewIndex==-1)
         {
             mTable.getSelectionModel().clearSelection();
@@ -233,8 +217,7 @@ public abstract class ListTableMapperBase<T> implements TableModel, ListSelectio
             }
             else
             {
-                // sorting is no more done by table model but by a sorter - index converter is then enough to handle sorting and filtering
-                modelIndex= mIndexConverter.convert2ModelIndex(viewIndex);
+                modelIndex = convertRowIndexToModel(mTable, viewIndex);
             }
             mSelectionInList.selectionHolder().setValueForced(modelIndex);
         }
@@ -243,6 +226,7 @@ public abstract class ListTableMapperBase<T> implements TableModel, ListSelectio
             mInSelectionChange= false;
         }
     }
+
 
     /*
      * Swing TableModel methods
@@ -287,22 +271,6 @@ public abstract class ListTableMapperBase<T> implements TableModel, ListSelectio
             {
                 ((TableModelListener)listeners[i+1]).tableChanged(pEvent);
             }
-        }
-    }
-
-    /**
-     * Small helper class that provides a model index = view index mapping.
-     */
-    public static class IdentityIndexConverter implements IndexConverter
-    {
-        public int convert2ModelIndex(final int pViewIndex)
-        {
-            return pViewIndex;
-        }
-
-        public int convert2ViewIndex(final int pModelIndex)
-        {
-            return pModelIndex;
         }
     }
 }

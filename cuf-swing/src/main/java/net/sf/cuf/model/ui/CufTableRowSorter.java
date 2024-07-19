@@ -1,5 +1,6 @@
 package net.sf.cuf.model.ui;
 
+import javax.swing.JTable;
 import javax.swing.SortOrder;
 import javax.swing.table.TableModel;
 import javax.swing.table.TableRowSorter;
@@ -11,17 +12,14 @@ import java.util.Iterator;
 import java.util.List;
 
 /**
- * RowSorter which connects the CUF-world {@link IndexConverter} with the swing world {@link TableModel}
- * taking into consideration Filters like CoderazziFilter (done by {@link TableRowSorter})
+ * RowSorter that allows switching to {@link SortOrder#UNSORTED} in addition what a
+ * {@link TableRowSorter}, already does, like taking into consideration filters like CoderazziFilter.
  * <p>
- * The public methods are based on previous TableRowSorter, which was TableModel, to make migration to this sorter easier.
+ * The public methods are based on the now deprecated NewTableSorter, which was a TableModel, to make migration to this sorter easier.
  * <p>
- * In contrast to previous TableRowSorter, selection is not lost/mistaken when sorting and using filter at the same time.
- * <p>
- * In contrast to {@link TableRowSorter}, this sorter enables switching to {@link SortOrder#UNSORTED}
- *
+ * In contrast to the NewTableSorter, selection is not lost/mistaken when sorting and using filter at the same time.
  */
-public class CufTableRowSorter<M extends TableModel> extends TableRowSorter<M> implements IndexConverter
+public class CufTableRowSorter<M extends TableModel> extends TableRowSorter<M>
 {
 
     /** Standard comparator used for classes that implements Comparable interface */
@@ -29,6 +27,34 @@ public class CufTableRowSorter<M extends TableModel> extends TableRowSorter<M> i
 
     /** You can sort by max 3 columns */
     private final static int MAX_SORT_KEYS = 3;
+
+    /**
+     * "-1" safe helper method to convert from a view index to a model index.
+     * @param pTable the table, must not be null
+     * @param pViewIndex -1 or the view index
+     * @return -1 or the model index
+     */
+    public static int convertRowIndexToModel(JTable pTable, int pViewIndex)
+    {
+        if (pViewIndex<0)
+            return pViewIndex;
+        else
+            return pTable.convertRowIndexToModel(pViewIndex);
+    }
+
+    /**
+     * "-1" safe helper method to convert from a model index to a view index.
+     * @param pTable the table, must not be null
+     * @param pModelIndex -1 or the model index
+     * @return -1 or the view index
+     */
+    public static int convertRowIndexToView(JTable pTable, int pModelIndex)
+    {
+        if (pModelIndex<0)
+            return pModelIndex;
+        else
+            return pTable.convertRowIndexToView(pModelIndex);
+    }
 
     /**
      * Creates a <code>CufTableRowSorter</code> using <code>pModel</code>
@@ -364,32 +390,6 @@ public class CufTableRowSorter<M extends TableModel> extends TableRowSorter<M> i
 
         // handle arrays otherwise
         return LEXICAL_COMPARATOR;
-    }
-
-    /*
-     * IndexConverter interface methods
-     */
-
-    @Override
-    public int convert2ModelIndex(int pViewIndex)
-    {
-        if (pViewIndex == -1)
-            return -1;
-        else if (pViewIndex >= getViewRowCount())
-            return -1; // map bad indices to -1
-        else
-            return convertRowIndexToModel(pViewIndex);
-    }
-
-    @Override
-    public int convert2ViewIndex(int pModelIndex)
-    {
-        if (pModelIndex == -1)
-            return -1;
-        else if (pModelIndex >= getModel().getRowCount())
-            return -1; // map bad indices to -1
-        else
-            return convertRowIndexToView(pModelIndex);
     }
 
     /*
