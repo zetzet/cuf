@@ -38,6 +38,8 @@ public class CufTableRowSorter<M extends TableModel> extends TableRowSorter<M>
     {
         if (pViewIndex<0)
             return pViewIndex;
+        else if (pViewIndex >= pTable.getRowCount())
+            return -1; // map bad indices to -1
         else
             return pTable.convertRowIndexToModel(pViewIndex);
     }
@@ -52,6 +54,8 @@ public class CufTableRowSorter<M extends TableModel> extends TableRowSorter<M>
     {
         if (pModelIndex<0)
             return pModelIndex;
+        else if (pModelIndex >= pTable.getModel().getRowCount())
+            return -1; // map bad indices to -1
         else
             return pTable.convertRowIndexToView(pModelIndex);
     }
