@@ -1,12 +1,11 @@
 package net.sf.cuf.model.ui;
 
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.Comparator;
-import java.util.Date;
-import java.util.HashSet;
-import java.util.List;
-import java.util.Set;
+import net.sf.cuf.model.AspectAdapter;
+import net.sf.cuf.model.DelegateAccess;
+import net.sf.cuf.model.MultiSelectionInList;
+import net.sf.cuf.model.ui.ListTableMapper.Mapping;
+import net.sf.cuf.ui.builder.SwingXMLBuilder;
+import net.sf.cuf.ui.table.TableFilterPlugin;
 
 import javax.swing.JTable;
 import javax.swing.JTextField;
@@ -18,16 +17,17 @@ import javax.swing.event.ListSelectionListener;
 import javax.swing.event.TableModelEvent;
 import javax.swing.event.TableModelListener;
 import javax.swing.table.TableModel;
-
-import net.sf.cuf.model.AspectAdapter;
-import net.sf.cuf.model.DelegateAccess;
-import net.sf.cuf.model.MultiSelectionInList;
-import net.sf.cuf.model.ui.ListTableMapper.Mapping;
-import net.sf.cuf.ui.builder.SwingXMLBuilder;
-import net.sf.cuf.ui.table.TableFilterPlugin;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.Comparator;
+import java.util.Date;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Set;
 
 import static net.sf.cuf.model.ui.CufTableRowSorter.convertRowIndexToModel;
 import static net.sf.cuf.model.ui.CufTableRowSorter.convertRowIndexToView;
+import static net.sf.cuf.ui.table.CufSorterUtil.attachCufSorterWithHeaderRenderer;
 
 /**
  * This class maps the content of List of a {@link MultiSelectionInList} ValueModel to a
@@ -209,8 +209,8 @@ public class MultiSelectionTableModelAdapter implements TableModel, ListSelectio
         // make table sortable with a CufTableRowSorter
         if (pSortable)
         {
-            CufTableRowSorter<TableModel> sorter = new CufTableRowSorter<>(pTable.getModel());
-            pTable.setRowSorter(sorter);
+            // set sorter and header renderer
+            CufTableRowSorter<?> sorter = attachCufSorterWithHeaderRenderer(pTable);
 
             // add Comparator for sorting, if necessary
             for (int i = 0, n = pMapping.size(); i < n; i++)

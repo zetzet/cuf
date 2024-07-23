@@ -1,5 +1,10 @@
 package net.sf.cuf.model.ui;
 
+import net.sf.cuf.model.SelectionInList;
+import net.sf.cuf.ui.table.TableFilterPlugin;
+
+import javax.swing.JTable;
+import javax.swing.event.TableModelEvent;
 import java.lang.reflect.Method;
 import java.lang.reflect.Modifier;
 import java.util.ArrayList;
@@ -8,12 +13,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-import javax.swing.JTable;
-import javax.swing.event.TableModelEvent;
-import javax.swing.table.TableModel;
-
-import net.sf.cuf.model.SelectionInList;
-import net.sf.cuf.ui.table.TableFilterPlugin;
+import static net.sf.cuf.ui.table.CufSorterUtil.attachCufSorterWithHeaderRenderer;
 
 /**
  * This class maps the content of List of a SelectionInList ValueModel to a
@@ -172,8 +172,7 @@ public class TableSelectionModel extends ListTableMapperBase
         // make table sortable with a CufTableRowSorter
         if (pSortable)
         {
-            CufTableRowSorter<TableModel> sorter = new CufTableRowSorter<>(pTable.getModel());
-            pTable.setRowSorter(sorter);
+            attachCufSorterWithHeaderRenderer(pTable);
         }
 
         try

@@ -11,7 +11,6 @@ import net.sf.cuf.ui.table.TableFilterPlugin;
 import javax.swing.JTable;
 import javax.swing.JTextField;
 import javax.swing.event.TableModelEvent;
-import javax.swing.table.TableModel;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Comparator;
@@ -19,6 +18,7 @@ import java.util.Date;
 import java.util.List;
 
 import static net.sf.cuf.model.RowColumnChangeEvent.UNKNOWN_ROW_OR_COLUMN;
+import static net.sf.cuf.ui.table.CufSorterUtil.attachCufSorterWithHeaderRenderer;
 
 /**
  * This class maps the content of List of a SelectionInList ValueModel to a
@@ -158,8 +158,8 @@ public class ListTableMapper extends ListTableMapperBase
         // make table sortable with a CufTableRowSorter
         if (pSortable)
         {
-            CufTableRowSorter<TableModel> sorter = new CufTableRowSorter<>(pTable.getModel());
-            pTable.setRowSorter(sorter);
+            // set sorter and header renderer
+            CufTableRowSorter<?> sorter = attachCufSorterWithHeaderRenderer(pTable);
 
             // add Comparator for sorting, if necessary
             for (int i = 0, n = pMapping.size(); i < n; i++)
