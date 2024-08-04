@@ -173,12 +173,12 @@ public class CufTableRowSorter<M extends TableModel> extends TableRowSorter<M>
     }
 
     /**
-     * Checks if any sorting is applied to the table
-     * @return true if any sorting was applied, false otherwise
+     * Checks if any sorting type (other than UNSORTED) is applied to the table
+     * @return true if any sorting type (other than UNSORTED) was applied, false otherwise
      */
     public boolean isSorting()
     {
-        return !getSortKeys().isEmpty();
+        return !getSortKeys().stream().allMatch(key -> key.getSortOrder() == SortOrder.UNSORTED);
     }
 
     /**

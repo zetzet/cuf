@@ -2,6 +2,8 @@ package net.sf.cuf.model.ui;
 
 import junit.framework.TestCase;
 
+import javax.swing.table.DefaultTableModel;
+import javax.swing.table.TableModel;
 import java.util.Comparator;
 
 /**
@@ -22,6 +24,13 @@ public class CufTableRowSorterTest extends TestCase
         assertEquals(0,comparator.compare(new ObjectWithExplicitToString(null), new ObjectWithExplicitToString(null)));
         assertTrue(0<comparator.compare(new ObjectWithExplicitToString("A"), new ObjectWithExplicitToString(null)));
         assertTrue(0>comparator.compare(new ObjectWithExplicitToString(null), new ObjectWithExplicitToString("B")));
+    }
+
+    public void testIsSorted()
+    {
+        TableModel model = new DefaultTableModel();
+        CufTableRowSorter cufTableRowSorter= new CufTableRowSorter<>(model);
+        assertFalse(cufTableRowSorter.isSorting());
     }
 
     /**
