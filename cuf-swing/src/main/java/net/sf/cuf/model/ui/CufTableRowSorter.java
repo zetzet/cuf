@@ -26,7 +26,7 @@ public class CufTableRowSorter<M extends TableModel> extends TableRowSorter<M>
     public static final Comparator<Comparable<?>> COMPARABLE_COMPARATOR = new ComparableComparator();
 
     /** You can sort by max 3 columns */
-    private final static int MAX_SORT_KEYS = 3;
+    private final static int MAX_SORT_KEYS = 10;
 
     /**
      * "-1" safe helper method to convert from a view index to a model index.
