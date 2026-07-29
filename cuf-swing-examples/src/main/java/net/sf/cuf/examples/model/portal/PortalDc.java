@@ -1,23 +1,23 @@
 package net.sf.cuf.examples.model.portal;
 
-import net.sf.cuf.fw.Dc;
-import net.sf.cuf.fw.Application;
-import net.sf.cuf.ui.builder.SwingXMLBuilder;
 import net.sf.cuf.examples.model.AppData;
+import net.sf.cuf.fw.Application;
+import net.sf.cuf.fw.Dc;
+import net.sf.cuf.fw2.AbstractAppDc;
+import net.sf.cuf.fw2.CloseDialogEvent;
 import net.sf.cuf.fw2.DialogApplication;
 import net.sf.cuf.fw2.DialogDc;
-import net.sf.cuf.fw2.AbstractAppDc;
-import net.sf.cuf.fw2.ShowStatusEvent;
 import net.sf.cuf.fw2.DialogDescription;
 import net.sf.cuf.fw2.DialogManager;
-import net.sf.cuf.fw2.CloseDialogEvent;
 import net.sf.cuf.fw2.OpenDialogEvent;
+import net.sf.cuf.fw2.ShowStatusEvent;
 import net.sf.cuf.ui.SwingConnectionManager;
+import net.sf.cuf.ui.builder.SwingXMLBuilder;
 
-import java.util.Map;
+import java.io.InputStream;
 import java.util.HashMap;
 import java.util.List;
-import java.io.InputStream;
+import java.util.Map;
 
 /**
  * The portal dialog manages the main window of the application and coordinates all
@@ -29,8 +29,6 @@ public class PortalDc extends AbstractAppDc implements DialogManager.DialogCallb
     private PortalPc            mPc;
     /** the builder that created the UI */
     private SwingXMLBuilder     mBuilder;
-    /** our application */
-    private DialogApplication   mApp;
 
     /** the key of the know dialogs map */
     static final String KNOWN_DIALOGS= "knownDialogs";
@@ -38,9 +36,6 @@ public class PortalDc extends AbstractAppDc implements DialogManager.DialogCallb
     public void init(final Dc pParent, final Map<String, ? super Object> pArgs)
     {
         super.init(pParent, pArgs);
-
-        // set up link to our app
-        mApp= (DialogApplication) pArgs.get(Application.APPLICATION_KEY);
 
         // load our Pc and its UI, this also loads the AboutDc
         InputStream in= Thread.currentThread().getContextClassLoader().getResourceAsStream(AppData.XML_APP_UI_NAME);
@@ -51,7 +46,8 @@ public class PortalDc extends AbstractAppDc implements DialogManager.DialogCallb
         // load and init the DialogDc's
         mDialogManager.setCallback(this);
         Map<String, DialogDescription> knownDialogs= DialogDescription.loadKnownDialogs(AppData.UC_DIALOGS);
-        DialogDescription.initDialogs(knownDialogs, mApp, this, pArgs);
+        DialogApplication app = (DialogApplication) pArgs.get(Application.APPLICATION_KEY);
+        DialogDescription.initDialogs(knownDialogs, app, this, pArgs);
 
         // init the AboutDc
         DialogDescription description= new DialogDescription();

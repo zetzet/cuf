@@ -1,5 +1,7 @@
 package net.sf.cuf.xfer;
 
+import java.util.Objects;
+
 /**
  * DefaultResponse is a default implementation for the Response interface.
  * In almost all cases this implementation is sufficient.
@@ -11,7 +13,7 @@ public class DefaultResponse<T> implements Response<T>
     /** flag if we have an error or a result */
     private boolean mIsValid;
     /** flag if we where cancelled */
-    private boolean mWasCancelled;
+    private final boolean mWasCancelled;
 
     /**
      * Creates an invalid response with a null error object that was not cancelled.
@@ -89,7 +91,7 @@ public class DefaultResponse<T> implements Response<T>
             return false;
         }
 
-        return !(mErrorOrResult != null ? !mErrorOrResult.equals(defaultResponse.mErrorOrResult) : defaultResponse.mErrorOrResult != null);
+        return !(!Objects.equals(mErrorOrResult, defaultResponse.mErrorOrResult));
 
     }
 

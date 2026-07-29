@@ -12,7 +12,7 @@ import net.sf.cuf.model.ValueModel;
 public class DoubleStringConverter extends AbstractNumberStringConverter<Double>
 {
     /** the (optional) formatter/parser to be used, may be null */
-    private NumberFormat mFormat;
+    private final NumberFormat mFormat;
 
     /**
      * Create a new Double-to-String converter where null is a valid value.

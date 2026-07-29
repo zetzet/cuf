@@ -14,8 +14,8 @@ import java.util.ArrayList;
  */
 public class DataObjectA implements Map
 {
-    private        Map mBackingMap;
-    private static Set ATTRIBUTES= new HashSet(Arrays.asList("name", "born", "father", "mother", "children"));
+    private final Map mBackingMap;
+    private static final Set ATTRIBUTES= new HashSet(Arrays.asList("name", "born", "father", "mother", "children"));
 
     public DataObjectA()
     {

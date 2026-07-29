@@ -9,10 +9,10 @@ package net.sf.cuf.model.converter;
 public class ConversionException extends Exception
 {
     /** true if we have a value, even if the conversion failed */
-    private boolean mHasConversionValue;
+    private final boolean mHasConversionValue;
 
     /** null or the conversion value */
-    private Object mConversionValue;
+    private final Object mConversionValue;
 
     /**
      * Constructs a new exception without detailed message and

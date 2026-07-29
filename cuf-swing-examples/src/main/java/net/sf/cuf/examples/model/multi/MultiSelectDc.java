@@ -1,14 +1,14 @@
 package net.sf.cuf.examples.model.multi;
 
-import java.io.InputStream;
-import java.util.HashMap;
-import java.util.Map;
-
 import net.sf.cuf.examples.model.AppData;
-import net.sf.cuf.ui.builder.SwingXMLBuilder;
 import net.sf.cuf.fw.Dc;
 import net.sf.cuf.fw2.AbstractDialogDc;
 import net.sf.cuf.fw2.DialogDc;
+import net.sf.cuf.ui.builder.SwingXMLBuilder;
+
+import java.io.InputStream;
+import java.util.HashMap;
+import java.util.Map;
 
 /**
  * MultiSelectDc is the dialog component of a dialog.
@@ -18,9 +18,6 @@ public class MultiSelectDc extends AbstractDialogDc implements DialogDc
 {
     /** our presentation peer */
     private MultiSelectPc mPc;
-
-    /** the builder that created our Pc and UI */
-    private SwingXMLBuilder mBuilder;
 
     /**
      * This method is called by the parent dialog controller during
@@ -35,10 +32,10 @@ public class MultiSelectDc extends AbstractDialogDc implements DialogDc
 
         // load our Pc and its UI
         InputStream in= Thread.currentThread().getContextClassLoader().getResourceAsStream(AppData.XML_APP_MULTI_NAME);
-        Map         nonVisual= new HashMap();
+        Map<String, ? super Object> nonVisual= new HashMap<>();
         nonVisual.put("MultiSelectDc", this);
-        mBuilder= SwingXMLBuilder.create(in, nonVisual);
-        mPc= (MultiSelectPc)mBuilder.getNonVisualObject("MultiSelectPc");
+        SwingXMLBuilder builder = SwingXMLBuilder.create(in, nonVisual);
+        mPc= (MultiSelectPc) builder.getNonVisualObject("MultiSelectPc");
         mPc.init(this, pArgs);
     }
 

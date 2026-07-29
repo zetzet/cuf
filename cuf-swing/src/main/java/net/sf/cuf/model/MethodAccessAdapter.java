@@ -27,7 +27,7 @@ public class MethodAccessAdapter implements AspectAccessAdapter
             throw new IllegalArgumentException("SourceClass must not be null");
         if (pAspectName == null)
             throw new IllegalArgumentException("AspectName must not be null");
-        if (pAspectName.length() == 0)
+        if (pAspectName.isEmpty())
             throw new IllegalArgumentException("AspectName must not be empty");
 
         // map attributes string to methods
@@ -66,7 +66,7 @@ public class MethodAccessAdapter implements AspectAccessAdapter
             try
             {
                 //noinspection ConstantConditions
-                mSetMethod= lastSourceClass.getMethod(setterName, new Class[]{sourceClass});
+                mSetMethod= lastSourceClass.getMethod(setterName, sourceClass);
             }
             catch (NoSuchMethodException e)
             {

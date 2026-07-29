@@ -16,6 +16,7 @@ import java.util.Collections;
 import java.util.Comparator;
 import java.util.Date;
 import java.util.List;
+import java.util.Objects;
 
 import static net.sf.cuf.model.RowColumnChangeEvent.UNKNOWN_ROW_OR_COLUMN;
 import static net.sf.cuf.ui.table.CufSorterUtil.attachCufSorterWithHeaderRenderer;
@@ -548,13 +549,13 @@ public class ListTableMapper extends ListTableMapperBase
             if (mIsEditable != mapping.mIsEditable) return false;
             if (mColumnPrefWidth != mapping.mColumnPrefWidth) return false;
             if (mSortable != mapping.mSortable) return false;
-            if (mColumnAlignment != null ? !mColumnAlignment.equals(mapping.mColumnAlignment) : mapping.mColumnAlignment != null) return false;
-            if (mColumnClass != null ? !mColumnClass.equals(mapping.mColumnClass) : mapping.mColumnClass != null) return false;
-            if (mColumnTitle != null ? !mColumnTitle.equals(mapping.mColumnTitle) : mapping.mColumnTitle != null) return false;
-            if (mComparatorClass != null ? !mComparatorClass.equals(mapping.mComparatorClass) : mapping.mComparatorClass != null) return false;
-            if (mValueModel != null ? !mValueModel.equals(mapping.mValueModel) : mapping.mValueModel != null) return false;
+            if (!Objects.equals(mColumnAlignment, mapping.mColumnAlignment)) return false;
+            if (!Objects.equals(mColumnClass, mapping.mColumnClass)) return false;
+            if (!Objects.equals(mColumnTitle, mapping.mColumnTitle)) return false;
+            if (!Objects.equals(mComparatorClass, mapping.mComparatorClass)) return false;
+            if (!Objects.equals(mValueModel, mapping.mValueModel)) return false;
             //noinspection RedundantIfStatement
-            if (mValueModelForSorting != null ? !mValueModelForSorting.equals(mapping.mValueModelForSorting) : mapping.mValueModelForSorting != null) return false;
+            if (!Objects.equals(mValueModelForSorting, mapping.mValueModelForSorting)) return false;
 
             return true;
         }

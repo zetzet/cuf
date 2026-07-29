@@ -106,7 +106,7 @@ public abstract class AbstractStateAdapter implements StateAdapter, ChangeListen
             {
                 Object  target = nextEntry.getKey();
                 boolean invert =  nextEntry.getValue();
-                boolean enabled= invert ? !stateEnabled : stateEnabled;
+                boolean enabled= invert != stateEnabled;
                 adjustInitialState(target, enabled);
             }
         }
@@ -132,7 +132,7 @@ public abstract class AbstractStateAdapter implements StateAdapter, ChangeListen
         checkDuplicateTarget( pTarget);
         
         // adjust initial state
-        boolean enabled= (pInvert ? !mState.isEnabled() : mState.isEnabled());
+        boolean enabled= (pInvert != mState.isEnabled());
         adjustInitialState(pTarget, enabled);
 
         mTargets.put(pTarget, pInvert ? Boolean.TRUE : Boolean.FALSE);
@@ -238,7 +238,7 @@ public abstract class AbstractStateAdapter implements StateAdapter, ChangeListen
         {
             Object  target = nextEntry.getKey();
             boolean invert = nextEntry.getValue();
-            boolean enabled= invert ? !stateEnabled : stateEnabled;
+            boolean enabled= invert != stateEnabled;
             processStateChange(target, enabled);
         }
     }

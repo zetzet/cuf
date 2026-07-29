@@ -19,7 +19,7 @@ public class RexExpConverterTest extends TestCase
         ValueHolder valueHolder = new ValueHolder();
         RegExpConverter regExpConverter = new RegExpConverter( valueHolder, "");
         assertTrue( "must be in sync for null", regExpConverter.getSyncState().booleanValue());
-        assertEquals( "null must be passed through", null, regExpConverter.getValue());
+        assertNull("null must be passed through", regExpConverter.getValue());
     }
 
     /**
@@ -30,7 +30,7 @@ public class RexExpConverterTest extends TestCase
         ValueHolder valueHolder = new ValueHolder();
         RegExpConverter regExpConverter = new RegExpConverter( valueHolder, "[ABC]*");
         assertTrue( "must be in sync for null", regExpConverter.getSyncState().booleanValue());
-        assertEquals( "null must be passed through", null, regExpConverter.getValue());
+        assertNull("null must be passed through", regExpConverter.getValue());
         valueHolder.setValue( "AA");
         assertTrue( "must be in sync for correct value", regExpConverter.getSyncState().booleanValue());
         assertEquals( "value must be passed through", "AA", regExpConverter.getValue());

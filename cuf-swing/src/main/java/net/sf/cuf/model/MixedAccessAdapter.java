@@ -71,8 +71,8 @@ public class MixedAccessAdapter implements AspectAccessAdapter
         // check the setter and getter name
         if (pGetterPrefix==null) throw new IllegalArgumentException("GetterPrefix must not be null");
         if (pSetterPrefix==null) throw new IllegalArgumentException("SetterPrefix must not be null");
-        if (pGetterPrefix.length()==0) throw new IllegalArgumentException("GetterPrefix must not be empty");
-        if (pSetterPrefix.length()==0) throw new IllegalArgumentException("SetterPrefix must not be empty");
+        if (pGetterPrefix.isEmpty()) throw new IllegalArgumentException("GetterPrefix must not be empty");
+        if (pSetterPrefix.isEmpty()) throw new IllegalArgumentException("SetterPrefix must not be empty");
         if (pSetterPrefix.equals(pGetterPrefix)) throw new IllegalArgumentException("get and set prefix must differ");
         mGetPrefix= pGetterPrefix;
         mSetPrefix= pSetterPrefix;
@@ -247,7 +247,7 @@ public class MixedAccessAdapter implements AspectAccessAdapter
                 Class getterReturnClass = mGetMethods[mAspectNames.length - 1].getReturnType();
                 try
                 {
-                    mSetMethod = sourceClass.getMethod(setterName, new Class []{getterReturnClass});
+                    mSetMethod = sourceClass.getMethod(setterName, getterReturnClass);
                 }
                 catch (NoSuchMethodException e)
                 {

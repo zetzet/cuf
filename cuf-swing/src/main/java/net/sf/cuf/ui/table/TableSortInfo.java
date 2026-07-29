@@ -82,10 +82,8 @@ public class TableSortInfo
     {
         int entryIndex = 0;
 
-        for (final Object aSortingCriteria : mSortingCriteria)
+        for (final Entry entry : mSortingCriteria)
         {
-            Entry entry = (Entry) aSortingCriteria;
-
             if (entry.getPColumn() == pColumnIndex) return entryIndex;
 
             entryIndex++;
@@ -147,12 +145,12 @@ public class TableSortInfo
         /**
          * column model-index
          */
-        private int mColumn;
+        private final int mColumn;
 
         /**
          * sorting direction
          */
-        private boolean mAscending;
+        private final boolean mAscending;
 
         /**
          * Construct a new TableSortInfo.

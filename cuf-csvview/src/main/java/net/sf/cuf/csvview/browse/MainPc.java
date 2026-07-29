@@ -460,7 +460,7 @@ public class MainPc implements Pc, SwingXMLBuilder.Backlink
         int           index= pData.indexOf(pReplaceWhat, start);
         while (index>=0)
         {
-            sb.append(pData.substring(start, index));
+            sb.append(pData, start, index);
             sb.append(pReplaceWith);
             start= index+pReplaceWhat.length();
             index= pData.indexOf(pReplaceWhat, start);

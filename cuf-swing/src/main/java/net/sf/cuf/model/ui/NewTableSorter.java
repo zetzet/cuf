@@ -413,8 +413,8 @@ public class NewTableSorter extends AbstractTableModel implements IndexConverter
     @SuppressWarnings({"ClassNamingConvention"})
     private class Row implements Comparable
     {
-        private int mModelIndex;
-        private Object[] mValueCache;
+        private final int mModelIndex;
+        private final Object[] mValueCache;
 
         public Row(final int pIndex)
         {
@@ -618,9 +618,9 @@ public class NewTableSorter extends AbstractTableModel implements IndexConverter
 
     private static class Arrow implements Icon
     {
-        private boolean mDescending;
-        private int mSize;
-        private int mPriority;
+        private final boolean mDescending;
+        private final int mSize;
+        private final int mPriority;
 
         public Arrow(final boolean pDescending, final int pSize, final int pPriority)
         {
@@ -679,7 +679,7 @@ public class NewTableSorter extends AbstractTableModel implements IndexConverter
 
     private class SortableHeaderRenderer implements TableCellRenderer
     {
-        private TableCellRenderer mTableCellRenderer;
+        private final TableCellRenderer mTableCellRenderer;
 
         public SortableHeaderRenderer(final TableCellRenderer pTableCellRenderer)
         {
@@ -709,8 +709,8 @@ public class NewTableSorter extends AbstractTableModel implements IndexConverter
 
     private static class Directive
     {
-        private int mColumn;
-        private int mDirection;
+        private final int mColumn;
+        private final int mDirection;
 
         public Directive(final int pColumn, final int pDirection)
         {
@@ -762,7 +762,7 @@ public class NewTableSorter extends AbstractTableModel implements IndexConverter
         }
         for (int i = 0; i < mTableHeader.getTable().getColumnCount(); i++)
         {
-            ((TableRowSorter) ((JTable) mTableHeader.getTable()).getRowSorter()).setSortable(i, false);
+            ((TableRowSorter) mTableHeader.getTable().getRowSorter()).setSortable(i, false);
         }
     }
 

@@ -6,8 +6,8 @@ import net.sf.cuf.model.DelegateAccess;
 public class DoubleDelegateAccess implements DelegateAccess
 {
 
-    private DelegateAccess mDA1;
-    private DelegateAccess mDA2;
+    private final DelegateAccess mDA1;
+    private final DelegateAccess mDA2;
 
     public DoubleDelegateAccess( final DelegateAccess pDA1, final DelegateAccess pDA2)
     {

@@ -13,8 +13,6 @@ import java.util.Map;
  */
 public class OptionDc implements Dc, AppEventSupport, net.sf.cuf.ui.builder.SwingXMLBuilder.Backlink
 {
-    /** our presentation component peer */
-    private OptionPc        mPc;
     /** our mapping helper */
     private SwingXMLBuilder mBuilder;
     /** our parent Dc */
@@ -39,8 +37,9 @@ public class OptionDc implements Dc, AppEventSupport, net.sf.cuf.ui.builder.Swin
     public void init(final Dc pParent, final Map<String, ? super Object>  pArgs)
     {
         mDcParent= (AppEventSupport)pParent;
-        mPc= (OptionPc)mBuilder.getNonVisualObject("OptionPc");
-        mPc.init(this, pArgs);
+        // our presentation component peer
+        OptionPc pc = (OptionPc) mBuilder.getNonVisualObject("OptionPc");
+        pc.init(this, pArgs);
     }
 
     /**

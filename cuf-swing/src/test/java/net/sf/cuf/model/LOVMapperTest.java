@@ -23,11 +23,11 @@ public class LOVMapperTest extends TestCase
         String[] displays= {"M�nchen", "Hamburg", "Wien"};
         lofsHolder.setValue(new List[]{Arrays.asList(keys), Arrays.asList(displays)});
 
-        assertTrue(sil.getIndex()==-1);
+        assertEquals(-1, sil.getIndex());
         sil.selectionHolder().setValue(2);
-        assertTrue(sil.getIndex()==2);
-        assertTrue(domainValue.getValue().equals("44"));
+        assertEquals(2, sil.getIndex());
+        assertEquals("44", domainValue.getValue());
         domainValue.setValue("02");
-        assertTrue(sil.getIndex()==1);
+        assertEquals(1, sil.getIndex());
     }
 }

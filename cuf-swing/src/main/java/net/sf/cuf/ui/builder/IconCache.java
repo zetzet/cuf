@@ -40,7 +40,7 @@ public class IconCache
     public static final String ICON_MODIFIER_SMALL              = "Small";
 
     /** cache for our icons */
-    private Map<String, ImageIcon> mIconCache= new HashMap<>();
+    private final Map<String, ImageIcon> mIconCache= new HashMap<>();
 
     /**
      * Loads an Icon for the handed (relative) name and modifier.

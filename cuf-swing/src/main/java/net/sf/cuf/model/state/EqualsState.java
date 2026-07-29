@@ -15,10 +15,10 @@ import net.sf.cuf.state.AbstractState;
 public class EqualsState extends AbstractState implements ChangeListener
 {
     /** the first value model */
-    private ValueModel<?> mTrigger1;
+    private final ValueModel<?> mTrigger1;
 
     /** the second value model */
-    private ValueModel<?> mTrigger2;
+    private final ValueModel<?> mTrigger2;
 
     /**
      * Constructor
@@ -101,14 +101,7 @@ public class EqualsState extends AbstractState implements ChangeListener
         {
             internalSetEnabled( false);
         }
-        else if (value1.equals( value2))
-        {
-            internalSetEnabled( true);
-        }
-        else
-        {
-            internalSetEnabled( false);
-        }
+        else internalSetEnabled(value1.equals(value2));
     }
 
     /**

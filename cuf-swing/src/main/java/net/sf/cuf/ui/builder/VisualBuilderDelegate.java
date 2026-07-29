@@ -189,7 +189,7 @@ class VisualBuilderDelegate implements SwingXMLBuilder.BuilderDelegate
         if ( decorator != null )
         {
             Object widget = currentWidget.getWidget();
-            String name = (String)mBuilder.getVisualToName().get(widget);
+            String name = mBuilder.getVisualToName().get(widget);
             if ( name != null && widget instanceof Component )
             {
                 // general case is handled by the SwingDecorator
@@ -260,7 +260,7 @@ class VisualBuilderDelegate implements SwingXMLBuilder.BuilderDelegate
                     // remove this mapping, and remove map if this was the
                     // last entry
                     tabMapping.remove(widgetName);
-                    if (tabMapping.size() == 0)
+                    if (tabMapping.isEmpty())
                     {
                         tabbedPane.putClientProperty(SwingXMLBuilder.TABMAPPING_PROPERTY, null);
                     }
@@ -2366,11 +2366,11 @@ class VisualBuilderDelegate implements SwingXMLBuilder.BuilderDelegate
     private static class WidgetElement
     {
         // null or Swing object, or a JFrame/JDialog
-        private Container   mComponent;
+        private final Container   mComponent;
         // null constraint for mComponent
-        private Object      mConstraint;
+        private final Object      mConstraint;
         // null or pseudo widget
-        private PseudoWidget mPseudoWidget;
+        private final PseudoWidget mPseudoWidget;
 
         public WidgetElement(Container pComponent, Object pConstraint)
         {
@@ -2458,7 +2458,7 @@ class VisualBuilderDelegate implements SwingXMLBuilder.BuilderDelegate
 
     private static class BuilderAppendRow extends PseudoWidget
     {
-        private String mRowSpec;
+        private final String mRowSpec;
 
         public BuilderAppendRow(String pRowSpec)
         {

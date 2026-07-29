@@ -11,9 +11,9 @@ import java.lang.reflect.Modifier;
 public class DefaultDispatchTarget<T> implements DispatchTarget<T>
 {
     /** our target object */
-    private Object mTargetObject;
+    private final Object mTargetObject;
     /** the method of our target */
-    private Method mTargetMethod;
+    private final Method mTargetMethod;
 
     /**
      * Create a callback wrapper for the given object and method

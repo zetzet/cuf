@@ -2,6 +2,7 @@ package net.sf.cuf.model;
 
 import java.util.Comparator;
 import java.util.List;
+import java.util.Objects;
 
 import javax.swing.event.ChangeEvent;
 import javax.swing.event.ChangeListener;
@@ -291,7 +292,7 @@ public class SelectionInList<T> extends AbstractValueModel<List<T>>
         // optimize only if there is no forced update
         if (mListHolder==null && !pIsSetForced)
         {
-            if (mList==null ? pValue==null : mList.equals(pValue))
+            if (Objects.equals(mList, pValue))
             {
                 return;
             }

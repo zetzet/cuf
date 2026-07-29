@@ -14,8 +14,6 @@ public class StateDc implements Dc, SwingXMLBuilder.Backlink
 {
     /** the builder that created us */
     private SwingXMLBuilder mBuilder;
-    /** our peer dialog component */
-    private StatePc mPc;
     /** our application */
     private Application     mApp;
 
@@ -36,11 +34,11 @@ public class StateDc implements Dc, SwingXMLBuilder.Backlink
      */
     public void init(final Dc pParent, final Map<String, ? super Object> pArgs)
     {
-        mPc = (StatePc)mBuilder.getNonVisualObject("StatePc");
         mApp= (Application)  pArgs.get(Application.APPLICATION_KEY);
 
         // now initialize our Pc
-        mPc.init(this, pArgs);
+        StatePc pc = (StatePc) mBuilder.getNonVisualObject("StatePc");
+        pc.init(this, pArgs);
 
    }
 

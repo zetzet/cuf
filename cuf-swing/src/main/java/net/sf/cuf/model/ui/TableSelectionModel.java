@@ -12,6 +12,7 @@ import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 
 import static net.sf.cuf.ui.table.CufSorterUtil.attachCufSorterWithHeaderRenderer;
 
@@ -244,7 +245,7 @@ public class TableSelectionModel extends ListTableMapperBase
                                             attributeName.substring(1);
                         // here we do not use the column class that might be defined in the mapping
                         // (messes up with primitive types)
-                        setter = mListEntryClass.getMethod(setterName, new Class[]{getter.getReturnType()});
+                        setter = mListEntryClass.getMethod(setterName, getter.getReturnType());
                     }
                     catch (Exception e)
                     {
@@ -500,18 +501,18 @@ public class TableSelectionModel extends ListTableMapperBase
             final Mapping mapping = (Mapping) pObject;
 
             if (mIsEditable != mapping.mIsEditable) return false;
-            if (mAttributeName != null ? !mAttributeName.equals(mapping.mAttributeName) : mapping.mAttributeName != null)
+            if (!Objects.equals(mAttributeName, mapping.mAttributeName))
                 return false;
-            if (mColumnAlignment != null ? !mColumnAlignment.equals(mapping.mColumnAlignment) : mapping.mColumnAlignment != null)
+            if (!Objects.equals(mColumnAlignment, mapping.mColumnAlignment))
                 return false;
-            if (mColumnClass != null ? !mColumnClass.equals(mapping.mColumnClass) : mapping.mColumnClass != null)
+            if (!Objects.equals(mColumnClass, mapping.mColumnClass))
                 return false;
-            if (mColumnGetter != null ? !mColumnGetter.equals(mapping.mColumnGetter) : mapping.mColumnGetter != null)
+            if (!Objects.equals(mColumnGetter, mapping.mColumnGetter))
                 return false;
-            if (mColumnName != null ? !mColumnName.equals(mapping.mColumnName) : mapping.mColumnName != null)
+            if (!Objects.equals(mColumnName, mapping.mColumnName))
                 return false;
             //noinspection RedundantIfStatement
-            if (mColumnSetter != null ? !mColumnSetter.equals(mapping.mColumnSetter) : mapping.mColumnSetter != null)
+            if (!Objects.equals(mColumnSetter, mapping.mColumnSetter))
                 return false;
 
             return true;

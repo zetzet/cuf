@@ -3,7 +3,12 @@ package net.sf.cuf.fw;
 import javax.swing.SwingUtilities;
 import java.io.FileOutputStream;
 import java.io.PrintWriter;
+import java.nio.file.FileSystems;
 import java.util.Date;
+import java.util.logging.Level;
+import java.util.logging.Logger;
+
+import static java.util.logging.Logger.getLogger;
 
 /**
  * Small helper to display unhandled exceptions and abort the application.
@@ -35,7 +40,7 @@ public class EDTExceptionUtil implements Thread.UncaughtExceptionHandler
 
     /** path of our dump file **/
     private static final String DUMP_FILE_PATH   = System.getProperty("user.home") +
-                                                   System.getProperty("file.separator");
+                                                   FileSystems.getDefault().getSeparator();
     /** suffix of our dump file */
     private static final String DUMP_FILE_POSTFIX= "_dump.txt";
 
@@ -114,7 +119,8 @@ public class EDTExceptionUtil implements Thread.UncaughtExceptionHandler
         {
             sApplication.doStop();
         }
-        System.err.println("could not stop application");
+        Logger logger = getLogger(EDTExceptionUtil.class.getName());
+        logger.log(Level.SEVERE, "could not stop application after catching exception", pThrowable);
     }
     
     /**
@@ -132,7 +138,7 @@ public class EDTExceptionUtil implements Thread.UncaughtExceptionHandler
  
     /**
      * Default implementation of the error reporter,
-     * logs to System.err and tries to write the exception a file in the user directory.
+     * logs via JUL and tries to write the exception a file in the user directory.
      */
     public static class DefaultFatalErrorReporter implements FatalErrorReporter
     {
@@ -142,9 +148,9 @@ public class EDTExceptionUtil implements Thread.UncaughtExceptionHandler
         public void reportFatalError(final Throwable pThrowable)
         {
             String message= "caught an unexpected exception on "+new Date()+" in the EventDispatchThread:";
-            System.err.println(message);
-            pThrowable.printStackTrace(System.err);
-            
+            Logger logger = getLogger(EDTExceptionUtil.class.getName());
+            logger.log(Level.SEVERE, message, pThrowable);
+
             // try to save the information to a file
             //noinspection EmptyCatchBlock
             try

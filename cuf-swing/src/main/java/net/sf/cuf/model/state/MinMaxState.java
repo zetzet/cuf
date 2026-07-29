@@ -29,10 +29,10 @@ public class MinMaxState extends AbstractState implements ChangeListener
     /**
      * null or the max value
      */
-    private Integer mMaxValue;
+    private final Integer mMaxValue;
 
     /** false or true if we should invert the min/max result */
-    private boolean mInvert;
+    private final boolean mInvert;
 
     /**
      * Creates a new RegExpState for the given value model and
@@ -112,14 +112,7 @@ public class MinMaxState extends AbstractState implements ChangeListener
         {
             isEnabled = true;
         }
-        else if (mMaxValue!=null && pValue <=mMaxValue)
-        {
-            isEnabled = true;
-        }
-        else
-        {
-            isEnabled= false;
-        }
+        else isEnabled = mMaxValue != null && pValue <= mMaxValue;
 
         if (mInvert)
         {

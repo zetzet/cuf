@@ -1,5 +1,7 @@
 package net.sf.cuf.xfer;
 
+import java.util.Objects;
+
 /**
  * This class provides the common stuff of all Request classes.
  * It provides delegate and dispatch target handling.
@@ -101,9 +103,9 @@ public abstract class AbstractRequest<T> implements Request<T>
 
         final AbstractRequest abstractRequest = (AbstractRequest) pOther;
 
-        if (mDelegate!=null ? !mDelegate.equals(abstractRequest.mDelegate) : abstractRequest.mDelegate!=null) return false;
+        if (!Objects.equals(mDelegate, abstractRequest.mDelegate)) return false;
         //noinspection RedundantIfStatement
-        if (mTarget  !=null ? !mTarget.equals(abstractRequest.mTarget)     : abstractRequest.mTarget  !=null) return false;
+        if (!Objects.equals(mTarget, abstractRequest.mTarget)) return false;
 
         return true;
     }

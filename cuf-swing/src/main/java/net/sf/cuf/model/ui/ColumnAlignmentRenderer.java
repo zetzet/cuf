@@ -32,7 +32,7 @@ public class ColumnAlignmentRenderer extends DefaultTableCellRenderer
     /**
      * alignment for the recent column
      */
-    private String mColumnAlignment;
+    private final String mColumnAlignment;
 
     /**
      * Default-Constructor. Sets default-alignment "left" for this column.
@@ -101,7 +101,7 @@ public class ColumnAlignmentRenderer extends DefaultTableCellRenderer
             }
             
         } 
-        else if (pValue != null && pValue instanceof Boolean)
+        else if (pValue instanceof Boolean)
         {
             try 
             {

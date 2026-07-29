@@ -65,7 +65,7 @@ public abstract class BasicDialog extends JDialog
 
         if ( pOwner == null )
             throw new IllegalArgumentException("owner must not be null");
-        if ( pKennung == null || pKennung.length() == 0 )
+        if ( pKennung == null || pKennung.isEmpty())
             throw new IllegalArgumentException("kennung must not be null or empty");
         mKennung = pKennung;
 

@@ -521,7 +521,7 @@ public class AbstractValueModelTest extends TestCase
         }
         avm.mValue = null;
         float avmFloat= avm.floatValue();
-        assertTrue("floatValue() must return 0 for value null", avmFloat==0);
+        assertEquals("floatValue() must return 0 for value null", (float)0, avmFloat);
     }
 
     /**
@@ -592,7 +592,7 @@ public class AbstractValueModelTest extends TestCase
         }
         avm.mValue = null;
         double avmDouble= avm.doubleValue();
-        assertTrue("doubleValue() must return 0 for value null", avmDouble==0);
+        assertEquals("doubleValue() must return 0 for value null", (double)0, avmDouble);
     }
 
     /**

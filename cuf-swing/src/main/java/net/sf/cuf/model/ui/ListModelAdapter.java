@@ -1,6 +1,7 @@
 package net.sf.cuf.model.ui;
 
 import java.util.List;
+import java.util.Objects;
 
 import net.sf.cuf.model.DelegateAccess;
 import net.sf.cuf.model.SelectionInList;
@@ -38,7 +39,7 @@ public class ListModelAdapter implements ComboBoxModel, ListSelectionModel
     /** value model holding the list, never null */
     protected SelectionInList<?>  mSelectionInList;
     /** ValueModel to get the attribute, may be null */
-    private DelegateAccess        mAccessValueModel;
+    private final DelegateAccess        mAccessValueModel;
 
     /**
      * Creates a new adapter between a SelectionInList ValueModel
@@ -432,7 +433,7 @@ public class ListModelAdapter implements ComboBoxModel, ListSelectionModel
                 Object item = mAccessValueModel.getValue(list.get(i));
                 // if the items are equal (including null==null);
                 //noinspection ObjectEquality
-                if (pItem==item || (pItem != null && pItem.equals(item)))
+                if (Objects.equals(pItem, item))
                 {
                     index= i;
                     break;

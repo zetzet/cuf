@@ -432,9 +432,8 @@ public class SwingXMLBuilder
             mSwingDecoratorCreated = true;
             // look for ResourceBundles with the right id
             List<ResourceBundle> rbs = new ArrayList<>();
-            for (final Object o : getNameToNonVisual().keySet())
+            for (final String name : getNameToNonVisual().keySet())
             {
-                String name = (String) o;
                 if (name != null && name.startsWith(DEFAULT_ID_RESOURCE))
                 {
                     ResourceBundle rb = (ResourceBundle) getNonVisualObject(name);  // check for correct type
@@ -445,9 +444,9 @@ public class SwingXMLBuilder
             if (!rbs.isEmpty())
             {
                 mSwingDecorator = new SwingDecoratorFunctionality(false, getIconCache());
-                for (final Object rb : rbs)
+                for (final ResourceBundle rb : rbs)
                 {
-                    mSwingDecorator.addBundle((ResourceBundle) rb);
+                    mSwingDecorator.addBundle(rb);
                 }
             }
         }
@@ -1055,7 +1054,7 @@ public class SwingXMLBuilder
             final String pMessagePrefix, final Exception pException,
             final Element pElement)
     {
-        String       CR     = System.getProperty("line.separator");
+        String       CR     = System.lineSeparator();
         int          INDENT = 4;
         String       prefix = (pMessagePrefix==null) ? "no detailed message" : pMessagePrefix;
         StringBuilder sb = new StringBuilder(prefix);
@@ -1162,9 +1161,8 @@ public class SwingXMLBuilder
     public static String getTitleDefaultLocale(final Element pElement)
     {
         String title= null;
-        for (final Object o : pElement.getChildren(TITLE_ELEMENT))
+        for (final Element titleElement : pElement.getChildren(TITLE_ELEMENT))
         {
-            Element titleElement = (Element) o;
             if (isSameLanguage(titleElement, Locale.getDefault()))
             {
                 title = titleElement.getText();

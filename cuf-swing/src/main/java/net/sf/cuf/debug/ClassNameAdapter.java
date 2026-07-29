@@ -14,7 +14,7 @@ public class ClassNameAdapter implements DelegateAccess
         }
         String name = pValue.getClass().getName();
         String packageName = pValue.getClass().getPackage().getName();
-        if (packageName.length()==0)
+        if (packageName.isEmpty())
         {
             return name;
         }

@@ -1,12 +1,16 @@
 package net.sf.cuf.ui.table;
 
+import java.util.Arrays;
 import java.util.Properties;
 import java.util.Set;
 import java.util.HashSet;
 import java.util.Iterator;
+import java.util.logging.Logger;
 import javax.swing.JTable;
 import javax.swing.table.TableColumnModel;
 import javax.swing.table.TableModel;
+
+import static java.util.logging.Logger.getLogger;
 
 /**
  * Helper for setting and getting JTable-Properties such as Order of Columns or Columnwidths.
@@ -34,12 +38,6 @@ public class TableProperties
     private TableProperties()
     {
     }
-
-    /**
-     * @link dependency
-     * @stereotype access
-     */
-    /*#JTable lnkJTable;*/
 
     /**
      * Load (i.e. initialize) the Table with specified Properties.
@@ -93,7 +91,7 @@ public class TableProperties
 
         // setup int-array for users column-ordering
         int[] userPosition = new int[model.getColumnCount()];
-        for (int i = 0; i < userPosition.length; i++) userPosition[i] = -1;
+        Arrays.fill(userPosition, -1);
 
         // fetch users column-ordering from properties into array
         for (int modelIndex = 0, n= userPosition.length; modelIndex < n; modelIndex++)
@@ -131,7 +129,8 @@ public class TableProperties
         if (dataCorrupt)
         {
             //noinspection UseOfSystemOutOrSystemErr
-            System.err.println("table properties corrupt");
+            Logger logger = getLogger(TableProperties.class.getName());
+            logger.warning("table properties corrupt");
             return;
         }
 
@@ -143,7 +142,7 @@ public class TableProperties
 
         // check if userPosition is o.k. (no duplicated indexes, no index
         // larger than size, no missing indexes)
-        Set usedIndexes= new HashSet(userPosition.length);
+        Set<Integer> usedIndexes= new HashSet<>(userPosition.length);
         for (int modelIndex = 0; modelIndex < userPosition.length; modelIndex++)
         {
             if ((userPosition[modelIndex]>=userPosition.length) || (userPosition[modelIndex]<-1))
@@ -226,7 +225,7 @@ public class TableProperties
         prefix = (prefix == null ? TABLE : prefix);
 
         // remove all old data
-        Iterator it= pProperties.keySet().iterator();
+        Iterator<Object> it= pProperties.keySet().iterator();
         while (it.hasNext())
         {
             Object o = it.next();

@@ -20,7 +20,7 @@ public class AppEventManager implements AppEventSupport
      *                  value  methodToCallBack
      * </code>
      */
-    private Map<Class<? extends AppEvent>, Map<Object, AppEventListener>> mBinding;
+    private final Map<Class<? extends AppEvent>, Map<Object, AppEventListener>> mBinding;
 
     /**
      * The constructor creates a new AppEventManager.

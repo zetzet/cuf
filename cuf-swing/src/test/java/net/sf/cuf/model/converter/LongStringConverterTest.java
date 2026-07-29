@@ -29,7 +29,7 @@ public class LongStringConverterTest extends TestCase
         assertEquals( "value must be correct", "9223372036854775807", converter.getValue());
         assertTrue( "converter must be in sync", converter.getSyncState().booleanValue());
         valueHolder.setValue( null);
-        assertEquals( "value must be correct", null, converter.getValue());
+        assertNull("value must be correct", converter.getValue());
         // the following is not intuitive, 
         // but it is the current behaviour, 
         // so we keep it for backwards compatibility
@@ -66,28 +66,28 @@ public class LongStringConverterTest extends TestCase
         // so we keep it for backwards compatibility
         // (I would expect an exception here)
         converter.setValue( "invalid");
-        assertEquals( "value must be substitute", null, valueHolder.getValue());
+        assertNull("value must be substitute", valueHolder.getValue());
         assertFalse( "converter must be out of sync", converter.getSyncState().booleanValue());
         // the following is not intuitive, 
         // but it is the current behaviour, 
         // so we keep it for backwards compatibility
         // (I would expect an exception here)
         converter.setValue( "9223372036854775808");
-        assertEquals( "value must be substitute", null, valueHolder.getValue());
+        assertNull("value must be substitute", valueHolder.getValue());
         assertFalse( "converter must be out of sync", converter.getSyncState().booleanValue());
         // the following is not intuitive, 
         // but it is the current behaviour, 
         // so we keep it for backwards compatibility
         // (I would expect an exception here)
         converter.setValue( "");
-        assertEquals( "value must be substitute", null, valueHolder.getValue());
+        assertNull("value must be substitute", valueHolder.getValue());
         assertFalse( "converter must be out of sync", converter.getSyncState().booleanValue());
         // the following is not intuitive, 
         // but it is the current behaviour, 
         // so we keep it for backwards compatibility
         // (I would expect an exception here)
         converter.setValue( null);
-        assertEquals( "value must be substitute", null, valueHolder.getValue());
+        assertNull("value must be substitute", valueHolder.getValue());
         assertFalse( "converter must be out of sync", converter.getSyncState().booleanValue());
     }
     
@@ -111,7 +111,7 @@ public class LongStringConverterTest extends TestCase
         assertEquals( "value must be correct", "9223372036854775807", converter.getValue());
         assertTrue( "converter must be in sync", converter.getSyncState().booleanValue());
         valueHolder.setValue( null);
-        assertEquals( "value must be correct", null, converter.getValue());
+        assertNull("value must be correct", converter.getValue());
         // the following is not intuitive, 
         // but it is the current behaviour, 
         // so we keep it for backwards compatibility
@@ -294,7 +294,7 @@ public class LongStringConverterTest extends TestCase
         assertEquals( "value must be correct", "9223372036854775807", converter.getValue());
         assertTrue( "converter must be in sync", converter.getSyncState().booleanValue());
         valueHolder.setValue( null);
-        assertEquals( "value must be correct", null, converter.getValue());
+        assertNull("value must be correct", converter.getValue());
         // the following is not intuitive, 
         // but it is the current behaviour, 
         // so we keep it for backwards compatibility
@@ -327,16 +327,16 @@ public class LongStringConverterTest extends TestCase
         assertEquals( "value must be correct", Long.MAX_VALUE, valueHolder.getValue());
         assertTrue( "converter must be in sync", converter.getSyncState().booleanValue());
         converter.setValue( "invalid");
-        assertEquals( "value must be substitute", null, valueHolder.getValue());
+        assertNull("value must be substitute", valueHolder.getValue());
         assertFalse( "converter must be out of sync", converter.getSyncState().booleanValue());
         converter.setValue( "9223372036854775808");
-        assertEquals( "value must be substitute", null, valueHolder.getValue());
+        assertNull("value must be substitute", valueHolder.getValue());
         assertFalse( "converter must be out of sync", converter.getSyncState().booleanValue());
         converter.setValue( "");
-        assertEquals( "value must be substitute", null, valueHolder.getValue());
+        assertNull("value must be substitute", valueHolder.getValue());
         assertFalse( "converter must be out of sync", converter.getSyncState().booleanValue());
         converter.setValue( null);
-        assertEquals( "value must be substitute", null, valueHolder.getValue());
+        assertNull("value must be substitute", valueHolder.getValue());
         assertFalse( "converter must be out of sync", converter.getSyncState().booleanValue());
     }
     
@@ -361,7 +361,7 @@ public class LongStringConverterTest extends TestCase
         assertEquals( "value must be correct", "9223372036854775807", converter.getValue());
         assertTrue( "converter must be in sync", converter.getSyncState().booleanValue());
         valueHolder.setValue( null);
-        assertEquals( "value must be correct", null, converter.getValue());
+        assertNull("value must be correct", converter.getValue());
         // the following is not intuitive, 
         // but it is the current behaviour, 
         // so we keep it for backwards compatibility

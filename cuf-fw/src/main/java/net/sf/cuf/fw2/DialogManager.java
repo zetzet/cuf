@@ -300,9 +300,8 @@ public class DialogManager implements Disposable
      */
     public void dispose(final Map<String, ? super Object> pArgs)
     {
-        for (final Object o : mKnownDialogs.values())
+        for (final DialogDescription dialogDescription : mKnownDialogs.values())
         {
-            DialogDescription dialogDescription = (DialogDescription) o;
             Object dc = dialogDescription.getDc();
             if (dc instanceof Disposable)
             {

@@ -238,11 +238,10 @@ implements PropertyChangeListener
      */
     public TableColumn getInvisibleColumn(final int pModelIndex)
     {
-        for (final Object invisibleColumn : mInvisibleColumns)
+        for (final TableColumn invisibleColumn : mInvisibleColumns)
         {
-            TableColumn t = (TableColumn) invisibleColumn;
-            if (t.getModelIndex() == pModelIndex)
-                return t;
+            if (invisibleColumn.getModelIndex() == pModelIndex)
+                return invisibleColumn;
         }
         return null;
     }

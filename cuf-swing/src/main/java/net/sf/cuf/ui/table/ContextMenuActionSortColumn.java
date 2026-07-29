@@ -10,7 +10,7 @@ package net.sf.cuf.ui.table;
 public class ContextMenuActionSortColumn
 extends ContextMenuAction
 {
-    private boolean mAscending;
+    private final boolean mAscending;
 
     public ContextMenuActionSortColumn(final boolean pAscending)
     {

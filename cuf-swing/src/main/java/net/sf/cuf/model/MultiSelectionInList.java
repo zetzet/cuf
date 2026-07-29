@@ -396,9 +396,9 @@ public class MultiSelectionInList<T> extends AbstractValueModel<List<? extends T
         // first we gather all the old selected index values
         int[] oldSelectedIndexes = new int[mSelectedIndexSet.size()];
         int i=0;
-        for (Iterator iter = mSelectedIndexSet.iterator(); iter.hasNext(); i++)
+        for (Iterator<Integer> iter = mSelectedIndexSet.iterator(); iter.hasNext(); i++)
         {
-            oldSelectedIndexes[i] = (Integer) iter.next();
+            oldSelectedIndexes[i] = iter.next();
         }
         
         // go through the old list and try to find matches
@@ -525,7 +525,7 @@ public class MultiSelectionInList<T> extends AbstractValueModel<List<? extends T
         {
             referenceMap.put( pList.get(i), pReferenceOrder[i]);
         }
-        pList.sort((Comparator<T>) Comparator.comparing(referenceMap::get));
+        pList.sort(Comparator.comparing(referenceMap::get));
     }
 
     /**
@@ -818,9 +818,9 @@ public class MultiSelectionInList<T> extends AbstractValueModel<List<? extends T
             // find the correct position in our list
             // we take advantage of the sorted set of indexes
             int indexInOurList = 0;
-            for (Iterator iter = mSelectedIndexSet.iterator(); iter.hasNext(); indexInOurList++)
+            for (Iterator<Integer> iter = mSelectedIndexSet.iterator(); iter.hasNext(); indexInOurList++)
             {
-                int index = (Integer) iter.next();
+                int index = iter.next();
                 if (index>indexInBaseList)
                 {
                     break; // we've found our place (indexInOurList is the correct place)
@@ -908,7 +908,7 @@ public class MultiSelectionInList<T> extends AbstractValueModel<List<? extends T
                 /**
                  * the base iterator we use for the basic stuff
                  */
-                private Iterator mSelectedValuesIterator = mSelectedValuesList.iterator();
+                private final Iterator mSelectedValuesIterator = mSelectedValuesList.iterator();
                 
                 /**
                  * the last value a call to {@link #next()} returned.
@@ -1260,9 +1260,8 @@ public class MultiSelectionInList<T> extends AbstractValueModel<List<? extends T
                 mSelectedIndexSet.add(element);
             }
             // our set is sorted - simply compile the values list
-            for (final Object aMSelectedIndexSet : mSelectedIndexSet)
+            for (final Integer indexInBaseList : mSelectedIndexSet)
             {
-                int indexInBaseList = (Integer) aMSelectedIndexSet;
                 mSelectedValuesList.add(baseList.get(indexInBaseList));
             }
             signalSelectionChange();
@@ -1374,9 +1373,9 @@ public class MultiSelectionInList<T> extends AbstractValueModel<List<? extends T
             // find the correct position in our selection
             // we take advantage of the sorted set of indexes
             int indexInOurList = 0;
-            for (Iterator iter = mSelectedIndexSet.iterator(); iter.hasNext(); indexInOurList++)
+            for (Iterator<Integer> iter = mSelectedIndexSet.iterator(); iter.hasNext(); indexInOurList++)
             {
-                int index = (Integer) iter.next();
+                int index = iter.next();
                 if (index> pIndexInBaseList)
                 {
                     break; // we've found our place (indexInOurList is the correct place)
@@ -1463,7 +1462,7 @@ public class MultiSelectionInList<T> extends AbstractValueModel<List<? extends T
                 /**
                  * the base iterator we use for the basic stuff
                  */
-                private Iterator<Integer> mSelectedIndexIterator = mSelectedIndexSet.iterator();
+                private final Iterator<Integer> mSelectedIndexIterator = mSelectedIndexSet.iterator();
                 
                 /**
                  * the last value a call to {@link #next()} returned.
@@ -1541,9 +1540,9 @@ public class MultiSelectionInList<T> extends AbstractValueModel<List<? extends T
             // find our index
             // we take advantage of the sorted set of indexes
             int indexInOurList = 0;
-            for (Iterator iter = mSelectedIndexSet.iterator(); iter.hasNext(); indexInOurList++)
+            for (Iterator<Integer> iter = mSelectedIndexSet.iterator(); iter.hasNext(); indexInOurList++)
             {
-                int index = (Integer) iter.next();
+                int index = iter.next();
                 if (index==indexInBaseList)
                 {
                     break; // we've found our place (indexInOurList is the correct place)
@@ -1577,9 +1576,9 @@ public class MultiSelectionInList<T> extends AbstractValueModel<List<? extends T
             // loop through a copy of our existing elements (backwards for convenience)
             boolean changed = false;
             List<Integer> indexesToRemove = new ArrayList<>(mSelectedIndexSet);
-            for (Iterator iter = indexesToRemove.iterator(); iter.hasNext();)
+            for (Iterator<Integer> iter = indexesToRemove.iterator(); iter.hasNext();)
             {
-                Integer index = (Integer) iter.next();
+                Integer index = iter.next();
                 if (pCollection.contains( index))
                 {
                     iter.remove(); // we found it in the given collection - don't keep it in our to remove list
@@ -1587,9 +1586,8 @@ public class MultiSelectionInList<T> extends AbstractValueModel<List<? extends T
                 
             }
             // now remove the identified elements
-            for (final Object anIndexesToRemove : indexesToRemove)
+            for (final Integer index : indexesToRemove)
             {
-                Integer index = (Integer) anIndexesToRemove;
                 changed |= removeElementInternal(index);
             }
             if (changed)

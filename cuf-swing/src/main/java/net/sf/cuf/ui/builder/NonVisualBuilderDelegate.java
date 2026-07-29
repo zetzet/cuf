@@ -35,9 +35,8 @@ class NonVisualBuilderDelegate implements SwingXMLBuilder.BuilderDelegate
         try
         {
             List<Element> objects= pElement.getChildren();
-            for (final Object object1 : objects)
+            for (final Element element : objects)
             {
-                Element element = (Element) object1;
                 String objectType = element.getName();
 
                 // object or action or resource we create
@@ -172,37 +171,32 @@ class NonVisualBuilderDelegate implements SwingXMLBuilder.BuilderDelegate
         String tooltip    = null;
         String iconRelName= null;
 
-        for (final Object o5 : pElement.getChildren(SwingXMLBuilder.TEXT_ELEMENT))
+        for (final Element textElement : pElement.getChildren(SwingXMLBuilder.TEXT_ELEMENT))
         {
-            Element textElement = (Element) o5;
             if (mBuilder.isSameLanguage(textElement))
                 name = textElement.getTextTrim();
         }
 
-        for (final Object o4 : pElement.getChildren(SwingXMLBuilder.ACCELERATOR_ELEMENT))
+        for (final Element acceleratorElement : pElement.getChildren(SwingXMLBuilder.ACCELERATOR_ELEMENT))
         {
-            Element acceleratorElement = (Element) o4;
             if (mBuilder.isSameLanguage(acceleratorElement))
                 accelerator = acceleratorElement.getTextTrim();
         }
 
-        for (final Object o3 : pElement.getChildren(SwingXMLBuilder.MNEMONIC_ELEMENT))
+        for (final Element mnemonicElement : pElement.getChildren(SwingXMLBuilder.MNEMONIC_ELEMENT))
         {
-            Element mnemonicElement = (Element) o3;
             if (mBuilder.isSameLanguage(mnemonicElement))
                 mnemonic = mnemonicElement.getTextTrim();
         }
 
-        for (final Object o2 : pElement.getChildren(SwingXMLBuilder.TOOLTIP_ELEMENT))
+        for (final Element tooltipElement : pElement.getChildren(SwingXMLBuilder.TOOLTIP_ELEMENT))
         {
-            Element tooltipElement = (Element) o2;
             if (mBuilder.isSameLanguage(tooltipElement))
                 tooltip = tooltipElement.getTextTrim();
         }
 
-        for (final Object o1 : pElement.getChildren(SwingXMLBuilder.ICON_ELEMENT))
+        for (final Element iconRelNameElement : pElement.getChildren(SwingXMLBuilder.ICON_ELEMENT))
         {
-            Element iconRelNameElement = (Element) o1;
             if (mBuilder.isSameLanguage(iconRelNameElement))
             {
                 iconRelName = iconRelNameElement.getAttributeValue(SwingXMLBuilder.NAME_ATTRIBUTE);
@@ -231,12 +225,12 @@ class NonVisualBuilderDelegate implements SwingXMLBuilder.BuilderDelegate
             }
 
             Integer mnemonicInteger= null;
-            if ((mnemonic!=null) && (mnemonic.length()>0))
+            if ((mnemonic!=null) && (!mnemonic.isEmpty()))
             {
                 mnemonicInteger= (int) Character.toUpperCase(mnemonic.charAt(0));
             }
             KeyStroke keyStroke= null;
-            if ((accelerator!=null) && (accelerator.length()>0))
+            if ((accelerator!=null) && (!accelerator.isEmpty()))
             {
                 keyStroke= KeyStroke.getKeyStroke(accelerator);
             }
@@ -254,9 +248,8 @@ class NonVisualBuilderDelegate implements SwingXMLBuilder.BuilderDelegate
         }
 
         // now extract optional action information
-        for (final Object o : pElement.getChildren(SwingXMLBuilder.PROPERTY_ELEMENT))
+        for (final Element element : pElement.getChildren(SwingXMLBuilder.PROPERTY_ELEMENT))
         {
-            Element element = (Element) o;
             String key = element.getAttributeValue(SwingXMLBuilder.KEY_ATTRIBUTE);
             if (key == null)
             {

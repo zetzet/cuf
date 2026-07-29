@@ -82,11 +82,6 @@ public class StartupSocketCommunicator
     private Thread mShutdownHook;
 
     /**
-     * the thread we use for listening to the server socket
-     */
-    private ServerCommunicatorSocketThread mServerSocketThread;
-    
-    /**
      * the socket that we listen to (server mode only), read only after the constructor
      */
     private ServerSocket mServerSocket;
@@ -94,7 +89,7 @@ public class StartupSocketCommunicator
     /**
      * the contact handler that is called by other instances, must not be null, read only after the constructor
      */
-    private ContactHandler mContactHandler;
+    private final ContactHandler mContactHandler;
 
     /**
      * the last exception encountered (both in client and server mode)
@@ -330,8 +325,9 @@ public class StartupSocketCommunicator
         mServerMode = true;
         mServerStopRequested = false;
         mServerStopped = false;
-        mServerSocketThread = new ServerCommunicatorSocketThread();
-        mServerSocketThread.start();
+        // the thread we use for listening to the server socket
+        ServerCommunicatorSocketThread serverSocketThread = new ServerCommunicatorSocketThread();
+        serverSocketThread.start();
     }
 
     /**
@@ -547,7 +543,7 @@ public class StartupSocketCommunicator
         /**
          * the socket that was opened
          */
-        private Socket mSocket;
+        private final Socket mSocket;
         /**
          * Constructor
          * @param pSocket the socket that was opened

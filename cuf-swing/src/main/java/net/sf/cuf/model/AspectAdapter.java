@@ -251,7 +251,7 @@ public class AspectAdapter<T, S> extends AbstractValueModel<T>
                       final ValueModel<? extends S> pTrigger, final String pAspectName,
                       final String pGetterPrefix, final String pSetterPrefix)
     {
-        if ((pAspectName==null) || (pAspectName.length()==0))
+        if ((pAspectName==null) || (pAspectName.isEmpty()))
             throw new IllegalArgumentException("aspect string must not be null or empty");
 
         mSource       = pSource;

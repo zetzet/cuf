@@ -53,12 +53,12 @@ public class DispatcherAction extends AbstractAction
         this();
 
         Integer mnemonic= null;
-        if ((pEntryMnemonic!=null) && (pEntryMnemonic.length()>0))
+        if ((pEntryMnemonic!=null) && (!pEntryMnemonic.isEmpty()))
         {
             mnemonic= (int) Character.toUpperCase(pEntryMnemonic.charAt(0));
         }
         KeyStroke keyStroke= null;
-        if ((pEntryAccelerator!=null) && (pEntryAccelerator.length()>0))
+        if ((pEntryAccelerator!=null) && (!pEntryAccelerator.isEmpty()))
         {
             keyStroke= KeyStroke.getKeyStroke(pEntryAccelerator);
         }
@@ -91,7 +91,7 @@ public class DispatcherAction extends AbstractAction
     {
         KeyStroke keyStroke= (KeyStroke)getValue(ACCELERATOR_KEY);
         return (keyStroke == null) ? null :
-               (new Character(keyStroke.getKeyChar())).toString();
+               Character.toString(keyStroke.getKeyChar());
     }
 
     /**

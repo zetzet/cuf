@@ -1,5 +1,7 @@
 package net.sf.cuf.model;
 
+import java.util.Objects;
+
 /**
  * A ValueHolder object holds a value (any Object). The value can
  * be changed via setValue() and accessed vai getValue(). Whenever
@@ -50,7 +52,7 @@ public class ValueHolder<T> extends AbstractValueModel<T> implements ValueModel<
         // optimize only if there is no forced update
         if (!pIsSetForced)
         {
-            if ((mValue != null ? mValue.equals(pValue) : pValue == null || pValue.equals(mValue)))
+            if (Objects.equals(mValue, pValue))
             {
                 // nothing changed
                 return;

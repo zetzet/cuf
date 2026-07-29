@@ -5,6 +5,7 @@ import net.sf.cuf.appevent.AppEventSupport;
 import net.sf.cuf.appevent.AppEventUtil;
 import net.sf.cuf.appevent.BindEvent;
 import net.sf.cuf.fw.Dc;
+import net.sf.cuf.fw.EDTExceptionUtil;
 
 import javax.swing.JComponent;
 import javax.swing.JDialog;
@@ -20,6 +21,9 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.logging.Logger;
+
+import static java.util.logging.Logger.getLogger;
 
 /**
  * The AbstractSwingAppPc implements the common stuff of the AppPc interface.
@@ -137,9 +141,10 @@ public abstract class AbstractSwingAppPc implements AppPc
         }
         else
         {
-            if (pEvent.getToolBarButtons().size()>0)
+            if (!pEvent.getToolBarButtons().isEmpty())
             {
-                System.err.println("derived class forgot to set our tool bar");
+                Logger logger = getLogger(this.getClass().getName());
+                logger.warning("derived class forgot to set our tool bar");
             }
         }
 
@@ -294,9 +299,10 @@ public abstract class AbstractSwingAppPc implements AppPc
         }
         else
         {
-            if (pEvent.getMenus().size()>0)
+            if (!pEvent.getMenus().isEmpty())
             {
-                System.err.println("derived class forgot to set our menu bar");
+                Logger logger = getLogger(this.getClass().getName());
+                logger.warning("derived class forgot to set our menu bar");
             }
         }
     }
@@ -321,7 +327,8 @@ public abstract class AbstractSwingAppPc implements AppPc
         }
         if ((frame==null) && (dialog==null))
         {
-            System.err.println("derived class forgot to set our frame/dialog");
+            Logger logger = getLogger(this.getClass().getName());
+            logger.warning("derived class forgot to set our frame/dialog");
             return;
         }
 
@@ -379,7 +386,8 @@ public abstract class AbstractSwingAppPc implements AppPc
         }
         else
         {
-            System.err.println("derived class forgot to set our status label");
+            Logger logger = getLogger(this.getClass().getName());
+            logger.warning("derived class forgot to set our status label");
         }
     }
 

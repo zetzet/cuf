@@ -1,40 +1,44 @@
 package net.sf.cuf.ui;
 
-import java.util.Map;
-import java.util.HashMap;
-import java.util.Iterator;
-import java.lang.reflect.Method;
-import java.lang.reflect.Modifier;
-import java.lang.reflect.InvocationTargetException;
-import java.awt.event.ActionEvent;
-import java.awt.event.ActionListener;
-import java.awt.event.FocusEvent;
-import java.awt.event.FocusListener;
+import javax.swing.AbstractButton;
+import javax.swing.JComboBox;
+import javax.swing.JComponent;
+import javax.swing.JList;
+import javax.swing.JSlider;
+import javax.swing.JSpinner;
+import javax.swing.JTabbedPane;
+import javax.swing.JTable;
+import javax.swing.JTextField;
+import javax.swing.JTree;
+import javax.swing.ListSelectionModel;
+import javax.swing.event.CaretEvent;
+import javax.swing.event.CaretListener;
 import javax.swing.event.ChangeEvent;
 import javax.swing.event.ChangeListener;
+import javax.swing.event.DocumentEvent;
+import javax.swing.event.DocumentListener;
 import javax.swing.event.ListSelectionEvent;
 import javax.swing.event.ListSelectionListener;
 import javax.swing.event.TreeSelectionEvent;
 import javax.swing.event.TreeSelectionListener;
-import javax.swing.event.CaretEvent;
-import javax.swing.event.CaretListener;
-import javax.swing.event.DocumentListener;
-import javax.swing.event.DocumentEvent;
+import javax.swing.text.Document;
+import javax.swing.text.JTextComponent;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
+import java.awt.event.FocusEvent;
+import java.awt.event.FocusListener;
 import java.beans.PropertyChangeEvent;
 import java.beans.PropertyChangeListener;
-import javax.swing.JList;
-import javax.swing.JTree;
-import javax.swing.JSlider;
-import javax.swing.JTable;
-import javax.swing.JComboBox;
-import javax.swing.JComponent;
-import javax.swing.JTextField;
-import javax.swing.AbstractButton;
-import javax.swing.ListSelectionModel;
-import javax.swing.JTabbedPane;
-import javax.swing.JSpinner;
-import javax.swing.text.JTextComponent;
-import javax.swing.text.Document;
+import java.lang.reflect.InvocationTargetException;
+import java.lang.reflect.Method;
+import java.lang.reflect.Modifier;
+import java.util.HashMap;
+import java.util.Iterator;
+import java.util.Map;
+import java.util.logging.Level;
+import java.util.logging.Logger;
+
+import static java.util.logging.Logger.getLogger;
 
 /**
  * The SwingConnectionManager singelton makes the Swing callback handling
@@ -160,7 +164,7 @@ public class SwingConnectionManager implements
 
         public String toString()
         {
-            return mSource.toString() + mEventClass.toString();
+            return mSource.toString() + mEventClass;
         }
     }
 
@@ -174,7 +178,7 @@ public class SwingConnectionManager implements
     private static class Target
     {
         /** the target to call, never null */
-        private Object  mTarget;
+        private final Object  mTarget;
         /** the method for the target, never null */
         private Method  mMethod;
         /** flag if we deleiver the event during calling the target method */
@@ -286,6 +290,9 @@ public class SwingConnectionManager implements
 
     /** shared no class argument array. */
     private static final Class<?>[]  NO_CLASS_ARGS= {};
+
+    /** our logger */
+    private static final Logger sLog = getLogger(SwingConnectionManager.class.getName());
 
     /**
      * SwingConnectionManager is modeled as a singelton, so we have need
@@ -968,9 +975,7 @@ public class SwingConnectionManager implements
                     {
                         // very strange, we just log a warning, so that any cleanup
                         // code doesn't get an exception
-                        //noinspection StringContatenationInLoop
-                        System.err.println("WARNING: SwingConnectionManager.removeConnection() "+
-                            "internal error for target "+pTarget);
+                        sLog.log(Level.WARNING, "don't know how to remove a connection to target "+pTarget+", will ignore it");
                     }
                     // remove the mapping
                     it.remove();
@@ -1045,9 +1050,7 @@ public class SwingConnectionManager implements
         else
         {
             // very strange, print at least a warning
-            System.err.println(
-                "WARNING: SwingConnectionManager.actionPerformed()" +
-                " called from unknown source");
+            sLog.warning("SwingConnectionManager.actionPerformed() called from unknown source "+actionSource);
         }
     }
 
@@ -1078,9 +1081,7 @@ public class SwingConnectionManager implements
         else
         {
             // very strange, print at least a warning
-            System.err.println(
-                "WARNING: SwingConnectionManager.stateChanged()" +
-                " called from unknown source");
+            sLog.warning("SwingConnectionManager.stateChanged() called from unknown source "+changeSource);
         }
     }
 
@@ -1111,9 +1112,7 @@ public class SwingConnectionManager implements
         else
         {
             // very strange, print at least a warning
-            System.err.println(
-                "WARNING: SwingConnectionManager.valueChanged(TreeSelectionEvent)" +
-                " called from unknown source");
+            sLog.warning("SwingConnectionManager.valueChanged(TreeSelectionEvent) called from unknown source "+treeSelectionSource);
         }
     }
 
@@ -1144,9 +1143,7 @@ public class SwingConnectionManager implements
         else
         {
             // very strange, print at least a warning
-            System.err.println(
-                "WARNING: SwingConnectionManager.valueChanged(ListSelectionEvent)" +
-                " called from unknown source"+listSelectionSource);
+            sLog.warning("SwingConnectionManager.valueChanged(ListSelectionEvent) called from unknown source "+listSelectionSource);
         }
     }
 
@@ -1177,9 +1174,7 @@ public class SwingConnectionManager implements
         else
         {
             // very strange, print at least a warning
-            System.err.println(
-                "WARNING: SwingConnectionManager.caretUpdate(CaretEvent)" +
-                " called from unknown source"+caretSource);
+            sLog.warning("SwingConnectionManager.caretUpdate(CaretEvent) called from unknown source "+caretSource);
         }
     }
 
@@ -1222,9 +1217,7 @@ public class SwingConnectionManager implements
         else
         {
             // very strange, print at least a warning
-            System.err.println(
-                "WARNING: SwingConnectionManager.focusLost/Gained(FocusEvent)" +
-                " called from unknown source"+focusSource);
+            sLog.warning("SwingConnectionManager.focusLost/Gained(FocusEvent) called from unknown source "+focusSource);
         }
     }
 
@@ -1255,9 +1248,7 @@ public class SwingConnectionManager implements
         else
         {
             // very strange, print at least a warning
-            System.err.println(
-                "WARNING: SwingConnectionManager.propertyChange(PropertyChangeEvent)" +
-                " called from unknown source"+propertyChangeSource);
+            sLog.warning("SwingConnectionManager.propertyChange(PropertyChangeEvent) called from unknown source "+propertyChangeSource);
         }
     }
 
@@ -1320,9 +1311,7 @@ public class SwingConnectionManager implements
         else
         {
             // very strange, print at least a warning
-            System.err.println(
-                "WARNING: SwingConnectionManager.processDocumentChange(DocumentEvent)" +
-                " called from unknown source"+documentEventSource);
+            sLog.warning("SwingConnectionManager.processDocumentChange(DocumentEvent) called from unknown source "+documentEventSource);
         }
     }
 }

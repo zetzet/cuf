@@ -16,9 +16,9 @@ import java.text.ParsePosition;
 public class FormatConverter<OwnT, SubjectT> extends AbstractTypeConverter<OwnT, SubjectT>  implements TypeConverter<OwnT, SubjectT>
 {
     /** the format we use to convert our subjects value from/to */
-    private Format  mFormat;
+    private final Format  mFormat;
     /** marker if we invert the parsing/formatting logic */
-    private boolean mInvert;
+    private final boolean mInvert;
 
     /**
      * Create a new converter with the handed subject.

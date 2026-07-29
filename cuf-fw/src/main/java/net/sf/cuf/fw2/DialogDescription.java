@@ -1,17 +1,16 @@
 package net.sf.cuf.fw2;
 
+import net.sf.cuf.fw.Application;
+import net.sf.cuf.fw.Dc;
+
 import java.io.IOException;
 import java.io.InputStream;
 import java.util.ArrayList;
 import java.util.HashMap;
-import java.util.Iterator;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Properties;
-
-import net.sf.cuf.fw.Application;
-import net.sf.cuf.fw.Dc;
 
 /**
  * Small helper class that stores the meta data about a dialog. It is
@@ -200,10 +199,8 @@ public class DialogDescription
         if (pApp==null)
             throw new IllegalArgumentException("application must not be null");
 
-        for (final Object o : pKnownDialogs.values())
+        for (final DialogDescription description : pKnownDialogs.values())
         {
-            DialogDescription description = (DialogDescription) o;
-
             // check if we can re-use the Dc
             Dc dc = description.getDc();
             if (dc == null)
@@ -292,11 +289,12 @@ public class DialogDescription
         Class<? extends Dc> dialogClass;
         try
         {
+            //noinspection unchecked
             dialogClass= (Class<? extends Dc>)Thread.currentThread().getContextClassLoader().loadClass(pDialogClassName);
         }
-        catch (Exception ignored)
+        catch (Exception cause)
         {
-            throw new IllegalArgumentException("could not load class " + pDialogClassName, ignored);
+            throw new IllegalArgumentException("could not load class " + pDialogClassName, cause);
         }
         setDialogClass(dialogClass);
     }

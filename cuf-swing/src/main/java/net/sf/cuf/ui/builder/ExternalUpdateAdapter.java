@@ -11,7 +11,7 @@ import javax.swing.event.ChangeListener;
 public class ExternalUpdateAdapter implements ChangeListener
 {
     /** our VM to call back, never null */
-    private ExternalUpdate mExternalUpdate;
+    private final ExternalUpdate mExternalUpdate;
 
     /**
      * Create a new adapter

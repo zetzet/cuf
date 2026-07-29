@@ -9,6 +9,8 @@ import net.sf.cuf.model.ValueHolder;
 import net.sf.cuf.examples.model.AppData;
 
 import java.io.InputStream;
+import java.util.Date;
+import java.util.List;
 import java.util.Map;
 import java.util.HashMap;
 import java.util.ArrayList;
@@ -20,13 +22,10 @@ import java.util.ArrayList;
 public class UseCase4Dc extends AbstractDialogDc implements DialogDc
 {
     /** our presentation peer */
-    private UseCase4Pc      mPc;
-
-    /** the builder that created our Pc and UI */
-    private SwingXMLBuilder mBuilder;
+    private UseCase4Pc              mPc;
 
     /** the value model containing our dialogs data (a List with Date entries) */
-    private ValueModel      mDates;
+    private ValueModel<List<Date>>  mDates;
 
     /**
      * This method is called by the parent dialog controller during
@@ -37,19 +36,19 @@ public class UseCase4Dc extends AbstractDialogDc implements DialogDc
      */
     public void init(final Dc pParent, final Map<String, ? super Object> pArgs)
     {
-        Map myArgs= new HashMap(pArgs);
+        Map<String, ? super Object> myArgs= new HashMap<>(pArgs);
         super.init(pParent, myArgs);
 
         // init the dates value model
-        mDates= new ValueHolder(new ArrayList());
+        mDates= new ValueHolder<>(new ArrayList<>());
 
         // load our Pc and its UI
         InputStream in= Thread.currentThread().getContextClassLoader().getResourceAsStream(AppData.XML_APP_UC4_NAME);
-        Map         nonVisual= new HashMap();
+        Map<String, ? super Object> nonVisual= new HashMap<>();
         nonVisual.put("UseCase4Dc", this);
         nonVisual.put("DatesVM", mDates);
-        mBuilder= SwingXMLBuilder.create(in, nonVisual);
-        mPc= (UseCase4Pc)mBuilder.getNonVisualObject("UseCase4Pc");
+        SwingXMLBuilder builder = SwingXMLBuilder.create(in, nonVisual);
+        mPc= (UseCase4Pc) builder.getNonVisualObject("UseCase4Pc");
 
         mPc.init(this, myArgs);
     }
@@ -83,7 +82,7 @@ public class UseCase4Dc extends AbstractDialogDc implements DialogDc
         System.out.println("UseCase4Dc.doPassivate");
 
         // we forget all dates when we are passivated
-        mDates.setValue(new ArrayList());
+        mDates.setValue(new ArrayList<>());
     }
 
     /**

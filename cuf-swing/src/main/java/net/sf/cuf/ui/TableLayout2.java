@@ -130,7 +130,7 @@ public class TableLayout2 extends TableLayout
 
             for (Map.Entry<String, String> stringStringEntry : mSymbolicCR.entrySet())
             {
-                Map.Entry entry = (Map.Entry) stringStringEntry;
+                Map.Entry entry = stringStringEntry;
                 constraintString = constraintString.replaceAll((String) entry.getKey(),
                                                                entry.getValue().toString());
             }

@@ -15,7 +15,7 @@ extends ContextMenuAction
     public static final int EDGE_RIGHT = 2;
 
     /** Mode of this instance. Must be {@link #EDGE_LEFT} or {@link #EDGE_RIGHT}. */
-    private int mode;
+    private final int mode;
 
     /**
      * Constructor.

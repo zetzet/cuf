@@ -1,14 +1,14 @@
 package net.sf.cuf.examples.model.uc3;
 
+import net.sf.cuf.examples.model.AppData;
+import net.sf.cuf.fw.Dc;
 import net.sf.cuf.fw2.AbstractDialogDc;
 import net.sf.cuf.fw2.DialogDc;
 import net.sf.cuf.ui.builder.SwingXMLBuilder;
-import net.sf.cuf.fw.Dc;
-import net.sf.cuf.examples.model.AppData;
 
-import java.util.Map;
-import java.util.HashMap;
 import java.io.InputStream;
+import java.util.HashMap;
+import java.util.Map;
 
 /**
  * This dialog is an example of a simple modal dialog.
@@ -21,8 +21,6 @@ public class ModalDc extends AbstractDialogDc implements DialogDc
     /** Key for the parent argument. */
     static final String PARENT_KEY= "parent";
 
-    // the builder that created our Pc and UI
-    private SwingXMLBuilder mBuilder;
     // our presentation peer
     private ModalPc         mPc;
     // null or the result of the modal dialog
@@ -35,11 +33,11 @@ public class ModalDc extends AbstractDialogDc implements DialogDc
 
         // load our Pc and its UI
         InputStream in= Thread.currentThread().getContextClassLoader().getResourceAsStream(AppData.XML_APP_MODAL_NAME);
-        Map         nonVisual= new HashMap();
+        Map<String, ? super Object> nonVisual= new HashMap<>();
         nonVisual.put("ModalDc", this);
-        mBuilder= SwingXMLBuilder.create(in, nonVisual);
-        mPc= (ModalPc)mBuilder.getNonVisualObject("ModalPc");
-        Map args= new HashMap(pArgs);
+        SwingXMLBuilder builder = SwingXMLBuilder.create(in, nonVisual);
+        mPc= (ModalPc) builder.getNonVisualObject("ModalPc");
+        Map<String, ? super Object> args= new HashMap<>(pArgs);
         args.put(PARENT_KEY, pParent);
         mPc.init(this, args);
 

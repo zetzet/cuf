@@ -19,7 +19,7 @@ import net.sf.cuf.state.AbstractState;
 public class CollectionFilledState extends AbstractState implements ChangeListener
 {
     /** the ValueModel we are responsible for, never null */
-    private ValueModel<Collection<?>> mTrigger;
+    private final ValueModel<Collection<?>> mTrigger;
 
     /**
      * Create a new CollectionFilledState, the given ValueModel serves as a

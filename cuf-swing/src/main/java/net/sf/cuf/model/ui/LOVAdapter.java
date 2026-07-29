@@ -20,6 +20,7 @@ import java.util.Collections;
 import java.util.Enumeration;
 import java.awt.event.ActionListener;
 import java.awt.event.ActionEvent;
+import java.util.Objects;
 
 /**
  * A LOVAdapter connects a model of a JList, a JComboBox or a JRadioBox ButtonGroup
@@ -720,7 +721,7 @@ public class LOVAdapter implements ListSelectionModel, ComboBoxModel, ActionList
         {
             Object item = mDisplayedItems.get(i);
             //noinspection ObjectEquality
-            if (pItem==item || (pItem != null && pItem.equals(item)))
+            if (Objects.equals(pItem, item))
             {
                 index= i;
                 break;

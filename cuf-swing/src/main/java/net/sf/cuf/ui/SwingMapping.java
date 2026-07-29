@@ -220,7 +220,7 @@ public class SwingMapping
             sb.append(entry.getKey());
             sb.append(" = ");
             sb.append(entry.getValue().getClass().getName());
-            sb.append(System.getProperty("line.separator"));
+            sb.append(System.lineSeparator());
         }
         return sb.toString();
     }

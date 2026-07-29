@@ -2,6 +2,7 @@ package net.sf.cuf.examples.model.uc1;
 
 import java.io.Serializable;
 import java.util.Date;
+import java.util.Objects;
 
 /**
  * Small "dump" JavaBean-like transport container for data with a copy constructor.
@@ -91,12 +92,10 @@ public class UserData implements Serializable
 
         final UserData userData = (UserData) o;
 
-        if (mBorn != null ? !mBorn.equals(userData.mBorn) : userData.mBorn != null) return false;
-        if (mFirstName != null ? !mFirstName.equals(userData.mFirstName) : userData.mFirstName != null) return false;
-        if (mLastName != null ? !mLastName.equals(userData.mLastName) : userData.mLastName != null) return false;
-        if (mMiddleName != null ? !mMiddleName.equals(userData.mMiddleName) : userData.mMiddleName != null) return false;
-
-        return true;
+        if (!Objects.equals(mBorn, userData.mBorn)) return false;
+        if (!Objects.equals(mFirstName, userData.mFirstName)) return false;
+        if (!Objects.equals(mLastName, userData.mLastName)) return false;
+        return Objects.equals(mMiddleName, userData.mMiddleName);
     }
 
     public int hashCode()

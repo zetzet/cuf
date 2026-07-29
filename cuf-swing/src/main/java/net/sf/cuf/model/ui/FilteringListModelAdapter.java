@@ -7,6 +7,7 @@ import java.awt.event.KeyEvent;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
+import java.util.Objects;
 
 import javax.swing.AbstractListModel;
 import javax.swing.ComboBoxModel;
@@ -351,7 +352,7 @@ public class FilteringListModelAdapter
             }
             else
             {
-                Object object = ((List) mSil.getValue()).get(index);
+                Object object = mSil.getValue().get(index);
                 return getValueFromObject(object);
             }
         }
@@ -401,7 +402,7 @@ public class FilteringListModelAdapter
      */
     public int getIndexByObject(final Object pItem)
     {
-        List list = (List) mSil.getValue();
+        List list = mSil.getValue();
         if (list == null)
         {
             return -1;
@@ -412,7 +413,7 @@ public class FilteringListModelAdapter
             for (int i = 0, n = list.size(); i < n; i++)
             {
                 Object item = mDelegateAccess.getValue(list.get(i));
-                if (pItem == item || pItem != null && pItem.equals(item))
+                if (Objects.equals(pItem, item))
                 {
                     index = i;
                     break;
@@ -474,7 +475,7 @@ public class FilteringListModelAdapter
         mInSelectionChange = true;
         try
         {
-            List list = (List) mSil.getValue();
+            List list = mSil.getValue();
             if (list == null)
             {
                 return;

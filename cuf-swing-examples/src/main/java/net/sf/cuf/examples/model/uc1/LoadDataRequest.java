@@ -23,7 +23,7 @@ import java.text.DateFormat;
  */
 public class LoadDataRequest extends AbstractRequest<List<UserData>> implements RequestDelegate<List<UserData>>
 {
-    private int mDummyDataCounter;
+    private final int mDummyDataCounter;
 
     public LoadDataRequest(final int pDummyDataCounter)
     {

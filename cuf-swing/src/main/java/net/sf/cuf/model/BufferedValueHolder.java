@@ -1,8 +1,9 @@
 package net.sf.cuf.model;
 
-import javax.swing.event.ChangeListener;
 import javax.swing.event.ChangeEvent;
+import javax.swing.event.ChangeListener;
 import java.lang.reflect.Constructor;
+import java.util.Objects;
 
 /**
  * A BufferedValueHolder is a ValueModel that buffers the value
@@ -112,6 +113,7 @@ public class BufferedValueHolder<T> extends AbstractValueModel<T>
         T value= mSubject.getValue();
         if (mCloneSubjectValue && (value!=null))
         {
+            //noinspection unchecked
             Class<? extends T> valueClass= (Class<? extends T>)value.getClass();
             try
             {
@@ -147,9 +149,7 @@ public class BufferedValueHolder<T> extends AbstractValueModel<T>
         // optimize only if there is no forced update
         if (!pIsSetForced)
         {
-            //noinspection ObjectEquality
-            if ((mBufferedValue==pValue) ||
-                (mBufferedValue!= null ? mBufferedValue.equals(pValue) : pValue.equals(mBufferedValue)))
+            if (Objects.equals(mBufferedValue, pValue))
             {
                 // nothing changed
                 return;
@@ -187,8 +187,7 @@ public class BufferedValueHolder<T> extends AbstractValueModel<T>
     {
         checkDisposed();
         Object originalValue= mSubject.getValue();
-        return (originalValue==null ? (mBufferedValue==null):
-                                      originalValue.equals(mBufferedValue));
+        return (Objects.equals(originalValue, mBufferedValue));
     }
 
     /**
@@ -223,7 +222,7 @@ public class BufferedValueHolder<T> extends AbstractValueModel<T>
         }
         else
         {
-            doWrite= Boolean.valueOf((String) newTriggerValue);
+            doWrite= Boolean.parseBoolean((String) newTriggerValue);
         }
 
         if (doWrite)

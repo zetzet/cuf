@@ -153,7 +153,7 @@ public class DocumentAdapter implements ChangeListener, DocumentListener
     private void propagateStateChange(final String pContent)
     {
         // optimize if nothing changes, pContent is never null due to getVMValue
-        if ((mDocument.getLength()==0) && (pContent.length()==0))
+        if ((mDocument.getLength()==0) && (pContent.isEmpty()))
         {
             return;
         }

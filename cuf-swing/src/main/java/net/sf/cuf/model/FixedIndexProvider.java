@@ -6,7 +6,7 @@ package net.sf.cuf.model;
 public class FixedIndexProvider implements IndexProvider
 {
     /** our index */
-    private int mIndex;
+    private final int mIndex;
 
     /**
      * Create a new FixedIndexProvider with the provided index.

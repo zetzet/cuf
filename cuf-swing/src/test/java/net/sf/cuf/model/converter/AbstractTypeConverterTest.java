@@ -196,7 +196,7 @@ public class AbstractTypeConverterTest extends TestCase
             fail( "Did not expect exception but silent ignore");
         }
         assertFalse( "must be out of sync", tc.getSyncState().booleanValue());
-        assertEquals( "subject must be unchanged", null, valueHolder.getValue());
+        assertNull("subject must be unchanged", valueHolder.getValue());
     }
     
     /**

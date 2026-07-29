@@ -38,7 +38,7 @@ public class MultiSelectionListModelAdapter implements ListModel, ListSelectionM
     // value model holding the list, never null
     protected MultiSelectionInList mMultiSelectionInList;
     // ValueModel to get the attribute, may be null
-    private DelegateAccess         mAccessValueModel;
+    private final DelegateAccess         mAccessValueModel;
 
     /**
      * Creates a new adapter between a MultiSelectionInList ValueModel
@@ -105,7 +105,7 @@ public class MultiSelectionListModelAdapter implements ListModel, ListSelectionM
         mInSelectionChange = true;
         try
         {
-            List baseList = (List) mMultiSelectionInList.getValue();
+            List baseList = mMultiSelectionInList.getValue();
             int maxIndex = -1;
             if (baseList!=null)
             {
@@ -316,7 +316,7 @@ public class MultiSelectionListModelAdapter implements ListModel, ListSelectionM
         {
             return null;
         }
-        List    list = (List) mMultiSelectionInList.getValue();
+        List    list = mMultiSelectionInList.getValue();
         Object  value= list.get(pIndex);
         if (mAccessValueModel != null)
         {
@@ -329,7 +329,7 @@ public class MultiSelectionListModelAdapter implements ListModel, ListSelectionM
     {   
         if (mMultiSelectionInList.getValue() != null)
         {
-            return ((List) mMultiSelectionInList.getValue()).size();
+            return mMultiSelectionInList.getValue().size();
         }      
         return 0;
 	}

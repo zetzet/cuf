@@ -907,7 +907,7 @@ class DataBindingBuilderDelegate implements SwingXMLBuilder.BuilderDelegate
                 catch (Exception e)
                 {
                     throw SwingXMLBuilder.createException("could not read mapping for the tableadapter"+
-                                                          errorInfo.toString(),
+                                                          errorInfo,
                                                           e, element);
                 }
             }
@@ -1060,13 +1060,13 @@ class DataBindingBuilderDelegate implements SwingXMLBuilder.BuilderDelegate
         String         modelRef     = pElement.getAttributeValue(SwingXMLBuilder.MODELREF_ATTRIBUTE);
         ValueModel<?>  valueModel   = getValueModel(pElement, modelRef, pBuilder);
         String         componentName= pElement.getAttributeValue(SwingXMLBuilder.WIDGETREF_ATTRIBUTE);
-        Object         component    = pBuilder.getComponentByAnyName(componentName);
-        if (!(component instanceof JComponent))
+        JComponent     component    = pBuilder.getComponentByAnyName(componentName);
+        if (component == null)
         {
             throw SwingXMLBuilder.createException("no JComponent found for "+componentName, pElement);
         }
 
-        return new ToolTipAdapter(valueModel, (JComponent)component);
+        return new ToolTipAdapter(valueModel, component);
     }
 
     /**

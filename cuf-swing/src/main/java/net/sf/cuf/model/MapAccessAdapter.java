@@ -12,7 +12,7 @@ import java.util.StringTokenizer;
 public class MapAccessAdapter implements AspectAccessAdapter
 {
     // the keys for the map, never null
-    private String[] mKeys;
+    private final String[] mKeys;
 
     /**
      * Creates a new adapter for a Map-based source.

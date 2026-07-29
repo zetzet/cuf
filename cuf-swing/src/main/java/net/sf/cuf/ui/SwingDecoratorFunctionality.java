@@ -9,6 +9,8 @@ import java.util.MissingResourceException;
 import java.util.Enumeration;
 import java.text.MessageFormat;
 import java.awt.Component;
+import java.util.logging.Level;
+import java.util.logging.Logger;
 import javax.swing.Icon;
 import javax.swing.ImageIcon;
 import javax.swing.KeyStroke;
@@ -22,6 +24,8 @@ import javax.swing.Action;
 import javax.swing.text.JTextComponent;
 import javax.swing.JPanel;
 import javax.swing.border.TitledBorder;
+
+import static java.util.logging.Logger.getLogger;
 
 /**
  * This classes helps a lot for I18N management, and acts as a decorator for
@@ -214,7 +218,7 @@ public class SwingDecoratorFunctionality
             return null;
 
         String value= mMultiBundle.getValue(key);
-        if (value.length()>0)
+        if (!value.isEmpty())
             return value.charAt(0);
         else
             return null;
@@ -606,7 +610,7 @@ public class SwingDecoratorFunctionality
     public static class MultiResourceBundle
     {
         /** Map for all key/value pairs, key and value are never null */
-        private Map<String, String> mMap = new HashMap<>();
+        private final Map<String, String> mMap = new HashMap<>();
 
         /**
          * Adds all non-null String key/value pairs of a bundle to
@@ -623,8 +627,8 @@ public class SwingDecoratorFunctionality
             }
             catch (MissingResourceException e)
             {
-                System.err.println("SwingDecorator.MultiResourceBundle: could not get bundle "+
-                                   pBaseName+ "\n got exception:\n" + e);
+                Logger logger = getLogger(this.getClass().getName());
+                logger.log(Level.WARNING, "SwingDecorator.MultiResourceBundle: could not get bundle "+ pBaseName+ ", will ignore exception", e );
                 return;
             }
             addBundle(bundle);
@@ -651,9 +655,8 @@ public class SwingDecoratorFunctionality
                 }
                 catch (Exception e)
                 {
-                    //noinspection StringContatenationInLoop
-                    System.err.println("SwingDecorator.MultiResourceBundle: problems evaluating "+
-                                       value+ "\n got (and ignored) exception:\n" + e);
+                    Logger logger = getLogger(this.getClass().getName());
+                    logger.log(Level.WARNING, "SwingDecorator.MultiResourceBundle: problems evaluating "+ value+ ", got (and ignored) exception", e);
                 }
                 if (key != null && value != null)
                 {

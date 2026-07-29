@@ -21,9 +21,6 @@ public class UseCase3Dc extends AbstractDialogDc implements DialogDc
     /** our presentation peer */
     private UseCase3Pc mPc;
 
-    /** the builder that created our Pc and UI */
-    private SwingXMLBuilder mBuilder;
-
     /**
      * This method is called by the parent dialog controller during
      * the initialisation phase of an application.<br>
@@ -37,16 +34,16 @@ public class UseCase3Dc extends AbstractDialogDc implements DialogDc
 
         // load + init our modal dialog
         Application app= (Application)pArgs.get(Application.APPLICATION_KEY);
-        Map knownDialogs= DialogDescription.loadKnownDialogs(AppData.UC3_DIALOGS);
+        Map<String, DialogDescription> knownDialogs= DialogDescription.loadKnownDialogs(AppData.UC3_DIALOGS);
         DialogDescription.initDialogs(knownDialogs, app, this, pArgs);
         mDialogManager.setKnownDialogs(knownDialogs);
 
         // load our Pc and its UI
         InputStream in= Thread.currentThread().getContextClassLoader().getResourceAsStream(AppData.XML_APP_UC3_NAME);
-        Map         nonVisual= new HashMap();
+        Map<String, ? super Object> nonVisual= new HashMap<>();
         nonVisual.put("UseCase3Dc", this);
-        mBuilder= SwingXMLBuilder.create(in, nonVisual);
-        mPc= (UseCase3Pc)mBuilder.getNonVisualObject("UseCase3Pc");
+        SwingXMLBuilder builder = SwingXMLBuilder.create(in, nonVisual);
+        mPc= (UseCase3Pc) builder.getNonVisualObject("UseCase3Pc");
         mPc.init(this, pArgs);
     }
 

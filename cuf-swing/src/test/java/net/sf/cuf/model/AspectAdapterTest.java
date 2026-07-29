@@ -162,15 +162,15 @@ public class AspectAdapterTest extends TestCase
         AspectAdapter aspect7= new AspectAdapter(myHolderA, null, new MixedAccessAdapter("mother.father.name"), "mother.father.name");
         AspectAdapter aspect8= new AspectAdapter(myHolderA, "mother.mother.name");
         AspectAdapter aspect9= new AspectAdapter(myHolderA, null, new MixedAccessAdapter("mother.mother.name"), "mother.mother.name");
-        assertTrue(aspect1.getValue().equals("meA"));
-        assertTrue(aspect2.getValue().equals("pa"));
+        assertEquals("meA", aspect1.getValue());
+        assertEquals("pa", aspect2.getValue());
         System.out.println("aspect3 = " + aspect3.getValue());
-        assertTrue(aspect4.getValue().equals("grandpa1"));
-        assertTrue(aspect5.getValue().equals("grandma1"));
+        assertEquals("grandpa1", aspect4.getValue());
+        assertEquals("grandma1", aspect5.getValue());
         System.out.println("aspect6 = " + aspect6.getValue());
-        assertTrue(aspect7.getValue().equals("grandpa2"));
+        assertEquals("grandpa2", aspect7.getValue());
         System.out.println("aspect8 = " + aspect8.getValue());
-        assertTrue(aspect9.getValue().equals("grandma2"));
+        assertEquals("grandma2", aspect9.getValue());
 
         // tests MethodAccessAdapter
         ValueHolder myHolderB= new ValueHolder(meB);
@@ -178,10 +178,10 @@ public class AspectAdapterTest extends TestCase
         AspectAdapter aspect11= new AspectAdapter(myHolderB, "mother.name");
         AspectAdapter aspect12= new AspectAdapter(myHolderB, "mother.father.name");
         AspectAdapter aspect13= new AspectAdapter(myHolderB, "mother.mother.name");
-        assertTrue(aspect10.getValue().equals("meB"));
-        assertTrue(aspect11.getValue().equals("ma"));
-        assertTrue(aspect12.getValue().equals("grandpa2"));
-        assertTrue(aspect13.getValue().equals("grandma2"));
+        assertEquals("meB", aspect10.getValue());
+        assertEquals("ma", aspect11.getValue());
+        assertEquals("grandpa2", aspect12.getValue());
+        assertEquals("grandma2", aspect13.getValue());
     }
 
     /**

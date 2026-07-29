@@ -400,9 +400,9 @@ implements AncestorListener
     implements Runnable
     {
         /** Component from which we received the mouse click. */
-        private Component mComponent;
+        private final Component mComponent;
         /** Position of the mouse click relative to {@link #mComponent}. */
-        private Point     mPosition;
+        private final Point     mPosition;
 
         /**
          * Constructor.
@@ -512,7 +512,7 @@ implements AncestorListener
         throws IllegalStateException
         {
             Window frame = SwingUtilities.windowForComponent(getTable());
-            if ( frame == null || !(frame instanceof Frame) )
+            if (!(frame instanceof Frame))
             {
                 throw new IllegalStateException("the table this context menu works on must reside in a java.awt.Frame");
             }
