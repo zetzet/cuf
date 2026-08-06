@@ -1,25 +1,21 @@
 package net.sf.cuf.csvviewfx.about;
 
 import javafx.scene.layout.StackPane;
+import net.sf.cuf.csvviewfx.Version;
 import net.sf.cuf.fw.Dc;
 import net.sf.cuf.fw.Pc;
 import javafx.animation.FadeTransition;
-import javafx.animation.SequentialTransitionBuilder;
+import javafx.animation.SequentialTransition;
 import javafx.animation.Transition;
-import javafx.event.ActionEvent;
-import javafx.event.EventHandler;
 import javafx.fxml.FXML;
 import javafx.scene.Scene;
 import javafx.scene.control.Label;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
-import javafx.scene.input.MouseEvent;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
-import javafx.stage.WindowEvent;
 import javafx.util.Duration;
 import net.sf.cuf.csvviewfx.AppData;
-import net.sf.cuf.csvviewfx.Version;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -125,9 +121,7 @@ public class AboutPc implements Pc
         fadeInTransition.setFromValue(0.0);
         fadeInTransition.setToValue(1.0);
 
-        return SequentialTransitionBuilder.create()
-                .children(fadeOutTransition, fadeInTransition)
-                .build();
+        return new SequentialTransition(fadeOutTransition, fadeInTransition);
     }
 
     /**
