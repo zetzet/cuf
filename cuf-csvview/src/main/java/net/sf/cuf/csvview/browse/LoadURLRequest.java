@@ -11,10 +11,10 @@ import java.net.URL;
 /**
  * A LoadURLRequest creates a CSVTableModel.
  */
-public class LoadURLRequest<T> extends AbstractLoadRequest<T> implements LoadDataRequest<T>
+public class LoadURLRequest extends AbstractLoadRequest implements LoadDataRequest
 {
     /** URL as string, never null */
-    private String      mURLName;
+    private final String      mURLName;
 
     /**
      * Creates a new LoadURLRequest, the CSV data is loaded in execute()
@@ -40,9 +40,9 @@ public class LoadURLRequest<T> extends AbstractLoadRequest<T> implements LoadDat
      * @return a DefaultResponse with a FilteredTableModel as its result if
      *         everything worked, or an Exception as its error if we got problems
      */
-    public Response<T> execute()
+    public Response<FilteredTableModel> execute()
     {
-        DefaultResponse<T> response= new DefaultResponse<>();
+        DefaultResponse<FilteredTableModel> response= new DefaultResponse<>();
         try
         {
             URL         url  = new URL(mURLName);

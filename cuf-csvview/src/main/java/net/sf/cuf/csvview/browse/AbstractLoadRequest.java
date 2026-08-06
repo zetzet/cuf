@@ -1,11 +1,12 @@
 package net.sf.cuf.csvview.browse;
 
+import net.sf.cuf.csvview.util.FilteredTableModel;
 import net.sf.cuf.xfer.AbstractRequest;
 
 /**
- * Commmon base class for loading.
+ * Common base class for loading.
  */
-public abstract class AbstractLoadRequest<T> extends AbstractRequest<T>
+public abstract class AbstractLoadRequest extends AbstractRequest<FilteredTableModel>
 {
     /** true if the first row contains the header */
     protected boolean     mFirstRowIsHeader;

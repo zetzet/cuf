@@ -12,10 +12,10 @@ import java.io.InputStream;
 /**
  * A LoadFileRequest creates a CSVTableModel.
  */
-public class LoadFileRequest<T> extends AbstractLoadRequest<T> implements LoadDataRequest<T>
+public class LoadFileRequest extends AbstractLoadRequest implements LoadDataRequest
 {
     /** file we should load the data from, never null */
-    private File        mFile;
+    private final File        mFile;
 
     /**
      * Creates a new LoadFileRequest, the CSV data is loaded in execute() from
@@ -41,9 +41,9 @@ public class LoadFileRequest<T> extends AbstractLoadRequest<T> implements LoadDa
      * @return a DefaultResponse with a FilteredTableModel as its result if
      *         everything worked, or an Exception as its error if we got problems
      */
-    public Response<T> execute()
+    public Response<FilteredTableModel> execute()
     {
-        DefaultResponse<T> response= new DefaultResponse<>();
+        DefaultResponse<FilteredTableModel> response= new DefaultResponse<>();
         try
         {
             InputStream   input= new FileInputStream(mFile);

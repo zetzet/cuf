@@ -11,10 +11,10 @@ import java.io.File;
 /**
  * A LoadTreeRequest creates a FilteredObservableList.
  */
-public class LoadTreeRequest<T> extends AbstractRequest<T> implements LoadDataRequest<T>
+public class LoadTreeRequest extends AbstractRequest<FilteredObservableList> implements LoadDataRequest
 {
     /** the directory node we start from */
-    private File mRootNode;
+    private final File mRootNode;
 
     /**
      * Creates a new LoadTreeRequest, the tree is loaded in execute().
@@ -36,9 +36,9 @@ public class LoadTreeRequest<T> extends AbstractRequest<T> implements LoadDataRe
      * @return a DefaultResponse with a FilteredObservableList as its result if
      *         everything worked, or an Exception as its error if we got problems
      */
-    public Response<T> execute()
+    public Response<FilteredObservableList> execute()
     {
-        DefaultResponse<T> response= new DefaultResponse<>();
+        DefaultResponse<FilteredObservableList> response= new DefaultResponse<>();
         try
         {
             FilteredObservableList model= new TreeFilteredObservableList(mRootNode);

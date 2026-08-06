@@ -57,18 +57,31 @@ public class AppData
     /** default for the encoding name String app property */
     public static final String ENCODING_NAME_DEFAULT   = "Cp1252";
 
+    /** key for the window size width */
     public static final String DEFAULT_WIDTH_KEY     = "windowsize.width";
+    /** default value of the window size width */
     public static final String DEFAULT_WIDTH         = "800";
+    /** key for the window size height */
     public static final String DEFAULT_HEIGHT_KEY    = "windowsize.height";
+    /** default value of the window size height */
     public static final String DEFAULT_HEIGHT        = "450";
+    /** key for the window size x key */
     public static final String DEFAULT_X_KEY         = "windowsize.x";
+    /** default value of the window size x position */
     public static final String DEFAULT_X             = "40";
+    /** key for the window size y key */
     public static final String DEFAULT_Y_KEY         = "windowsize.y";
+    /** default value of the window size y position */
     public static final String DEFAULT_Y             = "30";
+    /** key for the file open directory */
     public static final String DEFAULT_DIR_KEY       = "fileopen.dir";
+    /** default value of the file open directory */
     public static final String DEFAULT_DIR           = ".";
+    /** key for the autofilter */
     public static final String DEFAULT_AUTOFILTER_KEY= "autofilter";
+    /** default value of the auto filter */
     public static final String DEFAULT_AUTOFILTER    = "true";
+    /** key for the filter */
     public static final String DEFAULT_FILTER_KEY    = "filter";
 
     /** shared file chooser filter */

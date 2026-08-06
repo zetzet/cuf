@@ -7,16 +7,15 @@ import net.sf.cuf.xfer.Response;
 
 import java.io.File;
 import java.io.FileInputStream;
-import java.io.IOException;
 import java.io.InputStream;
 
 /**
  * A LoadFileRequest creates a CsvFileredObservableList.
  */
-public class LoadFileRequest<T> extends AbstractLoadRequest<T> implements LoadDataRequest<T>
+public class LoadFileRequest extends AbstractLoadRequest implements LoadDataRequest
 {
     /** file we should load the data from, never null */
-    private File        mFile;
+    private final File        mFile;
 
     /**
      * Creates a new LoadFileRequest, the CSV data is loaded in execute() from
@@ -42,30 +41,17 @@ public class LoadFileRequest<T> extends AbstractLoadRequest<T> implements LoadDa
      * @return a DefaultResponse with a FilteredObservableList as its result if
      *         everything worked, or an Exception as its error if we got problems
      */
-    public Response<T> execute()
+    public Response<FilteredObservableList> execute()
     {
-        DefaultResponse<T> response= new DefaultResponse<>();
-        InputStream     input   = null;
-        try
+        DefaultResponse<FilteredObservableList> response= new DefaultResponse<>();
+        try (InputStream input = new FileInputStream(mFile))
         {
-            input= new FileInputStream(mFile);
-            FilteredObservableList model= new CsvFileredObservableList(input, mFirstRowIsHeader, mCSVSeparator, mEncoding);
+            FilteredObservableList model = new CsvFileredObservableList(input, mFirstRowIsHeader, mCSVSeparator, mEncoding);
             response.setResult(model);
         }
         catch (Exception e)
         {
             response.setError(e);
-        }
-        finally
-        {
-            if (input!=null)
-            {
-                try
-                {
-                    input.close();
-                }
-                catch (IOException ignored) { }
-            }
         }
 
         return response;

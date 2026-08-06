@@ -119,14 +119,14 @@ public class MainDc implements Dc, AppEventSupport
             boolean firstRowIsHeader= Boolean.valueOf(mApplication.getProperty(AppData.FIRST_ROW_IS_HEADER_KEY, AppData.FIRST_ROW_IS_HEADER_DEFAULT));
             String seperator        = mApplication.getProperty(AppData.CSV_SEPARATOR_KEY, AppData.CSV_SEPARATOR_DEFAULT);
             String encoding         = mApplication.getProperty(AppData.ENCODING_NAME_KEY, AppData.ENCODING_NAME_DEFAULT);
-            request= new LoadFileRequest<>(file, firstRowIsHeader, seperator, encoding);
+            request= new LoadFileRequest(file, firstRowIsHeader, seperator, encoding);
 
 
         }
         else
         {
             File tree= new File(mApplication.getProperty(AppData.TREE_NAME_KEY, AppData.TREE_NAME_DEFAULT));
-            request= new LoadTreeRequest<>(tree);
+            request= new LoadTreeRequest(tree);
         }
 
         return request;
@@ -157,7 +157,7 @@ public class MainDc implements Dc, AppEventSupport
                 mApplication.getProperty(AppData.CSV_SEPARATOR_KEY, AppData.CSV_SEPARATOR_DEFAULT);
         String encoding=
                 mApplication.getProperty(AppData.ENCODING_NAME_KEY, AppData.ENCODING_NAME_DEFAULT);
-        Request request = new LoadFileRequest(pFile, firstRowIsHeader, seperator, encoding);
+        Request<FilteredObservableList> request = new LoadFileRequest(pFile, firstRowIsHeader, seperator, encoding);
         request.setDispatchTarget(this::loadResponse);
         mDispatcher.asyncDispatchInEDT(request);
     }
@@ -169,7 +169,7 @@ public class MainDc implements Dc, AppEventSupport
      */
     public void openTree(final File pDirectory)
     {
-        Request<FilteredObservableList> request= new LoadTreeRequest<>(pDirectory);
+        Request<FilteredObservableList> request= new LoadTreeRequest(pDirectory);
         request.setDispatchTarget(this::loadResponse);
         mDispatcher.asyncDispatchInEDT(request);
     }

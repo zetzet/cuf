@@ -11,10 +11,10 @@ import java.io.File;
 /**
  * A LoadTreeRequest creates a FilteredTableModel.
  */
-public class LoadTreeRequest<T> extends AbstractRequest<T> implements LoadDataRequest<T>
+public class LoadTreeRequest extends AbstractRequest<FilteredTableModel> implements LoadDataRequest
 {
     /** the file node we start from */
-    private File  mFile;
+    private final File  mFile;
 
     /**
      * Creates a new LoadTreeRequest, the tree is loaded in execute().
@@ -51,9 +51,9 @@ public class LoadTreeRequest<T> extends AbstractRequest<T> implements LoadDataRe
      * @return a DefaultResponse with a FilteredTableModel as its result if
      *         everything worked, or an Exception as its error if we got problems
      */
-    public Response<T> execute()
+    public Response<FilteredTableModel> execute()
     {
-        DefaultResponse<T> response= new DefaultResponse<>();
+        DefaultResponse<FilteredTableModel> response= new DefaultResponse<>();
         try
         {
             FilteredTableModel model= new TreeTableModel(mFile);

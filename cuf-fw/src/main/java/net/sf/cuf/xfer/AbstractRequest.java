@@ -6,6 +6,7 @@ import java.util.Objects;
  * This class provides the common stuff of all Request classes.
  * It provides delegate and dispatch target handling.
  * In most cases, a derived class must only implement the execute() method.
+ * @param <T> Generic type of the {@link Response}, see {@link #execute()}.
  */
 public abstract class AbstractRequest<T> implements Request<T>
 {

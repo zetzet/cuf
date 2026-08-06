@@ -1,11 +1,12 @@
 package net.sf.cuf.csvviewfx.main;
 
+import net.sf.cuf.csvviewfx.data.FilteredObservableList;
 import net.sf.cuf.xfer.AbstractRequest;
 
 /**
- * Commmon base class for loading.
+ * Common base class for loading.
  */
-public abstract class AbstractLoadRequest<T> extends AbstractRequest<T>
+public abstract class AbstractLoadRequest extends AbstractRequest<FilteredObservableList>
 {
     /** true if the first row contains the header */
     protected boolean     mFirstRowIsHeader;
