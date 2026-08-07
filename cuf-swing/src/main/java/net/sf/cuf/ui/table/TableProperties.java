@@ -134,11 +134,7 @@ public class TableProperties
             return;
         }
 
-        SortingTable sortingTable= null;
-        if (pTable instanceof SortingTable)
-        {
-            sortingTable= (SortingTable)pTable;
-        }
+        SortingTable sortingTable = (pTable instanceof SortingTable table) ? table : null;
 
         // check if userPosition is o.k. (no duplicated indexes, no index
         // larger than size, no missing indexes)
@@ -180,10 +176,8 @@ public class TableProperties
         }
 
         // restore load last sortorder, if tableModel is a TableSorter
-        if (model instanceof TableSorter)
+        if (model instanceof TableSorter sorter)
         {
-            TableSorter sorter = (TableSorter) model;
-
             for (int prio = 0; prio < sorter.getColumnCount(); prio++)
             {
                 for (int column = 0; column < sorter.getColumnCount(); column++)
@@ -251,16 +245,16 @@ public class TableProperties
             {
                 pProperties.put(prefix + WIDTH_KEY + modelIndex, String.valueOf(tableColumnModel.getColumn(viewIndex).getWidth()));
             }
-            else if (pTable instanceof SortingTable)
+            else if (pTable instanceof SortingTable sortingTable)
             {
-                pProperties.put(prefix + WIDTH_KEY + modelIndex, String.valueOf(((SortingTable) pTable).getInvisibleColumn(modelIndex).getWidth()));
+                pProperties.put(prefix + WIDTH_KEY + modelIndex, String.valueOf(sortingTable.getInvisibleColumn(modelIndex).getWidth()));
             }
         }
 
         // store current sortorder, if tableModel is a TableSorter
-        if (model instanceof TableSorter)
+        if (model instanceof TableSorter tableSorter)
         {
-            TableSortInfo sortedColumns = ((TableSorter) model).getSortInfo();
+            TableSortInfo sortedColumns = tableSorter.getSortInfo();
 
             for (int prio = 0; prio < sortedColumns.size(); prio++)
             {

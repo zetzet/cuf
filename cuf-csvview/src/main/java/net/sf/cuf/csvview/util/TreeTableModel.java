@@ -2,6 +2,7 @@ package net.sf.cuf.csvview.util;
 
 import javax.swing.table.AbstractTableModel;
 import java.io.File;
+import java.time.Instant;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
@@ -18,13 +19,13 @@ import java.util.regex.PatternSyntaxException;
 public class TreeTableModel extends AbstractTableModel implements FilteredTableModel
 {
     /** total number of rows */
-    private int mRowCount;
+    private final int        mRowCount;
     /** number of rows after applying the filter */
-    private int        mFilteredRows;
+    private int              mFilteredRows;
     /** mapper from filtered rows to rows in mData */
-    private int[]      mFilteredRowsIndexMapper;
+    private final int[]      mFilteredRowsIndexMapper;
     /** data of our model */
-    private Object[][] mData;
+    private final Object[][] mData;
 
     /** our table headers. */
     public static final String[] HEADER     = {"path",       "name",       "size",     "last modified"};
@@ -75,7 +76,7 @@ public class TreeTableModel extends AbstractTableModel implements FilteredTableM
         row[0]= pCurrentNode.getPath();
         row[1]= pCurrentNode.getName();
         row[2]= pCurrentNode.length();
-        row[3]= new Date(pCurrentNode.lastModified());
+        row[3]= Date.from(Instant.ofEpochMilli(pCurrentNode.lastModified()));
         pRows.add(row);
 
         if (pCurrentNode.isDirectory())

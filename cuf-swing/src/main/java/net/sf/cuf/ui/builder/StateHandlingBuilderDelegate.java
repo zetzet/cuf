@@ -63,30 +63,23 @@ class StateHandlingBuilderDelegate implements SwingXMLBuilder.BuilderDelegate
         for (final Element element : statehandlings)
         {
             String objectType = element.getName();
-            Object object = null;
-
             // get id
             String id = element.getAttributeValue(SwingXMLBuilder.ID_ATTRIBUTE);
 
             // <!ELEMENT statehandling (state|expression|stateAdapter|setstate)*>
-            switch (objectType)
+            Object object = switch (objectType)
             {
-                case SwingXMLBuilder.STATE_ELEMENT:
-                    object = createState(element, id, pBuilder);
-                    break;
-                case SwingXMLBuilder.EXPRESSION_ELEMENT:
-                    object = createStateExpression(element, id, pBuilder);
-                    break;
-                case SwingXMLBuilder.STATEADAPTER_ELEMENT:
-                    object = createStateAdapter(element, id, pBuilder);
-                    break;
-                case SwingXMLBuilder.SETSTATE_ELEMENT:
+                case SwingXMLBuilder.STATE_ELEMENT -> createState(element, id, pBuilder);
+                case SwingXMLBuilder.EXPRESSION_ELEMENT -> createStateExpression(element, id, pBuilder);
+                case SwingXMLBuilder.STATEADAPTER_ELEMENT -> createStateAdapter(element, id, pBuilder);
+                case SwingXMLBuilder.SETSTATE_ELEMENT ->
+                {
                     setState(element, id, pBuilder);
-                    break;
-                default:
-                    throw SwingXMLBuilder.createException("unknown state handling " + objectType,
-                                                          element);
-            }
+                    yield null;
+                }
+                default -> throw SwingXMLBuilder.createException("unknown state handling " + objectType,
+                                                                  element);
+            };
 
             // put it in our builder's map
             if ((id != null) && (object != null))
@@ -136,7 +129,7 @@ class StateHandlingBuilderDelegate implements SwingXMLBuilder.BuilderDelegate
                 // use default constructor
                 try
                 {
-                    state= (State)customClass.newInstance();
+                    state = (State) customClass.getDeclaredConstructor().newInstance();
                 }
                 catch (Exception e)
                 {
@@ -260,36 +253,24 @@ class StateHandlingBuilderDelegate implements SwingXMLBuilder.BuilderDelegate
                                                           pElement);
                 }
             }
-            if (ref==null)
+            state = switch (ref)
             {
-                throw SwingXMLBuilder.createException("selected state ref ("+refId+") is not known",
-                                                      pElement);
-            }
-            else if (ref instanceof JList)
-            {
-                state= new SwingListSelectionState((JList)ref, index, reverseIndex);
-            }
-            else if (ref instanceof JTable)
-            {
-                state= new SwingListSelectionState((JTable)ref, index, reverseIndex);
-            }
-            else if (ref instanceof JComboBox)
-            {
-                state= new SwingListSelectionState((JComboBox)ref, index, reverseIndex);
-            }
-            else
-            {
-                throw SwingXMLBuilder.createException("selected state ref ("+refId+") is not a JList/JTable/JComboBox",
-                                                      pElement);
-            }
+                case null -> throw SwingXMLBuilder.createException("selected state ref ("+refId+") is not known",
+                                                                    pElement);
+                case JList<?> list -> new SwingListSelectionState(list, index, reverseIndex);
+                case JTable table -> new SwingListSelectionState(table, index, reverseIndex);
+                case JComboBox<?> comboBox -> new SwingListSelectionState(comboBox, index, reverseIndex);
+                default -> throw SwingXMLBuilder.createException("selected state ref ("+refId+") is not a JList/JTable/JComboBox",
+                                                                 pElement);
+            };
         }
         else if ("listFill".equals(type))
         {
             Object ref= pBuilder.getComponentByAnyName(refId);
             int threshold = getThreshold(pElement);
-            if (ref instanceof JList)
+            if (ref instanceof JList<?> list)
             {
-                state= new SwingListModelFillState((JList)ref, threshold);
+                state= new SwingListModelFillState(list, threshold);
             }
             else
             {
@@ -330,7 +311,7 @@ class StateHandlingBuilderDelegate implements SwingXMLBuilder.BuilderDelegate
             Object ref= pBuilder.getNonVisualObject(refId);
             if (ref instanceof ValueModel)
             {
-                state= new CollectionFilledState((ValueModel<Collection<?>>)ref);
+                state = new CollectionFilledState(toCollectionValueModel(ref, refId, pElement));
             }
             else
             {
@@ -442,7 +423,7 @@ class StateHandlingBuilderDelegate implements SwingXMLBuilder.BuilderDelegate
                                                       pElement);
             }
 
-            state = new MinMaxState( (ValueModel<?>)ref, minIntValue, maxIntValue, Boolean.valueOf(inverted));
+            state = new MinMaxState((ValueModel<?>)ref, minIntValue, maxIntValue, Boolean.parseBoolean(inverted));
         }
 
         if (state==null)
@@ -490,7 +471,7 @@ class StateHandlingBuilderDelegate implements SwingXMLBuilder.BuilderDelegate
         if (pId==null)
             throw SwingXMLBuilder.createException("id of "+pElement.getName()+" must not be null", pElement);
 
-        State           startState     = getState     (pElement, pBuilder, SwingXMLBuilder.REF_ATTRIBUTE);
+        State           startState     = getState     (pElement, pBuilder);
         boolean         invert         = getInvertFlag(pElement);
         StateExpression stateExpression= new SimpleStateExpression(startState, invert);
 
@@ -498,7 +479,7 @@ class StateHandlingBuilderDelegate implements SwingXMLBuilder.BuilderDelegate
         for (final Element element : conditions)
         {
             String  elementName= element.getName();
-            State   state      = getState(element, pBuilder, SwingXMLBuilder.REF_ATTRIBUTE);
+            State   state      = getState(element, pBuilder);
             invert             = getInvertFlag(element);
             if ("and".equals(elementName))
                 stateExpression.and(state, invert);
@@ -528,7 +509,7 @@ class StateHandlingBuilderDelegate implements SwingXMLBuilder.BuilderDelegate
     {
         // get needed attributes
         String  type  = pElement.getAttributeValue(SwingXMLBuilder.TYPE_ATTRIBUTE);
-        State   state = getState(pElement, pBuilder, SwingXMLBuilder.REF_ATTRIBUTE);
+        State   state = getState(pElement, pBuilder);
 
         StateAdapter stateAdapter= null;
         if ("custom".equals(type))
@@ -553,9 +534,9 @@ class StateHandlingBuilderDelegate implements SwingXMLBuilder.BuilderDelegate
         }
         else if ("enabled".equals(type))
         {
-            boolean deep= Boolean.valueOf(
+            boolean deep= Boolean.parseBoolean(
                     pElement.getAttributeValue(SwingXMLBuilder.DEEP_ATTRIBUTE));
-            boolean handleOpaque= Boolean.valueOf(
+            boolean handleOpaque= Boolean.parseBoolean(
                     pElement.getAttributeValue(SwingXMLBuilder.OPAQUE_ATTRIBUTE));
             stateAdapter= new SwingEnabledAdapter(state, deep, handleOpaque);
         }
@@ -640,19 +621,18 @@ class StateHandlingBuilderDelegate implements SwingXMLBuilder.BuilderDelegate
      * Gets a state from the non visual map.
      * @param pElement element describing the object
      * @param pBuilder our builder
-     * @param pAttributeName name of the id attribute
      * @throws IllegalArgumentException if we have a problem (parameters, ...)
      * @return the state, never null
      */
-    private State getState(final Element pElement, final SwingXMLBuilder pBuilder, final String pAttributeName)
+    private State getState(final Element pElement, final SwingXMLBuilder pBuilder)
     {
-        String  refId= pElement.getAttributeValue(pAttributeName);
+        String  refId= pElement.getAttributeValue(SwingXMLBuilder.REF_ATTRIBUTE);
         Object  ref  = pBuilder.getNonVisualObject(refId);
-        if (!(ref instanceof State))
+        if (!(ref instanceof State state))
         {
             throw SwingXMLBuilder.createException("ref "+refId+" is no state", pElement);
         }
-        return (State)ref;
+        return state;
     }
 
     /**
@@ -665,7 +645,7 @@ class StateHandlingBuilderDelegate implements SwingXMLBuilder.BuilderDelegate
     private void setState(final Element pElement, final String pId, final SwingXMLBuilder pBuilder) throws IllegalArgumentException
     {
         Object ref= pBuilder.getNonVisualObject(pId);
-        if (!(ref instanceof MutableState))
+        if (!(ref instanceof MutableState mutableState))
         {
             throw SwingXMLBuilder.createException("state "+pId+" is not a mutable state", pElement);
         }
@@ -673,7 +653,26 @@ class StateHandlingBuilderDelegate implements SwingXMLBuilder.BuilderDelegate
         // get needed attributes
         String enabled= pElement.getAttributeValue(SwingXMLBuilder.ENABLED_ATTRIBUTE);
 
-        MutableState mutableState= (MutableState)ref;
         mutableState.setEnabled("true".equals(enabled));
+    }
+
+    /**
+     * Converts a raw value model to the collection-specific view expected by CollectionFilledState.
+     */
+    private ValueModel<Collection<?>> toCollectionValueModel(final Object pRef,
+                                                              final String pRefId,
+                                                              final Element pElement)
+    {
+        ValueModel<?> valueModel = (ValueModel<?>) pRef;
+        Object currentValue = valueModel.getValue();
+        if (currentValue != null && !(currentValue instanceof Collection<?>))
+        {
+            throw SwingXMLBuilder.createException("selected state ref (" + pRefId + ") does not hold a Collection",
+                                                  pElement);
+        }
+
+        @SuppressWarnings("unchecked")
+        ValueModel<Collection<?>> collectionValueModel = (ValueModel<Collection<?>>) valueModel;
+        return collectionValueModel;
     }
 }
