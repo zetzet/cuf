@@ -2,6 +2,7 @@ import java.time.ZoneOffset
 import java.time.ZonedDateTime
 
 plugins {
+    id 'application'
     alias(libs.plugins.javafx)
 }
 
@@ -26,6 +27,10 @@ sourceSets {
 javafx {
     version = libs.versions.openjfx.get()
     modules = ['javafx.graphics', 'javafx.controls', 'javafx.fxml']
+}
+
+application {
+    mainClass = 'net.sf.cuf.csvviewfx.MainFxLauncher'
 }
 
 tasks.register('generateVersionJava') {
@@ -67,16 +72,18 @@ tasks.named('sourcesJar') {
     dependsOn(tasks.named('generateVersionJava'))
 }
 
-tasks.register('packageFxApp') {
-    group = 'distribution'
-    description = 'Creates JavaFX app bundle equivalent to javafx-maven-plugin output.'
+def packagedFxAppDir = layout.projectDirectory.dir('target/jfx/app')
 
-    dependsOn(tasks.named('jar'))
+tasks.register('packageFxApp', Sync) {
+    group = 'distribution'
+    description = 'Creates a distributable JavaFX starter in target/jfx/app.'
+
+    dependsOn(tasks.named('installDist'))
+    from(layout.buildDirectory.dir('install/cuf-csvviewfx'))
+    into(packagedFxAppDir)
 
     doLast {
-        // TODO: Extend libs.plugins.javafx configuration for distributable runtime/app packaging.
-        // TODO: Preserve main class net.sf.cuf.csvviewfx.MainFx and target layout compatible with previous jfx/app output.
-        logger.lifecycle('TODO: Implement JavaFX app packaging for cuf-csvviewfx')
+        logger.lifecycle("Distributable JavaFX starter created at ${packagedFxAppDir.asFile.absolutePath}")
     }
 }
 

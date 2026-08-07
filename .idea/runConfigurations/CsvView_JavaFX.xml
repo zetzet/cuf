@@ -1,25 +1,27 @@
 <component name="ProjectRunConfigurationManager">
-  <configuration default="false" name="CsvView JavaFX" type="Application" factoryName="Application">
-    <option name="MAIN_CLASS_NAME" value="net.sf.cuf.csvviewfx.MainFx" />
-    <module name="cuf-parent.cuf-csvviewfx.main" />
-    <option name="WORKING_DIRECTORY" value="$PROJECT_DIR$/cuf-csvviewfx" />
-    <extension name="coverage">
-      <pattern>
-        <option name="PATTERN" value="net.sf.cuf.csvviewfx.*" />
-        <option name="ENABLED" value="true" />
-      </pattern>
-    </extension>
-    <RunnerSettings RunnerId="Debug">
-      <option name="DEBUG_PORT" value="" />
-      <option name="TRANSPORT" value="0" />
-      <option name="LOCAL" value="true" />
-    </RunnerSettings>
-    <RunnerSettings RunnerId="JProfiler" />
-    <RunnerSettings RunnerId="Run" />
-    <ConfigurationWrapper RunnerId="Debug" />
-    <ConfigurationWrapper RunnerId="Run" />
-    <method v="2">
-      <option name="Make" enabled="true" />
-    </method>
+  <configuration default="false" name="CsvView JavaFX" type="GradleRunConfiguration" factoryName="Gradle">
+    <ExternalSystemSettings>
+      <option name="executionName" />
+      <option name="externalProjectPath" value="$PROJECT_DIR$" />
+      <option name="externalSystemIdString" value="GRADLE" />
+      <option name="scriptParameters" value="" />
+      <option name="taskDescriptions">
+        <list />
+      </option>
+      <option name="taskNames">
+        <list>
+          <option value="cuf-csvviewfx:run" />
+        </list>
+      </option>
+      <option name="vmOptions" />
+    </ExternalSystemSettings>
+    <ExternalSystemDebugServerProcess>true</ExternalSystemDebugServerProcess>
+    <ExternalSystemReattachDebugProcess>true</ExternalSystemReattachDebugProcess>
+    <ExternalSystemDebugDisabled>false</ExternalSystemDebugDisabled>
+    <DebugAllEnabled>false</DebugAllEnabled>
+    <RunAsTest>false</RunAsTest>
+    <GradleProfilingDisabled>false</GradleProfilingDisabled>
+    <GradleCoverageDisabled>false</GradleCoverageDisabled>
+    <method v="2" />
   </configuration>
 </component>
