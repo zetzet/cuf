@@ -1,25 +1,19 @@
 <component name="ProjectRunConfigurationManager">
   <configuration default="false" name="SwingXMLTest" type="Application" factoryName="Application" folderName="Examples">
-    <extension name="coverage" enabled="false" merge="false" sample_coverage="true" runner="idea">
+    <option name="MAIN_CLASS_NAME" value="net.sf.cuf.examples.SwingXMLTest" />
+    <module name="cuf-parent.cuf-swing-examples.main" />
+    <option name="WORKING_DIRECTORY" value="$PROJECT_DIR$/cuf-swing-examples" />
+    <extension name="coverage">
       <pattern>
         <option name="PATTERN" value="net.sf.cuf.examples.*" />
         <option name="ENABLED" value="true" />
       </pattern>
     </extension>
-    <option name="MAIN_CLASS_NAME" value="net.sf.cuf.examples.SwingXMLTest" />
-    <option name="VM_PARAMETERS" value="" />
-    <option name="PROGRAM_PARAMETERS" value="" />
-    <option name="WORKING_DIRECTORY" value="file://$PROJECT_DIR$/cuf-swing-examples" />
-    <option name="ALTERNATIVE_JRE_PATH_ENABLED" value="false" />
-    <option name="ALTERNATIVE_JRE_PATH" value="" />
-    <option name="ENABLE_SWING_INSPECTOR" value="false" />
-    <option name="ENV_VARIABLES" />
-    <option name="PASS_PARENT_ENVS" value="true" />
-    <module name="cuf-swing-examples" />
-    <envs />
     <RunnerSettings RunnerId="JProfiler" />
     <RunnerSettings RunnerId="Run" />
     <ConfigurationWrapper RunnerId="Run" />
-    <method />
+    <method v="2">
+      <option name="Make" enabled="true" />
+    </method>
   </configuration>
 </component>

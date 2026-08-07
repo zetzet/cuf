@@ -18,17 +18,16 @@
         <sourceOutputDir name="target/generated-sources/annotations" />
         <sourceTestOutputDir name="target/generated-test-sources/test-annotations" />
         <outputRelativeToContentRoot value="true" />
-        <module name="cuf-csvviewfx" />
-        <module name="cuf-javafx" />
-        <module name="cuf-csvview" />
-        <module name="cuf-fw" />
-        <module name="cuf-swing" />
-        <module name="cuf-swing-examples" />
         <module name="cuf-core" />
       </profile>
     </annotationProcessing>
-    <bytecodeTargetLevel>
-      <module name="cuf-core" target="1.7" />
+    <bytecodeTargetLevel target="21">
+      <module name="net.sf.cuf.cuf-parent.cuf-csvview.test" target="21" />
+      <module name="net.sf.cuf.cuf-parent.cuf-csvviewfx.test" target="21" />
+      <module name="net.sf.cuf.cuf-parent.cuf-fw.test" target="21" />
+      <module name="net.sf.cuf.cuf-parent.cuf-javafx.test" target="21" />
+      <module name="net.sf.cuf.cuf-parent.cuf-swing-examples.test" target="21" />
+      <module name="net.sf.cuf.cuf-parent.cuf-swing.test" target="21" />
     </bytecodeTargetLevel>
   </component>
 </project>
