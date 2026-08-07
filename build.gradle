@@ -5,7 +5,7 @@ plugins {
 
 allprojects {
     group = 'net.sf.cuf'
-    version = '3.0.0'
+    version = '3.0.1'
 
     repositories {
         mavenCentral()
@@ -73,6 +73,11 @@ subprojects {
             sign publishing.publications.mavenJava
         }
     }
+
+    tasks.withType(Javadoc).configureEach {
+        options.encoding = 'UTF-8'
+        options.addStringOption('Xdoclint:none', '-quiet')
+    }
 }
 
 // ---------------------------------------------------------------------------
@@ -109,9 +114,6 @@ tasks.register('aggregateJavadoc', Javadoc) {
     // Pass FileCollections directly (lazy) instead of resolving .files at configuration time.
     classpath = files(includedProjects.collect { it.sourceSets.main.compileClasspath })
     destinationDir = layout.buildDirectory.dir('docs/javadoc-aggregate').get().asFile
-
-    options.encoding = 'UTF-8'
-    options.addStringOption('Xdoclint:none', '-quiet')
 }
 
 def publishToMavenLocalTasks = subprojects.collect { it.tasks.named('publishToMavenLocal') }
