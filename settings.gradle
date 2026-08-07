@@ -1,0 +1,25 @@
+pluginManagement {
+    repositories {
+        mavenCentral()
+        gradlePluginPortal()
+    }
+}
+
+dependencyResolutionManagement {
+    repositoriesMode.set(RepositoriesMode.PREFER_PROJECT)
+    repositories {
+        mavenCentral()
+    }
+}
+
+rootProject.name = 'cuf-parent'
+
+include(
+    'cuf-fw',
+    'cuf-swing',
+    'cuf-javafx',
+    'cuf-swing-examples',
+    'cuf-csvview',
+    'cuf-csvviewfx'
+)
+

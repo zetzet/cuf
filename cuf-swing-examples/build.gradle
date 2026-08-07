@@ -1,0 +1,7 @@
+description = 'CUF Java Swing examples'
+
+dependencies {
+    implementation(project(':cuf-fw'))
+    implementation(project(':cuf-swing'))
+}
+

@@ -1,0 +1,10 @@
+description = 'CUF Java Swing integration'
+
+dependencies {
+    api(project(':cuf-fw'))
+    api(libs.jdom2)
+    api(libs.tablelayout)
+    api(libs.jgoodiesForms)
+    api(libs.jgoodiesLooks)
+    testImplementation(libs.junit4)
+}

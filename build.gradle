@@ -1,0 +1,152 @@
+plugins {
+    id 'base'
+    alias(libs.plugins.nexusPublish)
+}
+
+allprojects {
+    group = 'net.sf.cuf'
+    version = '3.0.0'
+
+    repositories {
+        mavenCentral()
+    }
+}
+
+subprojects {
+    apply plugin: 'java-library'
+    apply plugin: 'maven-publish'
+    apply plugin: 'signing'
+
+    java {
+        sourceCompatibility = JavaVersion.VERSION_21
+        targetCompatibility = JavaVersion.VERSION_21
+        withSourcesJar()
+        withJavadocJar()
+    }
+
+    tasks.withType(JavaCompile).configureEach {
+        options.encoding = 'UTF-8'
+    }
+
+    publishing {
+        publications {
+            mavenJava(MavenPublication) {
+                from components.java
+                pom {
+                    name = project.name
+                    description = project.description ?: project.name
+                    url = 'http://cuf.sourceforge.net'
+                    inceptionYear = '2013'
+                    licenses {
+                        license {
+                            name = 'The Apache Software License, Version 2.0'
+                            url = 'http://www.apache.org/licenses/LICENSE-2.0.txt'
+                            distribution = 'repo'
+                        }
+                    }
+                    scm {
+                        url = 'http://sourceforge.net/p/cuf/code/HEAD/tree/trunk/cuf/java/cuf2/'
+                        connection = 'scm:svn:https://svn.code.sf.net/p/cuf/code/trunk/'
+                        developerConnection = 'scm:svn:https://svn.code.sf.net/p/cuf/code/trunk/'
+                    }
+                    developers {
+                        developer {
+                            id = 'jzeller'
+                            name = 'J\u00fcrgen Zeller'
+                            email = 'jzeller@jzeller.eu'
+                        }
+                    }
+                }
+            }
+        }
+        // The ossrh staging repository is managed by the nexus-publish plugin (see nexusPublishing below).
+        // Snapshot publishing is still supported via nexusPublishing.repositories.sonatype.snapshotRepositoryUrl.
+    }
+
+    signing {
+        required = gradle.startParameter.taskNames.any { taskName -> taskName == 'release' } ||
+                   providers.gradleProperty('signArtifacts').map { it != null }.orElse(false).get()
+
+        if (required) {
+            // Use local GPG installation (like maven-gpg-plugin in pom.xml).
+            useGpgCmd()
+            sign publishing.publications.mavenJava
+        }
+    }
+}
+
+// ---------------------------------------------------------------------------
+// Sonatype OSSRH staging / close / release workflow
+// Equivalent to nexus-staging-maven-plugin:deploy + close + release.
+// Credentials are read from ~/.gradle/gradle.properties:
+//   ossrhUsername=<your-sonatype-username>
+//   ossrhPassword=<your-sonatype-password>
+// ---------------------------------------------------------------------------
+nexusPublishing {
+    repositories {
+        sonatype {
+            nexusUrl.set(uri("https://ossrh-staging-api.central.sonatype.com/service/local/"))
+            snapshotRepositoryUrl.set(uri("https://central.sonatype.com/repository/maven-snapshots/"))
+            username = providers.gradleProperty('ossrhUsername').orNull
+            password = providers.gradleProperty('ossrhPassword').orNull
+        }
+    }
+}
+
+// ---------------------------------------------------------------------------
+// Aggregate Javadoc
+// ---------------------------------------------------------------------------
+tasks.register('aggregateJavadoc', Javadoc) {
+    group = 'documentation'
+    description = 'Aggregated Javadoc for CUF modules (excluding example apps).'
+
+    def excludedProjects = ['cuf-csvview', 'cuf-csvviewfx', 'cuf-swing-examples'] as Set
+    def includedProjects = subprojects.findAll { !excludedProjects.contains(it.name) }
+
+    dependsOn(includedProjects.collect { it.tasks.named('classes') })
+
+    source = includedProjects.collect { it.sourceSets.main.allJava }
+    // Pass FileCollections directly (lazy) instead of resolving .files at configuration time.
+    classpath = files(includedProjects.collect { it.sourceSets.main.compileClasspath })
+    destinationDir = layout.buildDirectory.dir('docs/javadoc-aggregate').get().asFile
+
+    options.encoding = 'UTF-8'
+    options.addStringOption('Xdoclint:none', '-quiet')
+}
+
+def publishToMavenLocalTasks = subprojects.collect { it.tasks.named('publishToMavenLocal') }
+def publishToSonatypeTaskPaths = subprojects.collect { "${it.path}:publishToSonatype" }
+
+publishToMavenLocalTasks.each { publishTask ->
+    publishTask.configure {
+        mustRunAfter(tasks.named('aggregateJavadoc'))
+    }
+}
+
+tasks.register('localRelease') {
+    group = 'release'
+    description = 'release to maven local, signing is optional via -PsignArtifacts.'
+    dependsOn(publishToMavenLocalTasks)
+    dependsOn(tasks.named('aggregateJavadoc'))
+}
+
+tasks.register('release') {
+    group = 'release'
+    description = 'Stage, close and release to Maven Central via OSSRH. Signing is enabled automatically.'
+    // 1. Build aggregated Javadoc
+    dependsOn(tasks.named('aggregateJavadoc'))
+    // 2. Upload all subproject artifacts to the OSSRH staging repository.
+    dependsOn(publishToSonatypeTaskPaths)
+    // 3. Close the staging repository and promote (release) it to Maven Central.
+    //    Task is provided by io.github.gradle-nexus.publish-plugin.
+    dependsOn(tasks.named('closeAndReleaseSonatypeStagingRepository'))
+}
+
+// Wire ordering so that closeAndRelease runs after all artifacts are uploaded.
+// publishToSonatype exists in subprojects, closeAndRelease in root.
+tasks.named('closeAndReleaseSonatypeStagingRepository').configure {
+    mustRunAfter(publishToSonatypeTaskPaths)
+    mustRunAfter(tasks.named('aggregateJavadoc'))
+}
+
+defaultTasks 'assemble', 'testClasses'

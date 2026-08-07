@@ -1,0 +1,14 @@
+plugins {
+    alias(libs.plugins.javafx)
+}
+
+description = 'CUF JavaFX integration'
+
+dependencies {
+    api(project(':cuf-fw'))
+}
+
+javafx {
+    version = libs.versions.openjfx.get()
+    modules = ['javafx.graphics']
+}

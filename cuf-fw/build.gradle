@@ -1,0 +1,6 @@
+description = 'CUF framework interfaces and classes'
+
+dependencies {
+    testImplementation(libs.junit4)
+    testImplementation(libs.mockitoCore)
+}
