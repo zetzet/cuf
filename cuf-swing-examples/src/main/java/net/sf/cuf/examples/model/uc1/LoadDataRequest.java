@@ -41,7 +41,10 @@ public class LoadDataRequest extends AbstractRequest<List<UserData>> implements 
         try
         {
             Properties p= new Properties();
-            p.load(new FileInputStream("modeltest.data"));
+            try (FileInputStream inputStream = new FileInputStream("modeltest.data"))
+            {
+                p.load(inputStream);
+            }
             int n= Integer.parseInt(p.getProperty("list.length"));
 
             List<UserData> dummyData= new ArrayList<>();

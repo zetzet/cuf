@@ -32,12 +32,11 @@ public class SortableHeaderRenderer extends DefaultTableCellRenderer
     public Component getTableCellRendererComponent(JTable pTable, Object pValue, boolean pIsSelected, boolean pHasFocus, int pRow, int pColumn)
     {
         Component comp = mDelegate.getTableCellRendererComponent(pTable, pValue, pIsSelected, pHasFocus, pRow, pColumn);
-        if (!(comp instanceof JLabel))
+        if (!(comp instanceof JLabel label))
         {
             // if the delegate render does not return a label, we do nothing
             return comp;
         }
-        JLabel label = (JLabel) comp;
 
         RowSorter<?> sorter = pTable.getRowSorter();
         if (sorter == null)
@@ -63,15 +62,9 @@ public class SortableHeaderRenderer extends DefaultTableCellRenderer
             {
                 switch (sortKey.getSortOrder())
                 {
-                    case ASCENDING:
-                        label.setIcon(UIManager.getIcon("Table.ascendingSortIcon"));
-                        break;
-                    case DESCENDING:
-                        label.setIcon(UIManager.getIcon("Table.descendingSortIcon"));
-                        break;
-                    case UNSORTED:
-                        label.setIcon(null);
-                        break;
+                    case ASCENDING -> label.setIcon(UIManager.getIcon("Table.ascendingSortIcon"));
+                    case DESCENDING -> label.setIcon(UIManager.getIcon("Table.descendingSortIcon"));
+                    case UNSORTED -> label.setIcon(null);
                 }
             }
         }

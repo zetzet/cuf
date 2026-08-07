@@ -1220,28 +1220,19 @@ public class SwingXMLBuilder
          */
         public InputSource resolveEntity (final String pPublicId, final String pSystemId)
         {
-            switch (pSystemId)
+            return switch (pSystemId)
             {
-                case SYSTEM_ID_2_1:
-                    return loadDtd(SYSTEM_ID_2_1_FILE);
-                case SYSTEM_ID_2_0:
-                    return loadDtd(SYSTEM_ID_2_0_FILE);
-                case SYSTEM_ID_1_9:
-                    return loadDtd(SYSTEM_ID_1_9_FILE);
-                case SYSTEM_ID_1_8:
-                    return loadDtd(SYSTEM_ID_1_8_FILE);
-                case SYSTEM_ID_1_7:
-                    return loadDtd(SYSTEM_ID_1_7_FILE);
-                case SYSTEM_ID_1_6:
-                    return loadDtd(SYSTEM_ID_1_6_FILE);
-                case SYSTEM_ID_1_5:
-                    return loadDtd(SYSTEM_ID_1_5_FILE);
-                case SYSTEM_ID_1_4:
-                    return loadDtd(SYSTEM_ID_1_4_FILE);
-            }
-
-            // if not one of our special SYSTEMID's, use the default behaviour
-            return null;
+                case SYSTEM_ID_2_1 -> loadDtd(SYSTEM_ID_2_1_FILE);
+                case SYSTEM_ID_2_0 -> loadDtd(SYSTEM_ID_2_0_FILE);
+                case SYSTEM_ID_1_9 -> loadDtd(SYSTEM_ID_1_9_FILE);
+                case SYSTEM_ID_1_8 -> loadDtd(SYSTEM_ID_1_8_FILE);
+                case SYSTEM_ID_1_7 -> loadDtd(SYSTEM_ID_1_7_FILE);
+                case SYSTEM_ID_1_6 -> loadDtd(SYSTEM_ID_1_6_FILE);
+                case SYSTEM_ID_1_5 -> loadDtd(SYSTEM_ID_1_5_FILE);
+                case SYSTEM_ID_1_4 -> loadDtd(SYSTEM_ID_1_4_FILE);
+                // if not one of our special SYSTEMID's, use the default behaviour
+                default -> null;
+            };
         }
 
         /**

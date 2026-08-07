@@ -57,15 +57,20 @@ public class AutoCompletion extends PlainDocument
                 switch (pEvent.getKeyCode())
                 {
                     // determine if the pressed key is backspace (needed by the remove method)
-                    case KeyEvent.VK_BACK_SPACE:
+                    case KeyEvent.VK_BACK_SPACE ->
+                    {
                         mHitBackspace = true;
                         mHitBackspaceOnSelection = mEditor.getSelectionStart() != mEditor.getSelectionEnd();
-                        break;
-                        // ignore delete key
-                    case KeyEvent.VK_DELETE:
+                    }
+                    // ignore delete key
+                    case KeyEvent.VK_DELETE ->
+                    {
                         pEvent.consume();
                         pComboBox.getToolkit().beep();
-                        break;
+                    }
+                    default ->
+                    {
+                    }
                 }
             }
         };

@@ -1149,7 +1149,7 @@ public class MultiSelectionInList<T> extends AbstractValueModel<List<? extends T
         @Override
         public List<T> subList(final int pFromIndex, final int pToIndex)
         {
-            return Collections.unmodifiableList( mSelectedValuesList.subList(pFromIndex, pToIndex));
+            return List.copyOf(mSelectedValuesList.subList(pFromIndex, pToIndex));
         }
 
         /**

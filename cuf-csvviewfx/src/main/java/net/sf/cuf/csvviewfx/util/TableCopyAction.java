@@ -3,14 +3,11 @@ package net.sf.cuf.csvviewfx.util;
 import javafx.beans.property.BooleanProperty;
 import javafx.event.EventHandler;
 import javafx.scene.control.TableColumn;
-import javafx.scene.control.TablePosition;
 import javafx.scene.control.TableView;
 import javafx.scene.input.Clipboard;
 import javafx.scene.input.ClipboardContent;
 import javafx.scene.input.KeyCombination;
 import javafx.scene.input.KeyEvent;
-
-import java.util.List;
 
 /**
  * This small helper class is used to provide either a row/rows or a cell
@@ -47,25 +44,24 @@ public class TableCopyAction implements EventHandler<KeyEvent>
             return;
         }
         // now check if there is anything selected at all
-        Object source= pKeyEvent.getSource();
-        if (!(source instanceof TableView))
+        var source = pKeyEvent.getSource();
+        if (!(source instanceof TableView<?> tableView))
         {
             return;
         }
-        TableView<?> tableView= (TableView<?>) source;
         if (tableView.getSelectionModel().getSelectedIndex()<0)
         {
             return;
         }
 
         // build the text
-        StringBuilder sb = new StringBuilder();
+        var sb = new StringBuilder();
         if (mCopyRow.getValue())
         {
             // copy whole row(s)
-            List<Integer> selectedRows= tableView.getSelectionModel().getSelectedIndices();
-            int rowCount   = selectedRows.size();
-            int columnCount= tableView.getColumns().size();
+            var selectedRows = tableView.getSelectionModel().getSelectedIndices();
+            var rowCount = selectedRows.size();
+            var columnCount = tableView.getColumns().size();
             int rows       = 0;
             int columns    = 0;
             for (final Integer selectedRow : selectedRows)
@@ -87,10 +83,10 @@ public class TableCopyAction implements EventHandler<KeyEvent>
             // copy cell only
             if (!tableView.getSelectionModel().getSelectedCells().isEmpty())
             {
-                TablePosition<?, ?> pos= tableView.getSelectionModel().getSelectedCells().get(0);
-                int r = pos.getRow();
-                int c = pos.getColumn();
-                Object cellData = tableView.getColumns().get(c).getCellData(r);
+                var pos = tableView.getSelectionModel().getSelectedCells().get(0);
+                var r = pos.getRow();
+                var c = pos.getColumn();
+                var cellData = tableView.getColumns().get(c).getCellData(r);
                 if (cellData!=null)
                 {
                     sb.append(cellData);
@@ -99,8 +95,8 @@ public class TableCopyAction implements EventHandler<KeyEvent>
         }
 
         // export text to clipboard
-        Clipboard clipboard = Clipboard.getSystemClipboard();
-        ClipboardContent content = new ClipboardContent();
+        var clipboard = Clipboard.getSystemClipboard();
+        var content = new ClipboardContent();
         content.putString(sb.toString());
         clipboard.setContent(content);
 
