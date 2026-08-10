@@ -1,38 +1,42 @@
 package net.sf.cuf.model;
 
-import junit.framework.TestCase;
+import org.junit.jupiter.api.Test;
+
+import static org.junit.jupiter.api.Assertions.*;
 
 /**
  * various tests concerning the {@link MixedAccessAdapter}.
  */
-public class MixedAccessAdapterTest extends TestCase
+public class MixedAccessAdapterTest
 {
 
     /**
      * tests if the adapter works if there is no setter available
      */
+    @Test
     public void testGetterWithoutSetter()
     {
         TestDataObject tdo = new TestDataObject();
         tdo.setString( "Test");
-        assertEquals( "direct access must return test value", "Test", tdo.getROString());
+        assertEquals( "Test", tdo.getROString(), "direct access must return test value");
         MixedAccessAdapter adapter = new MixedAccessAdapter( "rOString");
-        assertEquals( "value must be Test", "Test", adapter.getValue( tdo));
+        assertEquals( "Test", adapter.getValue( tdo), "value must be Test");
     }
-    
+
     /**
      * tests if the adapter works if there is no getter available
      * <P>
      * It does not (yet?) - so this test would fail if we didn't catch the exception.
      */
+    @Test
     public void testSetterWithoutGetter()
     {
-        try 
+        try
         {
             TestDataObject tdo = new TestDataObject();
             MixedAccessAdapter adapter = new MixedAccessAdapter( "wOString");
             adapter.setValue( tdo, "Test");
-            assertEquals( "value must be Test", "Test", tdo.getString());
+            assertEquals( "Test", tdo.getString(), "value must be Test");
             fail( "Surprise: apparently the MixedAccessAdapter works now with write only setters");
         }
         catch (Throwable ex)
@@ -40,19 +44,20 @@ public class MixedAccessAdapterTest extends TestCase
             // it is unfortunate, but we expected it since the feature does not exist yet
         }
     }
-    
+
     /**
      * tests if the adapter works when there is a null value when
      * applying a getter chain.
      */
+    @Test
     public void testNullValueInChain()
     {
         TestDataObject tdo = new TestDataObject();
         tdo.setString( "Test");
         MixedAccessAdapter adapter = new MixedAccessAdapter( "string.bytes");
-        assertEquals( "value must be correct", new String("Test".getBytes()), new String((byte[])adapter.getValue(tdo)));
+        assertEquals( new String("Test".getBytes()), new String((byte[])adapter.getValue(tdo)), "value must be correct");
         tdo.setString( null);
-        assertNull( "value must be null", adapter.getValue(tdo));
+        assertNull( adapter.getValue(tdo), "value must be null");
     }
-    
+
 }

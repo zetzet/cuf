@@ -1,29 +1,28 @@
 package net.sf.cuf.model;
 
+import org.junit.jupiter.api.Test;
+
 import java.util.Date;
 import java.util.List;
 
-import junit.framework.TestCase;
+import static org.junit.jupiter.api.Assertions.*;
 
 /**
  * Tests {@link AspectAdapter}.
  * TODO This test is not complete.
  */
-public class AspectAdapterTest extends TestCase
+public class AspectAdapterTest
 {
     /**
      * Tests the creation using {@link AspectAdapter#AspectAdapter(ValueModel, String)}
      */
+    @Test
     public void testAspectAdapterCreationValueModelString()
     {
         AVMTestImpl avm = new AVMTestImpl();
-        AspectAdapter aspectAdapter;
-        avm.mValue = new TestDataObject();
-        aspectAdapter = new AspectAdapter(avm, "string");
-        avm.mValue = null;
         try
         {
-            aspectAdapter = new AspectAdapter(null, "string");
+            AspectAdapter<?, ?> aspectAdapter = new AspectAdapter<>(null, "string");
             fail("AspectAdapter(null,s) must throw an IllegalArgumentException");
         }
         catch (IllegalArgumentException ex)
@@ -32,7 +31,7 @@ public class AspectAdapterTest extends TestCase
         }
         try
         {
-            aspectAdapter = new AspectAdapter(avm, null);
+            AspectAdapter<?, ?> aspectAdapter = new AspectAdapter<>(avm, null);
             fail("AspectAdapter(vm,null) must throw an IllegalArgumentException");
         }
         catch (IllegalArgumentException ex)
@@ -44,6 +43,7 @@ public class AspectAdapterTest extends TestCase
     /**
      * Tests the creation using {@link AspectAdapter#AspectAdapter(ValueModel, Class, String)}
      */
+    @Test
     public void testAspectAdapterCreationValueModelClassString()
     {
         AVMTestImpl avm = new AVMTestImpl();
@@ -82,6 +82,7 @@ public class AspectAdapterTest extends TestCase
     /**
      * Tests creation using {@link AspectAdapter#AspectAdapter(Object, String)}
      */
+    @Test
     public void testAspectAdapterCreationObjectString()
     {
         AspectAdapter aspectAdapter;
@@ -110,6 +111,7 @@ public class AspectAdapterTest extends TestCase
     /**
      * Tests various access strategies.
      */
+    @Test
     public void testAspectAccessAdapter()
     {
         // setup something complicated
@@ -187,16 +189,17 @@ public class AspectAdapterTest extends TestCase
     /**
      * Tests {@link AspectAdapter#setValue(Object, boolean)}.
      */
+    @Test
     public void testSetValue()
     {
         TestDataObject tdo = new TestDataObject();
         String testString = "test";
-        assertNull("Initially, string must be null", tdo.getString());
+        assertNull(tdo.getString(), "Initially, string must be null");
         AspectAdapter aspectAdapter = new AspectAdapter(tdo, "string");
         aspectAdapter.setValue(testString, false);
-        assertSame("Data object must have same reference to string", testString, tdo.getString());
+        assertSame(testString, tdo.getString(), "Data object must have same reference to string");
         aspectAdapter.setValue(null, false);
-        assertSame("Data object must have null reference in string", null, tdo.getString());
+        assertSame(null, tdo.getString(), "Data object must have null reference in string");
         AspectAdapter exceptionAspectAdapter = new AspectAdapter(tdo, "WithException");
         try
         {
@@ -205,8 +208,7 @@ public class AspectAdapterTest extends TestCase
         }
         catch (IllegalArgumentException ex)
         {
-            assertSame("Cause for the IllegalArgumentException must be the exception thrown by the setter", TestDataObject.EXCEPTION, ex.getCause());
-            // correct
+            assertSame(TestDataObject.EXCEPTION, ex.getCause(), "Cause for the IllegalArgumentException must be the exception thrown by the setter");
         }
         AspectAdapter runtimeExceptionAspectAdapter = new AspectAdapter(tdo, "WithRuntimeException");
         try
@@ -216,7 +218,7 @@ public class AspectAdapterTest extends TestCase
         }
         catch (RuntimeException ex)
         {
-            assertSame("The exception must be the exception thrown by the setter", TestDataObject.RUNTIME_EXCEPTION, ex.getCause());
+            assertSame(TestDataObject.RUNTIME_EXCEPTION, ex.getCause(), "The exception must be the exception thrown by the setter");
             // correct
         }
         try
@@ -233,11 +235,12 @@ public class AspectAdapterTest extends TestCase
     /**
      * tests the correct usage of the access adapter
      */
+    @Test
     public void testAccessAdapter()
     {
         TestDataObject testDataObject = new TestDataObject();
-        ValueHolder vh = new ValueHolder( testDataObject);
-        AspectAdapter stringAdapter = new AspectAdapter( vh, "string");
+        ValueHolder<TestDataObject> vh = new ValueHolder<>( testDataObject);
+        AspectAdapter<String, TestDataObject> stringAdapter = new AspectAdapter<>( vh, "string");
         TestAccessAdapter testAccessAdapter = new TestAccessAdapter();
         stringAdapter.setAccessAdapter( testAccessAdapter);
         
@@ -246,50 +249,51 @@ public class AspectAdapterTest extends TestCase
         testAccessAdapter.setResultOnGetValue( aspectValue);
         testAccessAdapter.reset();
         
-        assertFalse( "adapter must report to be not editable", stringAdapter.isEditable());
-        assertTrue( "isEditable must have been called", testAccessAdapter.isEditableHasBeenCalled());
-        assertFalse( "setValue must not have been called", testAccessAdapter.isSetValueHasBeenCalled());
-        
+        assertFalse( stringAdapter.isEditable(), "adapter must report to be not editable");
+        assertTrue( testAccessAdapter.isEditableHasBeenCalled(), "isEditable must have been called");
+        assertFalse( testAccessAdapter.isSetValueHasBeenCalled(), "setValue must not have been called");
+
         testAccessAdapter.setEditable( true);
         testAccessAdapter.reset();
-        assertTrue( "adapter must report to be editable", stringAdapter.isEditable());
-        assertTrue( "isEditable must have been called", testAccessAdapter.isEditableHasBeenCalled());
-        assertFalse( "setValue must not have been called", testAccessAdapter.isSetValueHasBeenCalled());
-        
+        assertTrue( stringAdapter.isEditable(), "adapter must report to be editable");
+        assertTrue( testAccessAdapter.isEditableHasBeenCalled(), "isEditable must have been called");
+        assertFalse( testAccessAdapter.isSetValueHasBeenCalled(), "setValue must not have been called");
+
         testAccessAdapter.reset();
-        assertSame( "adapter must return the correct value", aspectValue, stringAdapter.getValue());
-        assertTrue( "getValue must have been called", testAccessAdapter.isGetValueHasBeenCalled());
-        assertSame( "getValue must have been called with correct parameter", testDataObject, testAccessAdapter.getLastGetValueSourceParameter());
-        assertFalse( "setValue must not have been called", testAccessAdapter.isSetValueHasBeenCalled());
-        
+        assertSame( aspectValue, stringAdapter.getValue(), "adapter must return the correct value");
+        assertTrue( testAccessAdapter.isGetValueHasBeenCalled(), "getValue must have been called");
+        assertSame( testDataObject, testAccessAdapter.getLastGetValueSourceParameter(), "getValue must have been called with correct parameter");
+        assertFalse( testAccessAdapter.isSetValueHasBeenCalled(), "setValue must not have been called");
+
         testAccessAdapter.reset();
         String newValue = "new value";
         stringAdapter.setValue(newValue);
-        assertTrue( "setValue must have been called", testAccessAdapter.isSetValueHasBeenCalled());
-        assertSame( "setValue must have been called with correct source parameter", testDataObject, testAccessAdapter.getLastSetValueSourceParameter());
-        assertSame( "setValue must have been called with correct value parameter", newValue, testAccessAdapter.getLastSetValueValueParameter());
-        assertFalse( "getValue must not have been called", testAccessAdapter.isGetValueHasBeenCalled());
-        assertSame( "adapter must return the correct value even after set", aspectValue, stringAdapter.getValue());
-        assertTrue( "getValue must have been called", testAccessAdapter.isGetValueHasBeenCalled());
-        
+        assertTrue( testAccessAdapter.isSetValueHasBeenCalled(), "setValue must have been called");
+        assertSame( testDataObject, testAccessAdapter.getLastSetValueSourceParameter(), "setValue must have been called with correct source parameter");
+        assertSame( newValue, testAccessAdapter.getLastSetValueValueParameter(), "setValue must have been called with correct value parameter");
+        assertFalse( testAccessAdapter.isGetValueHasBeenCalled(), "getValue must not have been called");
+        assertSame( aspectValue, stringAdapter.getValue(), "adapter must return the correct value even after set");
+        assertTrue( testAccessAdapter.isGetValueHasBeenCalled(), "getValue must have been called");
+
         vh.setValue( null);
         testAccessAdapter.reset();
         stringAdapter.setValue( newValue);
-        assertFalse( "setValue must not be called when source is null", testAccessAdapter.isSetValueHasBeenCalled());
-        assertSame( "adapter must return the correct value even for null source", aspectValue, stringAdapter.getValue());
-        assertTrue( "getValue must have been called", testAccessAdapter.isGetValueHasBeenCalled());
-        assertNull( "getValue must have been called with a source of null", testAccessAdapter.getLastGetValueSourceParameter());
+        assertFalse( testAccessAdapter.isSetValueHasBeenCalled(), "setValue must not be called when source is null");
+        assertSame( aspectValue, stringAdapter.getValue(), "adapter must return the correct value even for null source");
+        assertTrue( testAccessAdapter.isGetValueHasBeenCalled(), "getValue must have been called");
+        assertNull( testAccessAdapter.getLastGetValueSourceParameter(), "getValue must have been called with a source of null");
     }
 
     /**
      * tests the notification when changing values with an aspect adapter
      * that is based on a value model. (i.e. its trigger is a {@link ExternalUpdate}.
      */
+    @Test
     public void testDefaultNotification()
     {
-        ValueHolder baseValueHolder = new ValueHolder( new TestDataObject());
-        AspectAdapter stringAdapter = new AspectAdapter( baseValueHolder, "string");
-        AspectAdapter intAdapter = new AspectAdapter( baseValueHolder, "int");
+        ValueHolder<TestDataObject> baseValueHolder = new ValueHolder<>( new TestDataObject());
+        AspectAdapter<String, TestDataObject> stringAdapter = new AspectAdapter<>( baseValueHolder, "string");
+        AspectAdapter<String, TestDataObject> intAdapter = new AspectAdapter<>( baseValueHolder, "int");
         CallbackTarget baseCallbackTarget = new CallbackTarget();
         baseValueHolder.addChangeListener( baseCallbackTarget);
         CallbackTarget stringCallbackTarget = new CallbackTarget();
@@ -297,60 +301,60 @@ public class AspectAdapterTest extends TestCase
         CallbackTarget intCallbackTarget = new CallbackTarget();
         intAdapter.addChangeListener( intCallbackTarget);
         
-        assertFalse( "initial value of change listener for base must be false", baseCallbackTarget.isStateChangedCalled());
-        assertFalse( "initial value of change listener for string must be false", stringCallbackTarget.isStateChangedCalled());
-        assertFalse( "initial value of change listener for int must be false", intCallbackTarget.isStateChangedCalled());
+        assertFalse( baseCallbackTarget.isStateChangedCalled(), "initial value of change listener for base must be false");
+        assertFalse( stringCallbackTarget.isStateChangedCalled(), "initial value of change listener for string must be false");
+        assertFalse( intCallbackTarget.isStateChangedCalled(), "initial value of change listener for int must be false");
 
         // change the string
         stringAdapter.setValue( "New String");
-        assertTrue( "base change must have been notified", baseCallbackTarget.isStateChangedCalled());
-        assertTrue( "string change must have been notified", stringCallbackTarget.isStateChangedCalled());
-        assertTrue( "int change must have been notified", intCallbackTarget.isStateChangedCalled());
+        assertTrue( baseCallbackTarget.isStateChangedCalled(), "base change must have been notified");
+        assertTrue( stringCallbackTarget.isStateChangedCalled(), "string change must have been notified");
+        assertTrue( intCallbackTarget.isStateChangedCalled(), "int change must have been notified");
         baseCallbackTarget.reset();
         stringCallbackTarget.reset();
         intCallbackTarget.reset();
         
         // change the base
         baseValueHolder.setValue( new TestDataObject());
-        assertTrue( "base change must have been notified", baseCallbackTarget.isStateChangedCalled());
-        assertTrue( "string change must have been notified", stringCallbackTarget.isStateChangedCalled());
-        assertTrue( "int change must have been notified", intCallbackTarget.isStateChangedCalled());
+        assertTrue( baseCallbackTarget.isStateChangedCalled(), "base change must have been notified");
+        assertTrue( stringCallbackTarget.isStateChangedCalled(), "string change must have been notified");
+        assertTrue( intCallbackTarget.isStateChangedCalled(), "int change must have been notified");
         baseCallbackTarget.reset();
         stringCallbackTarget.reset();
         intCallbackTarget.reset();
         
         // signal external update on base
         baseValueHolder.signalExternalUpdate();
-        assertTrue( "base change must have been notified", baseCallbackTarget.isStateChangedCalled());
-        assertTrue( "string change must have been notified", stringCallbackTarget.isStateChangedCalled());
-        assertTrue( "int change must have been notified", intCallbackTarget.isStateChangedCalled());
+        assertTrue( baseCallbackTarget.isStateChangedCalled(), "base change must have been notified");
+        assertTrue( stringCallbackTarget.isStateChangedCalled(), "string change must have been notified");
+        assertTrue( intCallbackTarget.isStateChangedCalled(), "int change must have been notified");
         baseCallbackTarget.reset();
         stringCallbackTarget.reset();
         intCallbackTarget.reset();
         
         // signal external update on string
         stringAdapter.signalExternalUpdate();
-        assertTrue( "base change must have been notified", baseCallbackTarget.isStateChangedCalled());
-        assertTrue( "string change must have been notified", stringCallbackTarget.isStateChangedCalled());
-        assertTrue( "int change must have been notified", intCallbackTarget.isStateChangedCalled());
+        assertTrue( baseCallbackTarget.isStateChangedCalled(), "base change must have been notified");
+        assertTrue( stringCallbackTarget.isStateChangedCalled(), "string change must have been notified");
+        assertTrue( intCallbackTarget.isStateChangedCalled(), "int change must have been notified");
         baseCallbackTarget.reset();
         stringCallbackTarget.reset();
         intCallbackTarget.reset();
         
         // setValue forced on base
         baseValueHolder.setValueForced( baseValueHolder.getValue());
-        assertTrue( "base change must have been notified", baseCallbackTarget.isStateChangedCalled());
-        assertTrue( "string change must have been notified", stringCallbackTarget.isStateChangedCalled());
-        assertTrue( "int change must have been notified", intCallbackTarget.isStateChangedCalled());
+        assertTrue( baseCallbackTarget.isStateChangedCalled(), "base change must have been notified");
+        assertTrue( stringCallbackTarget.isStateChangedCalled(), "string change must have been notified");
+        assertTrue( intCallbackTarget.isStateChangedCalled(), "int change must have been notified");
         baseCallbackTarget.reset();
         stringCallbackTarget.reset();
         intCallbackTarget.reset();
         
         // setValue forced on string
         stringAdapter.setValueForced( stringAdapter.getValue());
-        assertTrue( "base change must have been notified", baseCallbackTarget.isStateChangedCalled());
-        assertTrue( "string change must have been notified", stringCallbackTarget.isStateChangedCalled());
-        assertTrue( "int change must have been notified", intCallbackTarget.isStateChangedCalled());
+        assertTrue( baseCallbackTarget.isStateChangedCalled(), "base change must have been notified");
+        assertTrue( stringCallbackTarget.isStateChangedCalled(), "string change must have been notified");
+        assertTrue( intCallbackTarget.isStateChangedCalled(), "int change must have been notified");
         baseCallbackTarget.reset();
         stringCallbackTarget.reset();
         intCallbackTarget.reset();

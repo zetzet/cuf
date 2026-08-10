@@ -1,20 +1,23 @@
 package net.sf.cuf.model.ui;
 
-import junit.framework.TestCase;
+import org.junit.jupiter.api.Test;
 
 import javax.swing.table.DefaultTableModel;
 import javax.swing.table.TableModel;
 import java.util.Comparator;
 
+import static org.junit.jupiter.api.Assertions.*;
+
 /**
  * a test for parts of the {@link CufTableRowSorter}
  */
-public class CufTableRowSorterTest extends TestCase
+public class CufTableRowSorterTest
 {
 
     /**
      * tests some situations with the {@link CufTableRowSorter#LEXICAL_COMPARATOR}.
      */
+    @Test
     public void testLexicalComparator()
     {
         Comparator comparator = CufTableRowSorter.LEXICAL_COMPARATOR;
@@ -26,10 +29,11 @@ public class CufTableRowSorterTest extends TestCase
         assertTrue(0>comparator.compare(new ObjectWithExplicitToString(null), new ObjectWithExplicitToString("B")));
     }
 
+    @Test
     public void testIsSorted()
     {
         TableModel model = new DefaultTableModel();
-        CufTableRowSorter cufTableRowSorter= new CufTableRowSorter<>(model);
+        CufTableRowSorter<?> cufTableRowSorter= new CufTableRowSorter<>(model);
         assertFalse(cufTableRowSorter.isSorting());
     }
 

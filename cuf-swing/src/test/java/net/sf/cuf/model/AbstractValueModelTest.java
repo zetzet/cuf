@@ -1,20 +1,22 @@
 package net.sf.cuf.model;
 
-import javax.swing.event.ChangeEvent;
-import javax.swing.event.ChangeListener;
+import org.junit.jupiter.api.Test;
 
-import junit.framework.TestCase;
+import javax.swing.event.ChangeEvent;
+
+import static org.junit.jupiter.api.Assertions.*;
 
 
 /**
  * Tests the {@link AbstractValueModel}.
  */
-public class AbstractValueModelTest extends TestCase
+public class AbstractValueModelTest
 {
 
     /**
      * Tests notification registration.
      */
+    @Test
     public void testOnChangeSend()
     {
         AVMTestImpl avm = new AVMTestImpl();
@@ -47,36 +49,37 @@ public class AbstractValueModelTest extends TestCase
         }
         CallbackTarget callbackTarget = new CallbackTarget();
         avm.onChangeSend(callbackTarget, "stateChanged");
-        assertFalse("Initial value of callbackTarget.wasCalledChange() must be false", callbackTarget.isStateChangedCalled());
-        assertNull("Initial value of callbackTarget.getChangeEvent() must be null", callbackTarget.getStateChangedEvent());
+        assertFalse(callbackTarget.isStateChangedCalled(), "Initial value of callbackTarget.wasCalledChange() must be false");
+        assertNull(callbackTarget.getStateChangedEvent(), "Initial value of callbackTarget.getChangeEvent() must be null");
         avm.fireStateChanged();
-        assertTrue("While fireStateChange the callback method must be called.", callbackTarget.isStateChangedCalled());
-        assertNotNull("While fireStateChange the callback method must be called with a ChangeEvent", callbackTarget.getStateChangedEvent());
-        assertSame("While fireStateChange the callback method must be called with a ChangeEvent that refers to the model",
-                   avm,
-                   callbackTarget.getStateChangedEvent().getSource());
+        assertTrue(callbackTarget.isStateChangedCalled(), "While fireStateChange the callback method must be called.");
+        assertNotNull(callbackTarget.getStateChangedEvent(), "While fireStateChange the callback method must be called with a ChangeEvent");
+        assertSame(avm,
+                   callbackTarget.getStateChangedEvent().getSource(),
+                   "While fireStateChange the callback method must be called with a ChangeEvent that refers to the model");
         callbackTarget.reset();
         RowColumnChangeEvent changeEvent= new RowColumnChangeEvent(this);
         avm.fireStateChanged(changeEvent);
-        assertTrue("While fireStateChange the callback method must be called.", callbackTarget.isStateChangedCalled());
-        assertSame("If we provide fireStateChange with an event, we want exactly that event", changeEvent, callbackTarget.getStateChangedEvent());
+        assertTrue(callbackTarget.isStateChangedCalled(), "While fireStateChange the callback method must be called.");
+        assertSame(changeEvent, callbackTarget.getStateChangedEvent(), "If we provide fireStateChange with an event, we want exactly that event");
         callbackTarget.reset();
         avm.retractInterestsFor(callbackTarget);
         assertFalse(
-                "Initial value of callbackTarget.wasCalledChange() must be false",
-                callbackTarget.isStateChangedCalled());
+                callbackTarget.isStateChangedCalled(),
+                "Initial value of callbackTarget.wasCalledChange() must be false");
         assertNull(
-                "Initial value of callbackTarget.getChangeEvent() must be null",
-                callbackTarget.getStateChangedEvent());
+                callbackTarget.getStateChangedEvent(),
+                "Initial value of callbackTarget.getChangeEvent() must be null");
         avm.fireStateChanged();
         assertFalse(
-                "After retractInterestsFor events callbackTarget must no longer be notified",
-                callbackTarget.isStateChangedCalled());
+                callbackTarget.isStateChangedCalled(),
+                "After retractInterestsFor events callbackTarget must no longer be notified");
     }
 
     /**
      * Tests the retracting of interests
      */
+    @Test
     public void testRetractInterestsFor()
     {
         AVMTestImpl avm = new AVMTestImpl();
@@ -86,13 +89,14 @@ public class AbstractValueModelTest extends TestCase
         avm.retractInterestsFor(callbackTarget);
         avm.fireStateChanged();
         assertTrue(
-                "Even after retracting the interests a registered change listener must be called.",
-                callbackTarget.isStateChangedCalled());
+                callbackTarget.isStateChangedCalled(),
+                "Even after retracting the interests a registered change listener must be called.");
     }
 
     /**
      * Tests listener registration.
      */
+    @Test
     public void testAddChangeListener()
     {
         AVMTestImpl avm = new AVMTestImpl();
@@ -108,35 +112,36 @@ public class AbstractValueModelTest extends TestCase
         CallbackTarget callbackTarget = new CallbackTarget();
         avm.addChangeListener(callbackTarget);
         assertFalse(
-                "Initial value of callbackTarget.isStateChangedCalled() must be false",
-                callbackTarget.isStateChangedCalled());
+                callbackTarget.isStateChangedCalled(),
+                "Initial value of callbackTarget.isStateChangedCalled() must be false");
         assertNull(
-                "Initial value of callbackTarget.getStateChangedEvent() must be null",
-                callbackTarget.getStateChangedEvent());
+                callbackTarget.getStateChangedEvent(),
+                "Initial value of callbackTarget.getStateChangedEvent() must be null");
         avm.fireStateChanged();
-        assertTrue("While fireStateChange the callback method must be called.", callbackTarget.isStateChangedCalled());
-        assertNotNull("While fireStateChange the callback method must be called with a ChangeEvent", callbackTarget.getStateChangedEvent());
+        assertTrue(callbackTarget.isStateChangedCalled(), "While fireStateChange the callback method must be called.");
+        assertNotNull(callbackTarget.getStateChangedEvent(), "While fireStateChange the callback method must be called with a ChangeEvent");
         assertSame(
-                "While fireStateChange the callback method must be called with a ChangeEvent that refers to the model",
                 avm,
-                callbackTarget.getStateChangedEvent().getSource());
+                callbackTarget.getStateChangedEvent().getSource(),
+                "While fireStateChange the callback method must be called with a ChangeEvent that refers to the model");
         callbackTarget.reset();
         avm.removeChangeListener(callbackTarget);
         assertFalse(
-                "Initial value of callbackTarget.isStateChangedCalled() must be false",
-                callbackTarget.isStateChangedCalled());
+                callbackTarget.isStateChangedCalled(),
+                "Initial value of callbackTarget.isStateChangedCalled() must be false");
         assertNull(
-                "Initial value of callbackTarget.getStateChangedEvent() must be null",
-                callbackTarget.getStateChangedEvent());
+                callbackTarget.getStateChangedEvent(),
+                "Initial value of callbackTarget.getStateChangedEvent() must be null");
         avm.fireStateChanged();
         assertFalse(
-                "After retractInterestsFor events callbackTarget must no longer be notified",
-                callbackTarget.isStateChangedCalled());
+                callbackTarget.isStateChangedCalled(),
+                "After retractInterestsFor events callbackTarget must no longer be notified");
     }
 
     /**
      * Tests the removal of listeners
      */
+    @Test
     public void testRemoveChangeListener()
     {
         AVMTestImpl avm = new AVMTestImpl();
@@ -146,13 +151,14 @@ public class AbstractValueModelTest extends TestCase
         avm.removeChangeListener(callbackTarget);
         avm.fireStateChanged();
         assertTrue(
-                "Even after removing a ChangeListener the registered methods must be called.",
-                callbackTarget.isStateChangedCalled());
+                callbackTarget.isStateChangedCalled(),
+                "Even after removing a ChangeListener the registered methods must be called.");
     }
 
     /**
      * Test for dispose.
      */
+    @Test
     public void testDispose()
     {
         AVMTestImpl avm = new AVMTestImpl();
@@ -162,84 +168,89 @@ public class AbstractValueModelTest extends TestCase
         avm.dispose();
         avm.fireStateChanged();
         assertFalse(
-                "After disposing, no events should come to registered listeners.",
-                callbackTarget.isStateChangedCalled());
+                callbackTarget.isStateChangedCalled(),
+                "After disposing, no events should come to registered listeners.");
     }
 
     /**
      * Test for setValue with null
      */
+    @Test
     public void testSetValueNull()
     {
         AVMTestImpl avm = new AVMTestImpl();
-        assertFalse("Initially, setValueCalled must be false", avm.mSetValueCalled);
+        assertFalse(avm.mSetValueCalled, "Initially, setValueCalled must be false");
         avm.setValue(null);
-        assertTrue("setValue(o,f) must have been called", avm.mSetValueCalled);
-        assertSame("setValue(o,f) must have been called with o==null", null, avm.mValue);
-        assertFalse("setValue(o,f) must have been called with f==false", avm.mWasSetForced);
+        assertTrue(avm.mSetValueCalled, "setValue(o,f) must have been called");
+        assertSame(null, avm.mValue, "setValue(o,f) must have been called with o==null");
+        assertFalse(avm.mWasSetForced, "setValue(o,f) must have been called with f==false");
     }
 
     /**
      * Test for setValue with an object
      */
+    @Test
     public void testSetValueNotNull()
     {
         AVMTestImpl avm = new AVMTestImpl();
-        assertFalse("Initially, setValueCalled must be false", avm.mSetValueCalled);
+        assertFalse(avm.mSetValueCalled, "Initially, setValueCalled must be false");
         Object obj = new Object();
         avm.setValue(obj);
-        assertTrue("setValue(o,f) must have been called", avm.mSetValueCalled);
-        assertSame("setValue(o,f) must have been called with o==obj", obj, avm.mValue);
-        assertFalse("setValue(o,f) must have been called with f==false", avm.mWasSetForced);
+        assertTrue(avm.mSetValueCalled, "setValue(o,f) must have been called");
+        assertSame(obj, avm.mValue, "setValue(o,f) must have been called with o==obj");
+        assertFalse(avm.mWasSetForced, "setValue(o,f) must have been called with f==false");
     }
 
     /**
      * Test for setValueForced with null
      */
+    @Test
     public void testSetValueForcedNull()
     {
         AVMTestImpl avm = new AVMTestImpl();
-        assertFalse("Initially, setValueCalled must be false", avm.mSetValueCalled);
+        assertFalse(avm.mSetValueCalled, "Initially, setValueCalled must be false");
         avm.setValueForced(null);
-        assertTrue("setValue(o,f) must have been called", avm.mSetValueCalled);
-        assertSame("setValue(o,f) must have been called with o==null", null, avm.mValue);
-        assertTrue("setValue(o,f) must have been called with f==true", avm.mWasSetForced);
+        assertTrue(avm.mSetValueCalled, "setValue(o,f) must have been called");
+        assertSame(null, avm.mValue, "setValue(o,f) must have been called with o==null");
+        assertTrue(avm.mWasSetForced, "setValue(o,f) must have been called with f==true");
     }
 
     /**
      * Test for setValueForced with an object
      */
+    @Test
     public void testSetValueForcedNotNull()
     {
         AVMTestImpl avm = new AVMTestImpl();
-        assertFalse("Initially, setValueCalled must be false", avm.mSetValueCalled);
+        assertFalse(avm.mSetValueCalled, "Initially, setValueCalled must be false");
         Object obj = new Object();
         avm.setValueForced(obj);
-        assertTrue("setValue(o,f) must have been called", avm.mSetValueCalled);
-        assertSame("setValue(o,f) must have been called with o==obj", obj, avm.mValue);
-        assertTrue("setValue(o,f) must have been called with f==true", avm.mWasSetForced);
+        assertTrue(avm.mSetValueCalled, "setValue(o,f) must have been called");
+        assertSame(obj, avm.mValue, "setValue(o,f) must have been called with o==obj");
+        assertTrue(avm.mWasSetForced, "setValue(o,f) must have been called with f==true");
     }
 
     /**
      * Test for signalExternalUpdate
      */
+    @Test
     public void testSignalExternalUpdate()
     {
         final AVMTestImpl avm1 = new AVMTestImpl();
         avm1.addChangeListener(e -> {
-            assertSame("Event must come from the avm", avm1, e.getSource());
-            assertFalse("avm must not be in setValue", avm1.isInSetValue());
-            assertTrue("avm must be in forced mode", avm1.isSetForced());
+            assertSame(avm1, e.getSource(), "Event must come from the avm");
+            assertFalse(avm1.isInSetValue(), "avm must not be in setValue");
+            assertTrue(avm1.isSetForced(), "avm must be in forced mode");
         });
         avm1.signalExternalUpdate();
 
         final AVMTestImpl avm2 = new AVMTestImpl();
         ChangeEvent myEvent= new ChangeEvent(this);
         avm2.addChangeListener(e -> {
-            assertSame("Event must be ours", myEvent, e);
-            assertSame("Event must come from us", this, e.getSource());
-            assertFalse("avm must not be in setValue", avm2.isInSetValue());
-            assertTrue("avm must be in forced mode", avm2.isSetForced());
+            assertSame(myEvent, e, "Event must be ours");
+            assertSame(this, e.getSource(), "Event must come from us");
+            assertFalse(avm2.isInSetValue(), "avm must not be in setValue");
+            assertTrue(avm2.isSetForced(), "avm must be in forced mode");
         });
         avm2.signalExternalUpdate(myEvent);
     }
@@ -247,59 +258,62 @@ public class AbstractValueModelTest extends TestCase
     /**
      * Tests setInSetValue, getInSetValue, and isSetForced
      */
+    @Test
     public void testSetInSetValue()
     {
         AVMTestImpl avm = new AVMTestImpl();
-        assertFalse("Initially inSetValue must be false", avm.isInSetValue());
-        assertFalse("Initially isSetForced must be false", avm.isSetForced());
+        assertFalse(avm.isInSetValue(), "Initially inSetValue must be false");
+        assertFalse(avm.isSetForced(), "Initially isSetForced must be false");
         avm.setInSetValue(true, false);
-        assertTrue("inSetValue must be true", avm.isInSetValue());
-        assertFalse("isSetForced must be false", avm.isSetForced());
+        assertTrue(avm.isInSetValue(), "inSetValue must be true");
+        assertFalse(avm.isSetForced(), "isSetForced must be false");
         avm.setInSetValue(false, true);
-        assertFalse("inSetValue must be false", avm.isInSetValue());
-        assertTrue("isSetForced must be true", avm.isSetForced());
+        assertFalse(avm.isInSetValue(), "inSetValue must be false");
+        assertTrue(avm.isSetForced(), "isSetForced must be true");
         avm.setInSetValue(true, true);
-        assertTrue("inSetValue must be true", avm.isInSetValue());
-        assertTrue("isSetForced must be true", avm.isSetForced());
+        assertTrue(avm.isInSetValue(), "inSetValue must be true");
+        assertTrue(avm.isSetForced(), "isSetForced must be true");
         avm.setInSetValue(false, false);
-        assertFalse("inSetValue must be false", avm.isInSetValue());
-        assertFalse("isSetForced must be false", avm.isSetForced());
+        assertFalse(avm.isInSetValue(), "inSetValue must be false");
+        assertFalse(avm.isSetForced(), "isSetForced must be false");
     }
 
     /**
      * Tests {@link AbstractValueModel#setValue(boolean)}
      */
+    @Test
     public void testSetValueBoolean()
     {
         AVMTestImpl avm = new AVMTestImpl();
-        assertFalse("Initially, setValueCalled must be false", avm.mSetValueCalled);
+        assertFalse(avm.mSetValueCalled, "Initially, setValueCalled must be false");
         avm.setValue(true);
-        assertTrue("setValue(o,f) must have been called", avm.mSetValueCalled);
-        assertSame("setValue(o,f) must have been called with o==Boolean.TRUE", Boolean.TRUE, avm.mValue);
+        assertTrue(avm.mSetValueCalled, "setValue(o,f) must have been called");
+        assertSame(Boolean.TRUE, avm.mValue, "setValue(o,f) must have been called with o==Boolean.TRUE");
         avm.reset();
         avm.setValue(false);
-        assertTrue("setValue(o,f) must have been called", avm.mSetValueCalled);
-        assertSame("setValue(o,f) must have been called with o==Boolean.FALSE", Boolean.FALSE, avm.mValue);
+        assertTrue(avm.mSetValueCalled, "setValue(o,f) must have been called");
+        assertSame(Boolean.FALSE, avm.mValue, "setValue(o,f) must have been called with o==Boolean.FALSE");
     }
 
     /**
      * Tests {@link AbstractValueModel#booleanValue()}.
      */
+    @Test
     public void testBooleanValue()
     {
         AVMTestImpl avm = new AVMTestImpl();
-        assertFalse("Initially, getValueCalled must be false", avm.mGetValueCalled);
+        assertFalse(avm.mGetValueCalled, "Initially, getValueCalled must be false");
         avm.mValue = Boolean.TRUE;
-        assertTrue("booleanValue() must return true for value Boolean.TRUE", avm.booleanValue());
-        assertTrue("getValue() must have been called", avm.mGetValueCalled);
+        assertTrue(avm.booleanValue(), "booleanValue() must return true for value Boolean.TRUE");
+        assertTrue(avm.mGetValueCalled, "getValue() must have been called");
         avm.mValue = Boolean.FALSE;
-        assertFalse("booleanValue() must return false for value Boolean.FALSE", avm.booleanValue());
+        assertFalse(avm.booleanValue(), "booleanValue() must return false for value Boolean.FALSE");
         avm.mValue = "true";
-        assertTrue("booleanValue() must return true for value 'true'", avm.booleanValue());
+        assertTrue(avm.booleanValue(), "booleanValue() must return true for value 'true'");
         avm.mValue = "false";
-        assertFalse("booleanValue() must return false for value 'false'", avm.booleanValue());
+        assertFalse(avm.booleanValue(), "booleanValue() must return false for value 'false'");
         avm.mValue = "no value";
-        assertFalse("booleanValue() must return false for value 'no value'", avm.booleanValue());
+        assertFalse(avm.booleanValue(), "booleanValue() must return false for value 'no value'");
         try
         {
             avm.booleanValue();
@@ -310,59 +324,61 @@ public class AbstractValueModelTest extends TestCase
         }
         avm.mValue = null;
         boolean avmBoolean= avm.booleanValue();
-        assertFalse("booleanValue() must return false for value null", avmBoolean);
+        assertFalse(avmBoolean, "booleanValue() must return false for value null");
     }
 
     /**
      * Tests {@link AbstractValueModel#setValue(int)}
      */
+    @Test
     public void testSetValueInteger()
     {
         AVMTestImpl avm = new AVMTestImpl();
-        assertFalse("Initially, setValueCalled must be false", avm.mSetValueCalled);
+        assertFalse(avm.mSetValueCalled, "Initially, setValueCalled must be false");
         avm.setValue(0);
-        assertTrue("setValue(o,f) must have been called", avm.mSetValueCalled);
-        assertEquals("setValue(o,f) must have been called with o==Integer(0)", 0, avm.mValue);
+        assertTrue(avm.mSetValueCalled, "setValue(o,f) must have been called");
+        assertEquals(0, avm.mValue, "setValue(o,f) must have been called with o==Integer(0)");
         avm.reset();
         avm.setValue(Integer.MAX_VALUE);
-        assertTrue("setValue(o,f) must have been called", avm.mSetValueCalled);
+        assertTrue(avm.mSetValueCalled, "setValue(o,f) must have been called");
         assertEquals(
-                "setValue(o,f) must have been called with o==Integer(Integer.MAX_VALUE)",
                 Integer.MAX_VALUE,
-                avm.mValue);
+                avm.mValue,
+                "setValue(o,f) must have been called with o==Integer(Integer.MAX_VALUE)");
         avm.reset();
         avm.setValue(Integer.MIN_VALUE);
-        assertTrue("setValue(o,f) must have been called", avm.mSetValueCalled);
+        assertTrue(avm.mSetValueCalled, "setValue(o,f) must have been called");
         assertEquals(
-                "setValue(o,f) must have been called with o==Integer(Integer.MIN_VALUE)",
                 Integer.MIN_VALUE,
-                avm.mValue);
+                avm.mValue,
+                "setValue(o,f) must have been called with o==Integer(Integer.MIN_VALUE)");
     }
 
     /**
      * Tests {@link AbstractValueModel#intValue()}.
      */
+    @Test
     public void testIntValue()
     {
         AVMTestImpl avm = new AVMTestImpl();
-        assertFalse("Initially, getValueCalled must be false", avm.mGetValueCalled);
+        assertFalse(avm.mGetValueCalled, "Initially, getValueCalled must be false");
         avm.mValue = 0;
-        assertEquals("intValue() must return 0 for value Integer(0)", 0, avm.intValue());
-        assertTrue("getValue() must have been called", avm.mGetValueCalled);
+        assertEquals(0, avm.intValue(), "intValue() must return 0 for value Integer(0)");
+        assertTrue(avm.mGetValueCalled, "getValue() must have been called");
         avm.mValue = Integer.MAX_VALUE;
         assertEquals(
-                "intValue() must return Integer.MAX_VALUE for value Integer(Integer.MAX_VALUE)",
                 Integer.MAX_VALUE,
-                avm.intValue());
+                avm.intValue(),
+                "intValue() must return Integer.MAX_VALUE for value Integer(Integer.MAX_VALUE)");
         avm.mValue = Integer.MIN_VALUE;
         assertEquals(
-                "intValue() must return Integer.MIN_VALUE for value Integer(Integer.MIN_VALUE)",
                 Integer.MIN_VALUE,
-                avm.intValue());
+                avm.intValue(),
+                "intValue() must return Integer.MIN_VALUE for value Integer(Integer.MIN_VALUE)");
         avm.mValue = "17";
-        assertEquals("intValue() must return 17 for value '17'", 17, avm.intValue());
+        assertEquals(17, avm.intValue(), "intValue() must return 17 for value '17'");
         avm.mValue = "-1829371";
-        assertEquals("intValue() must return -1829371 for value '-1829371'", -1829371, avm.intValue());
+        assertEquals(-1829371, avm.intValue(), "intValue() must return -1829371 for value '-1829371'");
         avm.mValue = String.valueOf((long) Integer.MAX_VALUE + 1);
         try
         {
@@ -385,59 +401,61 @@ public class AbstractValueModelTest extends TestCase
         }
         avm.mValue = null;
         int avmInt= avm.intValue();
-        assertEquals("intValue() must return 0 for value null", 0, avmInt);
+        assertEquals(0, avmInt, "intValue() must return 0 for value null");
     }
 
     /**
      * Tests {@link AbstractValueModel#setValue(long)}
      */
+    @Test
     public void testSetValueLong()
     {
         AVMTestImpl avm = new AVMTestImpl();
-        assertFalse("Initially, setValueCalled must be false", avm.mSetValueCalled);
+        assertFalse(avm.mSetValueCalled, "Initially, setValueCalled must be false");
         avm.setValue((long) 0);
-        assertTrue("setValue(o,f) must have been called", avm.mSetValueCalled);
-        assertEquals("setValue(o,f) must have been called with o==Long(0)", (long) 0, avm.mValue);
+        assertTrue(avm.mSetValueCalled, "setValue(o,f) must have been called");
+        assertEquals((long) 0, avm.mValue, "setValue(o,f) must have been called with o==Long(0)");
         avm.reset();
         avm.setValue(Long.MAX_VALUE);
-        assertTrue("setValue(o,f) must have been called", avm.mSetValueCalled);
+        assertTrue(avm.mSetValueCalled, "setValue(o,f) must have been called");
         assertEquals(
-                "setValue(o,f) must have been called with o==Long(Long.MAX_VALUE)",
                 Long.MAX_VALUE,
-                avm.mValue);
+                avm.mValue,
+                "setValue(o,f) must have been called with o==Long(Long.MAX_VALUE)");
         avm.reset();
         avm.setValue(Long.MIN_VALUE);
-        assertTrue("setValue(o,f) must have been called", avm.mSetValueCalled);
+        assertTrue(avm.mSetValueCalled, "setValue(o,f) must have been called");
         assertEquals(
-                "setValue(o,f) must have been called with o==Long(Long.MIN_VALUE)",
                 Long.MIN_VALUE,
-                avm.mValue);
+                avm.mValue,
+                "setValue(o,f) must have been called with o==Long(Long.MIN_VALUE)");
     }
 
     /**
      * Tests {@link AbstractValueModel#longValue()}.
      */
+    @Test
     public void testLongValue()
     {
         AVMTestImpl avm = new AVMTestImpl();
-        assertFalse("Initially, getValueCalled must be false", avm.mGetValueCalled);
+        assertFalse(avm.mGetValueCalled, "Initially, getValueCalled must be false");
         avm.mValue = (long) 0;
-        assertEquals("longValue() must return 0 for value Long(0)", 0, avm.longValue());
-        assertTrue("getValue() must have been called", avm.mGetValueCalled);
+        assertEquals(0, avm.longValue(), "longValue() must return 0 for value Long(0)");
+        assertTrue(avm.mGetValueCalled, "getValue() must have been called");
         avm.mValue = Long.MAX_VALUE;
         assertEquals(
-                "longValue() must return Long.MAX_VALUE for value Long(Long.MAX_VALUE)",
                 Long.MAX_VALUE,
-                avm.longValue());
+                avm.longValue(),
+                "longValue() must return Long.MAX_VALUE for value Long(Long.MAX_VALUE)");
         avm.mValue = Long.MIN_VALUE;
         assertEquals(
-                "longValue() must return Long.MIN_VALUE for value Long(Long.MIN_VALUE)",
                 Long.MIN_VALUE,
-                avm.longValue());
+                avm.longValue(),
+                "longValue() must return Long.MIN_VALUE for value Long(Long.MIN_VALUE)");
         avm.mValue = "17";
-        assertEquals("longValue() must return 17 for value '17'", 17, avm.longValue());
+        assertEquals(17, avm.longValue(), "longValue() must return 17 for value '17'");
         avm.mValue = "-1829371801";
-        assertEquals("longValue() must return -1829371801 for value '-1829371801'", -1829371801, avm.longValue());
+        assertEquals(-1829371801, avm.longValue(), "longValue() must return -1829371801 for value '-1829371801'");
         avm.mValue = "no value";
         try
         {
@@ -450,65 +468,67 @@ public class AbstractValueModelTest extends TestCase
         }
         avm.mValue = null;
         long avmLong= avm.longValue();
-        assertEquals("longValue() must return 0 for value null", 0, avmLong);
+        assertEquals(0, avmLong, "longValue() must return 0 for value null");
     }
 
     /**
      * Tests {@link AbstractValueModel#setValue(float)}
      */
+    @Test
     public void testSetValueFloat()
     {
         AVMTestImpl avm = new AVMTestImpl();
-        assertFalse("Initially, setValueCalled must be false", avm.mSetValueCalled);
+        assertFalse(avm.mSetValueCalled, "Initially, setValueCalled must be false");
         avm.setValue((float) 0);
-        assertTrue("setValue(o,f) must have been called", avm.mSetValueCalled);
-        assertEquals("setValue(o,f) must have been called with o==Float(0)", (float) 0, avm.mValue);
+        assertTrue(avm.mSetValueCalled, "setValue(o,f) must have been called");
+        assertEquals((float) 0, avm.mValue, "setValue(o,f) must have been called with o==Float(0)");
         avm.reset();
         avm.setValue(Float.MAX_VALUE);
-        assertTrue("setValue(o,f) must have been called", avm.mSetValueCalled);
+        assertTrue(avm.mSetValueCalled, "setValue(o,f) must have been called");
         assertEquals(
-                "setValue(o,f) must have been called with o==Float(Float.MAX_VALUE)",
                 Float.MAX_VALUE,
-                avm.mValue);
+                avm.mValue,
+                "setValue(o,f) must have been called with o==Float(Float.MAX_VALUE)");
         avm.reset();
         avm.setValue(Float.MIN_VALUE);
-        assertTrue("setValue(o,f) must have been called", avm.mSetValueCalled);
+        assertTrue(avm.mSetValueCalled, "setValue(o,f) must have been called");
         assertEquals(
-                "setValue(o,f) must have been called with o==Float(Float.MIN_VALUE)",
                 Float.MIN_VALUE,
-                avm.mValue);
+                avm.mValue,
+                "setValue(o,f) must have been called with o==Float(Float.MIN_VALUE)");
     }
 
     /**
      * Tests {@link AbstractValueModel#floatValue()}.
      */
+    @Test
     public void testFloatValue()
     {
         AVMTestImpl avm = new AVMTestImpl();
-        assertFalse("Initially, getValueCalled must be false", avm.mGetValueCalled);
+        assertFalse(avm.mGetValueCalled, "Initially, getValueCalled must be false");
         avm.mValue = (float) 0;
-        assertEquals("floatValue() must return 0 for value Float(0)", 0, avm.floatValue(), 0);
-        assertTrue("getValue() must have been called", avm.mGetValueCalled);
+        assertEquals(0, avm.floatValue(), 0, "floatValue() must return 0 for value Float(0)");
+        assertTrue(avm.mGetValueCalled, "getValue() must have been called");
         avm.mValue = Float.MAX_VALUE;
         assertEquals(
-                "floatValue() must return Float.MAX_VALUE for value Float(Float.MAX_VALUE)",
                 Float.MAX_VALUE,
                 avm.floatValue(),
-                0);
+                0,
+                "floatValue() must return Float.MAX_VALUE for value Float(Float.MAX_VALUE)");
         avm.mValue = Float.MIN_VALUE;
         assertEquals(
-                "floatValue() must return Float.MIN_VALUE for value Float(Float.MIN_VALUE)",
                 Float.MIN_VALUE,
                 avm.floatValue(),
-                0);
+                0,
+                "floatValue() must return Float.MIN_VALUE for value Float(Float.MIN_VALUE)");
         avm.mValue = "17.75";
-        assertEquals("floatValue() must return 17.75 for value '17.75'", 17.75, avm.floatValue(), 0);
+        assertEquals(17.75, avm.floatValue(), 0, "floatValue() must return 17.75 for value '17.75'");
         avm.mValue = String.valueOf(-5.15e-17);
         assertEquals(
-                "floatValue() must return " + -5.15e-17 + " for value '" + avm.mValue + '\'',
                 Float.parseFloat((String) avm.mValue),
                 avm.floatValue(),
-                0);
+                0,
+                "floatValue() must return " + -5.15e-17 + " for value '" + avm.mValue + '\'');
         avm.mValue = "no value";
         try
         {
@@ -521,65 +541,67 @@ public class AbstractValueModelTest extends TestCase
         }
         avm.mValue = null;
         float avmFloat= avm.floatValue();
-        assertEquals("floatValue() must return 0 for value null", (float)0, avmFloat);
+        assertEquals((float)0, avmFloat, "floatValue() must return 0 for value null");
     }
 
     /**
      * Tests {@link AbstractValueModel#setValue(double)}
      */
+    @Test
     public void testSetValueDouble()
     {
         AVMTestImpl avm = new AVMTestImpl();
-        assertFalse("Initially, setValueCalled must be false", avm.mSetValueCalled);
+        assertFalse(avm.mSetValueCalled, "Initially, setValueCalled must be false");
         avm.setValue((double) 0);
-        assertTrue("setValue(o,f) must have been called", avm.mSetValueCalled);
-        assertEquals("setValue(o,f) must have been called with o==Double(0)", (double) 0, avm.mValue);
+        assertTrue(avm.mSetValueCalled, "setValue(o,f) must have been called");
+        assertEquals((double) 0, avm.mValue, "setValue(o,f) must have been called with o==Double(0)");
         avm.reset();
         avm.setValue(Double.MAX_VALUE);
-        assertTrue("setValue(o,f) must have been called", avm.mSetValueCalled);
+        assertTrue(avm.mSetValueCalled, "setValue(o,f) must have been called");
         assertEquals(
-                "setValue(o,f) must have been called with o==Double(Double.MAX_VALUE)",
                 Double.MAX_VALUE,
-                avm.mValue);
+                avm.mValue,
+                "setValue(o,f) must have been called with o==Double(Double.MAX_VALUE)");
         avm.reset();
         avm.setValue(Double.MIN_VALUE);
-        assertTrue("setValue(o,f) must have been called", avm.mSetValueCalled);
+        assertTrue(avm.mSetValueCalled, "setValue(o,f) must have been called");
         assertEquals(
-                "setValue(o,f) must have been called with o==Double(Double.MIN_VALUE)",
                 Double.MIN_VALUE,
-                avm.mValue);
+                avm.mValue,
+                "setValue(o,f) must have been called with o==Double(Double.MIN_VALUE)");
     }
 
     /**
      * Tests {@link AbstractValueModel#doubleValue()}.
      */
+    @Test
     public void testDoubleValue()
     {
         AVMTestImpl avm = new AVMTestImpl();
-        assertFalse("Initially, getValueCalled must be false", avm.mGetValueCalled);
+        assertFalse(avm.mGetValueCalled, "Initially, getValueCalled must be false");
         avm.mValue = (double) 0;
-        assertEquals("floatValue() must return 0 for value Double(0)", 0, avm.doubleValue(), 0);
-        assertTrue("getValue() must have been called", avm.mGetValueCalled);
+        assertEquals(0, avm.doubleValue(), 0, "floatValue() must return 0 for value Double(0)");
+        assertTrue(avm.mGetValueCalled, "getValue() must have been called");
         avm.mValue = Double.MAX_VALUE;
         assertEquals(
-                "doubleValue() must return Double.MAX_VALUE for value Double(Double.MAX_VALUE)",
                 Double.MAX_VALUE,
                 avm.doubleValue(),
-                0);
+                0,
+                "doubleValue() must return Double.MAX_VALUE for value Double(Double.MAX_VALUE)");
         avm.mValue = Double.MIN_VALUE;
         assertEquals(
-                "doubleValue() must return Double.MIN_VALUE for value Double(Double.MIN_VALUE)",
                 Double.MIN_VALUE,
                 avm.doubleValue(),
-                0);
+                0,
+                "doubleValue() must return Double.MIN_VALUE for value Double(Double.MIN_VALUE)");
         avm.mValue = "17.75";
-        assertEquals("doubleValue() must return 17.75 for value '17.75'", 17.75, avm.doubleValue(), 0);
+        assertEquals(17.75, avm.doubleValue(), 0, "doubleValue() must return 17.75 for value '17.75'");
         avm.mValue = String.valueOf(-5.15e-17);
         assertEquals(
-                "doubleValue() must return " + -5.15e-17 + " for value '" + avm.mValue + '\'',
                 Double.parseDouble((String) avm.mValue),
                 avm.doubleValue(),
-                0);
+                0,
+                "doubleValue() must return " + -5.15e-17 + " for value '" + avm.mValue + '\'');
         avm.mValue = "no value";
         try
         {
@@ -592,23 +614,23 @@ public class AbstractValueModelTest extends TestCase
         }
         avm.mValue = null;
         double avmDouble= avm.doubleValue();
-        assertEquals("doubleValue() must return 0 for value null", (double)0, avmDouble);
+        assertEquals((double)0, avmDouble, "doubleValue() must return 0 for value null");
     }
 
     /**
      * Tests {@link AbstractValueModel#stringValue()}.
      */
+    @Test
     public void testStringValue()
     {
         AVMTestImpl avm = new AVMTestImpl();
-        assertFalse("Initially, getValueCalled must be false", avm.mGetValueCalled);
+        assertFalse(avm.mGetValueCalled, "Initially, getValueCalled must be false");
         avm.mValue = "TestString";
-        assertSame("stringValue() must return reference of value", avm.mValue, avm.stringValue());
-        assertTrue("getValue() must have been called", avm.mGetValueCalled);
+        assertSame(avm.mValue, avm.stringValue(), "stringValue() must return reference of value");
+        assertTrue(avm.mGetValueCalled, "getValue() must have been called");
         avm.mValue = 112358;
-        assertEquals("stringValue() must return '112358' for Integer(112358)", "112358", avm.stringValue());
+        assertEquals("112358", avm.stringValue(), "stringValue() must return '112358' for Integer(112358)");
         avm.mValue = null;
         avm.stringValue();
     }
 }
-

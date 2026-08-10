@@ -1,15 +1,15 @@
 package net.sf.cuf.fw2;
 
 import net.sf.cuf.fw.Application;
-import org.junit.Before;
-import org.junit.Test;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 import org.mockito.Mockito;
 
 import java.util.Collections;
 import java.util.HashMap;
 import java.util.Map;
 
-import static org.junit.Assert.*;
+import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.*;
 
 /**
@@ -32,8 +32,9 @@ public class DialogManagerTest
      */
     private Map<String, Object> mDoPassivateArgsFromMockDc;
 
-    @Before
-    public void setUp() {
+    @BeforeEach
+    public void setUp()
+    {
         mMockApp = mock(Application.class);
         mDialogManager = new DialogManager(mMockApp);
         mMockCallback = mock(DialogManager.DialogCallback.class);
@@ -50,7 +51,8 @@ public class DialogManagerTest
      * tests the lifecycle call for opening an existing Dc
      */
     @Test
-    public void testSimpleLifecycleOpen() {
+    public void testSimpleLifecycleOpen()
+    {
         assertEquals(Collections.emptyList(), mDialogManager.getActiveDialogs());
 
         final Map<String, Object> openArgs = new HashMap<>();
@@ -74,7 +76,8 @@ public class DialogManagerTest
      * true for {@link SimpleLifeCycle#canPassivate()}
      */
     @Test
-    public void testSimpleLifecycleClose() {
+    public void testSimpleLifecycleClose()
+    {
         openDialog(mMockDc);
         when(mMockDc.canPassivate()).thenReturn(true);
 
@@ -96,7 +99,8 @@ public class DialogManagerTest
      * false for {@link SimpleLifeCycle#canPassivate()}
      */
     @Test
-    public void testSimpleLifecycleCloseRejected() {
+    public void testSimpleLifecycleCloseRejected()
+    {
         openDialog(mMockDc);
         when(mMockDc.canPassivate()).thenReturn(false);
 
@@ -115,7 +119,8 @@ public class DialogManagerTest
      * tests the lifecycle call for force closing an existing Dc
      */
     @Test
-    public void testSimpleLifecycleForceClose() {
+    public void testSimpleLifecycleForceClose()
+    {
         openDialog(mMockDc);
 
         final CloseDialogEvent closeDialogEvent = new CloseDialogEvent(this, mMockDc, false, true);
@@ -135,7 +140,8 @@ public class DialogManagerTest
      * tests the lifecycle call for closing an existing Dc with dispose
      */
     @Test
-    public void testSimpleLifecycleCloseAndDispose() {
+    public void testSimpleLifecycleCloseAndDispose()
+    {
         openDialog(mMockDc);
         when(mMockDc.canPassivate()).thenReturn(true);
 
@@ -156,7 +162,8 @@ public class DialogManagerTest
      * tests the lifecycle call for canPassivate
      */
     @Test
-    public void testSimpleLifecycleCanPassivate() {
+    public void testSimpleLifecycleCanPassivate()
+    {
         openDialog(mMockDc);
         when(mMockDc.canPassivate()).thenReturn(true);
 

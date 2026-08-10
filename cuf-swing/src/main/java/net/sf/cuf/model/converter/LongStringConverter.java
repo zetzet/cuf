@@ -34,6 +34,6 @@ public class LongStringConverter extends AbstractNumberStringConverter<Long>
      */
     protected Long convertToNumber(final String pOwnValue) throws NumberFormatException
     {
-        return new Long(pOwnValue);
+        return Long.valueOf(pOwnValue);
     }
 }

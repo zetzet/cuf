@@ -1,6 +1,6 @@
 package net.sf.cuf.model;
 
-import junit.framework.TestCase;
+import org.junit.jupiter.api.Test;
 
 import java.io.ByteArrayInputStream;
 import java.io.ByteArrayOutputStream;
@@ -15,12 +15,15 @@ import java.util.List;
 import java.util.SortedSet;
 import java.util.TreeSet;
 
+import static org.junit.jupiter.api.Assertions.*;
+
 /**
  * tests {@link MultiSelectionInList}
  */
-public class MultiSelectionInListTest extends TestCase
+public class MultiSelectionInListTest
 {
 
+    @Test
     public void testCreation()
     {
         {
@@ -39,6 +42,7 @@ public class MultiSelectionInListTest extends TestCase
         }
     }
     
+    @Test
     public void testSelectionByIndex()
     {
         ValueHolder<List<? extends NamedObject>> baseListVM = new ValueHolder<>();
@@ -91,6 +95,7 @@ public class MultiSelectionInListTest extends TestCase
         
     }
     
+    @Test
     public void testSelectionByValue()
     {
         ValueModel<List<? extends NamedObject>> baseListVM = new ValueHolder<>();
@@ -149,38 +154,39 @@ public class MultiSelectionInListTest extends TestCase
         CallbackTarget selValueCallbackTarget = new CallbackTarget();
         multiSIL.getSelectedValuesHolder().addChangeListener( selValueCallbackTarget);
         checkNoSelection(multiSIL);
-        assertFalse( "no change notified", selIndexCallbackTarget.isStateChangedCalled());
-        assertFalse( "no change notified", selValueCallbackTarget.isStateChangedCalled());
+        assertFalse( selIndexCallbackTarget.isStateChangedCalled(), "no change notified");
+        assertFalse( selValueCallbackTarget.isStateChangedCalled(), "no change notified");
         
         multiSIL.setSelectedElements(Collections.singletonList(obj1));
         checkSingleSelection( multiSIL, 1, obj1);
-        assertTrue( "change notified", selIndexCallbackTarget.isStateChangedCalled());
-        assertTrue( "change notified", selValueCallbackTarget.isStateChangedCalled());
+        assertTrue( selIndexCallbackTarget.isStateChangedCalled(), "change notified");
+        assertTrue( selValueCallbackTarget.isStateChangedCalled(), "change notified");
         selIndexCallbackTarget.reset();
         selValueCallbackTarget.reset();
         
         multiSIL.setSelectedElements(Collections.singletonList(obj2));
         checkSingleSelection( multiSIL, 2, obj2);
-        assertTrue( "change notified", selIndexCallbackTarget.isStateChangedCalled());
-        assertTrue( "change notified", selValueCallbackTarget.isStateChangedCalled());
+        assertTrue( selIndexCallbackTarget.isStateChangedCalled(), "change notified");
+        assertTrue( selValueCallbackTarget.isStateChangedCalled(), "change notified");
         selIndexCallbackTarget.reset();
         selValueCallbackTarget.reset();
         
         multiSIL.setSelectedElements( Arrays.asList(obj0, obj1));
         checkDoubleSelection( multiSIL, 0, obj0, 1, obj1);
-        assertTrue( "change notified", selIndexCallbackTarget.isStateChangedCalled());
-        assertTrue( "change notified", selValueCallbackTarget.isStateChangedCalled());
+        assertTrue( selIndexCallbackTarget.isStateChangedCalled(), "change notified");
+        assertTrue( selValueCallbackTarget.isStateChangedCalled(), "change notified");
         selIndexCallbackTarget.reset();
         selValueCallbackTarget.reset();
         
         multiSIL.setSelectedElements(Collections.emptyList());
         checkNoSelection( multiSIL);
-        assertTrue( "change notified", selIndexCallbackTarget.isStateChangedCalled());
-        assertTrue( "change notified", selValueCallbackTarget.isStateChangedCalled());
+        assertTrue( selIndexCallbackTarget.isStateChangedCalled(), "change notified");
+        assertTrue( selValueCallbackTarget.isStateChangedCalled(), "change notified");
         selIndexCallbackTarget.reset();
         selValueCallbackTarget.reset();
     }
     
+    @Test
     public void testSelectionByValueWithEquals()
     {
         ValueHolder<List<? extends NamedObject>> baseListVM = new ValueHolder<>();
@@ -245,38 +251,39 @@ public class MultiSelectionInListTest extends TestCase
         CallbackTarget selValueCallbackTarget = new CallbackTarget();
         multiSIL.getSelectedValuesHolder().addChangeListener( selValueCallbackTarget);
         checkNoSelection(multiSIL);
-        assertFalse( "no change notified", selIndexCallbackTarget.isStateChangedCalled());
-        assertFalse( "no change notified", selValueCallbackTarget.isStateChangedCalled());
+        assertFalse( selIndexCallbackTarget.isStateChangedCalled(), "no change notified");
+        assertFalse( selValueCallbackTarget.isStateChangedCalled(), "no change notified");
         
         multiSIL.setSelectedElements(Collections.singletonList(new NamedObject("obj1")));
         checkSingleSelection( multiSIL, 1, obj1);
-        assertTrue( "change notified", selIndexCallbackTarget.isStateChangedCalled());
-        assertTrue( "change notified", selValueCallbackTarget.isStateChangedCalled());
+        assertTrue( selIndexCallbackTarget.isStateChangedCalled(), "change notified");
+        assertTrue( selValueCallbackTarget.isStateChangedCalled(), "change notified");
         selIndexCallbackTarget.reset();
         selValueCallbackTarget.reset();
         
         multiSIL.setSelectedElements(Collections.singletonList(new NamedObject("obj2")));
         checkSingleSelection( multiSIL, 2, obj2);
-        assertTrue( "change notified", selIndexCallbackTarget.isStateChangedCalled());
-        assertTrue( "change notified", selValueCallbackTarget.isStateChangedCalled());
+        assertTrue( selIndexCallbackTarget.isStateChangedCalled(), "change notified");
+        assertTrue( selValueCallbackTarget.isStateChangedCalled(), "change notified");
         selIndexCallbackTarget.reset();
         selValueCallbackTarget.reset();
         
         multiSIL.setSelectedElements( Arrays.asList(new NamedObject( "obj0"), new NamedObject( "obj1")));
         checkDoubleSelection( multiSIL, 0, obj0, 1, obj1);
-        assertTrue( "change notified", selIndexCallbackTarget.isStateChangedCalled());
-        assertTrue( "change notified", selValueCallbackTarget.isStateChangedCalled());
+        assertTrue( selIndexCallbackTarget.isStateChangedCalled(), "change notified");
+        assertTrue( selValueCallbackTarget.isStateChangedCalled(), "change notified");
         selIndexCallbackTarget.reset();
         selValueCallbackTarget.reset();
         
         multiSIL.setSelectedElements(Collections.emptyList());
         checkNoSelection( multiSIL);
-        assertTrue( "change notified", selIndexCallbackTarget.isStateChangedCalled());
-        assertTrue( "change notified", selValueCallbackTarget.isStateChangedCalled());
+        assertTrue( selIndexCallbackTarget.isStateChangedCalled(), "change notified");
+        assertTrue( selValueCallbackTarget.isStateChangedCalled(), "change notified");
         selIndexCallbackTarget.reset();
         selValueCallbackTarget.reset();
     }
     
+    @Test
     public void testBaseListChange()
     {
         ValueHolder<List<? extends NamedObject>> baseListVM = new ValueHolder<>();
@@ -311,6 +318,7 @@ public class MultiSelectionInListTest extends TestCase
         checkSingleSelection( multiSIL, 1, obj0);
     }
     
+    @Test
     public void testBaseListChangeWithEquals()
     {
         ValueHolder<List<? extends NamedObject>> baseListVM = new ValueHolder<>();
@@ -349,6 +357,7 @@ public class MultiSelectionInListTest extends TestCase
         checkSingleSelection( multiSIL, 1, newObj0);
     }
     
+    @Test
     public void testSelectAll()
     {
         ValueHolder<List<? extends NamedObject>> baseListVM = new ValueHolder<>();
@@ -364,6 +373,7 @@ public class MultiSelectionInListTest extends TestCase
         checkTripleSelection( multiSIL, 0, obj0, 1, obj1, 2, obj2);
     }
     
+    @Test
     public void testClearSelection()
     {
         ValueHolder<List<? extends NamedObject>> baseListVM = new ValueHolder<>();
@@ -380,11 +390,13 @@ public class MultiSelectionInListTest extends TestCase
         checkNoSelection(multiSIL);
     }
     
+    @Test
     public void testMultipleIdenticalValuesInSelectedList()
     {
         // TODO
     }
     
+    @Test
     public void testNullInList()
     {
         // TODO
@@ -398,8 +410,8 @@ public class MultiSelectionInListTest extends TestCase
     {
         SortedSet indexSet = (SortedSet) pMultiSIL.getSelectedIndexSetValueModel().getValue();
         List valueList = (List) pMultiSIL.getSelectedValuesHolder().getValue();
-        assertTrue( "index set must be empty", indexSet.isEmpty());
-        assertTrue( "list must be empty", valueList.isEmpty());
+        assertTrue( indexSet.isEmpty(), "index set must be empty");
+        assertTrue( valueList.isEmpty(), "list must be empty");
     }
     
     /**
@@ -413,10 +425,10 @@ public class MultiSelectionInListTest extends TestCase
     {
         SortedSet indexSet = (SortedSet) pMultiSIL.getSelectedIndexSetValueModel().getValue();
         List valueList = (List) pMultiSIL.getSelectedValuesHolder().getValue();
-        assertEquals( "index set must be correct size", 1, indexSet.size());
-        assertEquals( "list must be correct size", 1, valueList.size());
-        assertEquals( "index must be correct", pIndex, ((Integer) indexSet.first()).intValue());
-        assertSame( "list must have correct entry", pObj, valueList.get(0));
+        assertEquals( 1, indexSet.size(), "index set must be correct size");
+        assertEquals( 1, valueList.size(), "list must be correct size");
+        assertEquals( pIndex, ((Integer) indexSet.first()).intValue(), "index must be correct");
+        assertSame( pObj, valueList.get(0), "list must have correct entry");
     }
 
     /**
@@ -433,12 +445,12 @@ public class MultiSelectionInListTest extends TestCase
         SortedSet<Integer> indexSet = pMultiSIL.getSelectedIndexSetValueModel().getValue();
         List<Integer> indexAsList = new ArrayList<>( indexSet);
         List<?> valueList = pMultiSIL.getSelectedValuesHolder().getValue();
-        assertEquals( "index set must be correct size", 2, indexSet.size());
-        assertEquals( "list must be correct size", 2, valueList.size());
-        assertEquals( "index 0 must be correct", pIndex0, indexAsList.get(0).intValue());
-        assertSame( "list value 0 must be correct", pObj0, valueList.get(0));
-        assertEquals( "index 1 must be correct", pIndex1, indexAsList.get(1).intValue());
-        assertSame( "list value 1 must be correct", pObj1, valueList.get(1));
+        assertEquals( 2, indexSet.size(), "index set must be correct size");
+        assertEquals( 2, valueList.size(), "list must be correct size");
+        assertEquals( pIndex0, indexAsList.get(0).intValue(), "index 0 must be correct");
+        assertSame( pObj0, valueList.get(0), "list value 0 must be correct");
+        assertEquals( pIndex1, indexAsList.get(1).intValue(), "index 1 must be correct");
+        assertSame( pObj1, valueList.get(1), "list value 1 must be correct");
     }
 
     /**
@@ -457,19 +469,20 @@ public class MultiSelectionInListTest extends TestCase
         SortedSet<Integer> indexSet = pMultiSIL.getSelectedIndexSetValueModel().getValue();
         List<Integer> indexAsList = new ArrayList<>( indexSet);
         List<?> valueList = pMultiSIL.getSelectedValuesHolder().getValue();
-        assertEquals( "index set must be correct size", 3, indexSet.size());
-        assertEquals( "list must be correct size", 3, valueList.size());
-        assertEquals( "index 0 must be correct", pIndex0, indexAsList.get(0).intValue());
-        assertSame( "list value 0 must be correct", pObj0, valueList.get(0));
-        assertEquals( "index 1 must be correct", pIndex1, indexAsList.get(1).intValue());
-        assertSame( "list value 1 must be correct", pObj1, valueList.get(1));
-        assertEquals( "index 2 must be correct", pIndex2, indexAsList.get(2).intValue());
-        assertSame( "list value 2 must be correct", pObj2, valueList.get(2));
+        assertEquals( 3, indexSet.size(), "index set must be correct size");
+        assertEquals( 3, valueList.size(), "list must be correct size");
+        assertEquals( pIndex0, indexAsList.get(0).intValue(), "index 0 must be correct");
+        assertSame( pObj0, valueList.get(0), "list value 0 must be correct");
+        assertEquals( pIndex1, indexAsList.get(1).intValue(), "index 1 must be correct");
+        assertSame( pObj1, valueList.get(1), "list value 1 must be correct");
+        assertEquals( pIndex2, indexAsList.get(2).intValue(), "index 2 must be correct");
+        assertSame( pObj2, valueList.get(2), "list value 2 must be correct");
     }
 
     /**
      * tests if the selected values and indexes can be serialized
      */
+    @Test
     public void testSerializationOfSelection()
     {
         ValueHolder<List<? extends NamedObject>> baseListVM = new ValueHolder<>();

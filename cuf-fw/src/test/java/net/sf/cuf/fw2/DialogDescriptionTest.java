@@ -1,31 +1,33 @@
 package net.sf.cuf.fw2;
 
+import net.sf.cuf.fw.Application;
+import net.sf.cuf.fw.Dc;
+import org.junit.jupiter.api.Test;
+
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-import net.sf.cuf.fw.Application;
-import net.sf.cuf.fw.Dc;
-
-import junit.framework.TestCase;
+import static org.junit.jupiter.api.Assertions.*;
 
 /**
  * test cases for {@link DialogDescription}
  */
-public class DialogDescriptionTest extends TestCase
+public class DialogDescriptionTest
 {
-    
+
     /**
      * tests loading a minimal dialog description
      */
+    @Test
     public void testMinimum()
     {
-        Map dialogDescriptions = DialogDescription.loadKnownDialogs( "net/sf/cuf/fw2/dd_minimum.properties");
+        Map<String, DialogDescription> dialogDescriptions = DialogDescription.loadKnownDialogs( "net/sf/cuf/fw2/dd_minimum.properties");
         assertEquals( 2, dialogDescriptions.size());
         // dialog descriptions must be ordered as in file
-        List dialogList = new ArrayList( dialogDescriptions.values());
-        DialogDescription dd = (DialogDescription) dialogList.get(0);
+        List<DialogDescription> dialogList = new ArrayList<>( dialogDescriptions.values());
+        DialogDescription dd = dialogList.getFirst();
         assertNotNull( dd);
         assertEquals( "id1", dd.getDialogId());
         assertEquals( TestDc1.class, dd.getDialogClass());
@@ -33,7 +35,7 @@ public class DialogDescriptionTest extends TestCase
         assertNull( dd.getDialogName());
         assertNull( dd.getParameters());
         assertNull( dd.getDc());
-        dd = (DialogDescription) dialogList.get(1);
+        dd = dialogList.get(1);
         assertNotNull( dd);
         assertEquals( "id2", dd.getDialogId());
         assertEquals( TestDc2.class, dd.getDialogClass());
@@ -47,13 +49,14 @@ public class DialogDescriptionTest extends TestCase
      * tests loading a default dialog description
      * (with the explicit parameters)
      */
+    @Test
     public void testDefault()
     {
-        Map dialogDescriptions = DialogDescription.loadKnownDialogs( "net/sf/cuf/fw2/dd_default.properties");
+        Map<String, DialogDescription> dialogDescriptions = DialogDescription.loadKnownDialogs( "net/sf/cuf/fw2/dd_default.properties");
         assertEquals( 2, dialogDescriptions.size());
         // dialog descriptions must be ordered as in file
-        List dialogList = new ArrayList( dialogDescriptions.values());
-        DialogDescription dd = (DialogDescription) dialogList.get(0);
+        List<DialogDescription> dialogList = new ArrayList<>( dialogDescriptions.values());
+        DialogDescription dd = dialogList.getFirst();
         assertNotNull( dd);
         assertEquals( "id1", dd.getDialogId());
         assertEquals( TestDc1.class, dd.getDialogClass());
@@ -61,7 +64,7 @@ public class DialogDescriptionTest extends TestCase
         assertEquals( "DialogName1", dd.getDialogName());
         assertNull( dd.getParameters());
         assertNull( dd.getDc());
-        dd = (DialogDescription) dialogList.get(1);
+        dd = dialogList.get(1);
         assertNotNull( dd);
         assertEquals( "id2", dd.getDialogId());
         assertEquals( TestDc2.class, dd.getDialogClass());
@@ -74,13 +77,14 @@ public class DialogDescriptionTest extends TestCase
     /**
      * tests loading a dialog description with additional parameters
      */
+    @Test
     public void testParameters()
     {
-        Map dialogDescriptions = DialogDescription.loadKnownDialogs( "net/sf/cuf/fw2/dd_parameters.properties");
+        Map<String, DialogDescription> dialogDescriptions = DialogDescription.loadKnownDialogs( "net/sf/cuf/fw2/dd_parameters.properties");
         assertEquals( 2, dialogDescriptions.size());
         // dialog descriptions must be ordered as in file
-        List dialogList = new ArrayList( dialogDescriptions.values());
-        DialogDescription dd = (DialogDescription) dialogList.get(0);
+        List<DialogDescription> dialogList = new ArrayList<>( dialogDescriptions.values());
+        DialogDescription dd = dialogList.getFirst();
         assertNotNull( dd);
         assertEquals( "id1", dd.getDialogId());
         assertEquals( TestDc1.class, dd.getDialogClass());
@@ -90,7 +94,7 @@ public class DialogDescriptionTest extends TestCase
         assertEquals( "Value1", dd.getParameters().get("param1"));
         assertEquals( "Value1WithDots", dd.getParameters().get("param.with.dots"));
         assertNull( dd.getDc());
-        dd = (DialogDescription) dialogList.get(1);
+        dd = dialogList.get(1);
         assertNotNull( dd);
         assertEquals( "id2", dd.getDialogId());
         assertEquals( TestDc2.class, dd.getDialogClass());
@@ -105,24 +109,25 @@ public class DialogDescriptionTest extends TestCase
     /**
      * tests {@link DialogDescription#initDialogs(Map, net.sf.cuf.fw.Application, net.sf.cuf.fw.Dc, Map)}
      */
+    @Test
     public void testInitialization()
     {
-        Map dialogDescriptions = DialogDescription.loadKnownDialogs( "net/sf/cuf/fw2/dd_init.properties");
+        Map<String, DialogDescription> dialogDescriptions = DialogDescription.loadKnownDialogs( "net/sf/cuf/fw2/dd_init.properties");
         TestApp app = new TestApp();
         Dc parentDc = new TestDc1();
-        Map initArgs = new HashMap();
+        Map<String, ? super Object> initArgs = new HashMap<>();
         initArgs.put( Application.APPLICATION_KEY, "should be replaced");
         initArgs.put( "newParam", "should not be replaced");
         initArgs.put( "param1", "replaces config in some dialogs");
         DialogDescription.initDialogs( dialogDescriptions, app, parentDc, initArgs);
-        TestDc1 testDc1 = (TestDc1) ((DialogDescription) dialogDescriptions.get("id1")).getDc();
+        TestDc1 testDc1 = (TestDc1) dialogDescriptions.get("id1").getDc();
         assertNotNull( testDc1);
         assertSame( parentDc, testDc1.getParent());
         assertEquals( 3, testDc1.getArgs().size());
         assertSame( app, testDc1.getArgs().get( Application.APPLICATION_KEY));
         assertEquals( "replaces config in some dialogs", testDc1.getArgs().get( "param1"));
         assertEquals( "should not be replaced", testDc1.getArgs().get( "newParam"));
-        TestDc1 testDc2 = (TestDc1) ((DialogDescription) dialogDescriptions.get("id2")).getDc();
+        TestDc1 testDc2 = (TestDc1) dialogDescriptions.get("id2").getDc();
         assertNotNull( testDc2);
         assertSame( parentDc, testDc2.getParent());
         assertEquals( 4, testDc2.getArgs().size());

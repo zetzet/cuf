@@ -1,62 +1,67 @@
 package net.sf.cuf.model;
 
-import junit.framework.TestCase;
+import org.junit.jupiter.api.Test;
+
+import static org.junit.jupiter.api.Assertions.*;
 
 /**
  * Tests {@link ValueHolder} and includes various tests of the converter methods of {@link AbstractValueModel}.
  */
-public class ValueHolderTest extends TestCase
+public class ValueHolderTest
 {
 
     /**
      * Tests the creation of a value holder.
      */
+    @Test
     public void testCreateValueHolder()
     {
-        ValueHolder valueHolder = new ValueHolder();
-        assertSame("Initial value must be null", valueHolder.getValue(), null);
+        ValueHolder<?> valueHolder = new ValueHolder<>();
+        assertSame(null, valueHolder.getValue(), "Initial value must be null");
     }
 
     /**
      * Tests the storage of Object.
      */
+    @Test
     public void testHolderFunctionObject()
     {
-        ValueHolder valueHolder = new ValueHolder();
+        ValueHolder<Object> valueHolder = new ValueHolder<>();
         Object obj = new Object();
         valueHolder.setValue(obj);
-        assertSame("getValue() after setValue(obj) must return obj", obj, valueHolder.getValue());
+        assertSame(obj, valueHolder.getValue(), "getValue() after setValue(obj) must return obj");
         valueHolder.setValue(null);
-        assertSame("getValue() after setValue(null) must return null", null, valueHolder.getValue());
+        assertSame(null, valueHolder.getValue(), "getValue() after setValue(null) must return null");
     }
 
     /**
      * Tests the notification of listeners.
      */
+    @Test
     public void testNotification()
     {
-        ValueHolder valueHolder = new ValueHolder();
+        ValueHolder<Object> valueHolder = new ValueHolder<>();
         CallbackTarget callbackTarget = new CallbackTarget();
         valueHolder.addChangeListener(callbackTarget);
         Object obj = new Object();
-        assertFalse("Initially, callbackTarget must not have been notified", callbackTarget.isStateChangedCalled());
+        assertFalse(callbackTarget.isStateChangedCalled(), "Initially, callbackTarget must not have been notified");
         valueHolder.setValue(obj);
-        assertTrue("callbackTarget must have been notified for setValue(obj)", callbackTarget.isStateChangedCalled());
+        assertTrue(callbackTarget.isStateChangedCalled(), "callbackTarget must have been notified for setValue(obj)");
         callbackTarget.reset();
         valueHolder.setValue(obj);
-        assertFalse("callbackTarget must not have been notified for second call to setValue(obj)", callbackTarget.isStateChangedCalled());
+        assertFalse(callbackTarget.isStateChangedCalled(), "callbackTarget must not have been notified for second call to setValue(obj)");
         callbackTarget.reset();
         valueHolder.setValueForced(obj);
-        assertTrue("callbackTarget must have been notified for call to setValueForced(obj)", callbackTarget.isStateChangedCalled());
+        assertTrue(callbackTarget.isStateChangedCalled(), "callbackTarget must have been notified for call to setValueForced(obj)");
         callbackTarget.reset();
         valueHolder.setValue(null);
-        assertTrue("callbackTarget must habe been notified for call to setValue(null)", callbackTarget.isStateChangedCalled());
+        assertTrue(callbackTarget.isStateChangedCalled(), "callbackTarget must habe been notified for call to setValue(null)");
         callbackTarget.reset();
         valueHolder.setValue(null);
-        assertFalse("callbackTarget must not have been notified for second call to setValue(null)", callbackTarget.isStateChangedCalled());
+        assertFalse(callbackTarget.isStateChangedCalled(), "callbackTarget must not have been notified for second call to setValue(null)");
         callbackTarget.reset();
         valueHolder.setValueForced(null);
-        assertTrue("callbackTarget must have been notified for call to setValueForced(null)", callbackTarget.isStateChangedCalled());
+        assertTrue(callbackTarget.isStateChangedCalled(), "callbackTarget must have been notified for call to setValueForced(null)");
     }
 
 }

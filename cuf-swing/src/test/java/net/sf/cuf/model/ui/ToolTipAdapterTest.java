@@ -1,38 +1,42 @@
 package net.sf.cuf.model.ui;
 
+import net.sf.cuf.model.ValueHolder;
+import org.junit.jupiter.api.Test;
+
 import javax.swing.JLabel;
 
-import net.sf.cuf.model.ValueHolder;
-
-import junit.framework.TestCase;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNull;
 
 /**
  * Tests the {@link ToolTipAdapter}.
  */
-public class ToolTipAdapterTest extends TestCase
+public class ToolTipAdapterTest
 {
 
+    @Test
     public void testCreation()
     {
-        ValueHolder vh = new ValueHolder("test");
+        ValueHolder<?> vh = new ValueHolder<>("test");
         JLabel component = new JLabel();
         new ToolTipAdapter( vh, component);
-        assertEquals( "initial tooltip must be correct", "test", component.getToolTipText());
+        assertEquals( "test", component.getToolTipText(), "initial tooltip must be correct");
     }
-    
+
     /**
      * tests various values
      */
+    @Test
     public void testValues()
     {
-        ValueHolder vh = new ValueHolder();
+        ValueHolder<String> vh = new ValueHolder<>();
         JLabel component = new JLabel();
         new ToolTipAdapter( vh, component);
-        assertNull( "null value must result in null tooltip", component.getToolTipText());
+        assertNull( component.getToolTipText(), "null value must result in null tooltip");
         vh.setValue( "Tooltip");
-        assertEquals( "text value must be correct", "Tooltip", component.getToolTipText());
+        assertEquals( "Tooltip", component.getToolTipText(), "text value must be correct");
         vh.setValue( "");
-        assertNull( "empty string must result in null tooltip", component.getToolTipText());
+        assertNull( component.getToolTipText(), "empty string must result in null tooltip");
     }
-    
+
 }

@@ -35,6 +35,6 @@ public class IntegerStringConverter extends AbstractNumberStringConverter<Intege
      */
     protected Integer convertToNumber(final String pOwnValue) throws NumberFormatException
     {
-        return new Integer(pOwnValue);
+        return Integer.valueOf(pOwnValue);
     }
 }

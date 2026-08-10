@@ -1,17 +1,17 @@
 package net.sf.cuf.fw;
 
-import junit.framework.TestCase;
+import org.junit.jupiter.api.Test;
 
 import javax.swing.JButton;
 import javax.swing.SwingUtilities;
-import java.awt.event.ActionEvent;
-import java.awt.event.ActionListener;
-import java.lang.reflect.InvocationTargetException;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
 
 /**
  * Test to check if our exception handling works.
  */
-public class EDTExceptionUtilTest extends TestCase
+public class EDTExceptionUtilTest
 {
     /** null or the captured EDT exception */
     private Throwable mThrowable;
@@ -23,7 +23,8 @@ public class EDTExceptionUtilTest extends TestCase
      * Test if a NPE in the EDT is reported correctly.
      * @throws InterruptedException should not be thrown
      */
-    public void testEDTException() throws InvocationTargetException, InterruptedException
+    @Test
+    public void testEDTException() throws InterruptedException
     {
         Thread.UncaughtExceptionHandler oldHandler= Thread.getDefaultUncaughtExceptionHandler();
 
@@ -42,9 +43,9 @@ public class EDTExceptionUtilTest extends TestCase
         Thread.sleep(500);
 
         // then
-        assertNotNull("no exception was captured", mThrowable);
-        assertEquals("wrong exception type", NullPointerException.class, mThrowable.getClass());
-        assertEquals("wrong exception message", MESSAGE, mThrowable.getMessage());
+        assertNotNull(mThrowable, "no exception was captured");
+        assertEquals(NullPointerException.class, mThrowable.getClass(), "wrong exception type");
+        assertEquals(MESSAGE, mThrowable.getMessage(), "wrong exception message");
 
         Thread.setDefaultUncaughtExceptionHandler(oldHandler);
     }

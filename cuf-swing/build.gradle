@@ -6,5 +6,10 @@ dependencies {
     api(libs.tablelayout)
     api(libs.jgoodiesForms)
     api(libs.jgoodiesLooks)
-    testImplementation(libs.junit4)
+    testImplementation(libs.junit)
+    testRuntimeOnly(libs.junitLauncher)
+}
+
+test {
+    useJUnitPlatform()
 }

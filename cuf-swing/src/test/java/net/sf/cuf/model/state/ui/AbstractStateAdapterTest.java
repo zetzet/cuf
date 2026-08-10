@@ -1,25 +1,27 @@
 package net.sf.cuf.model.state.ui;
 
-import javax.swing.JTextField;
-
-import junit.framework.TestCase;
-
 import net.sf.cuf.state.AbstractStateAdapter;
 import net.sf.cuf.state.SimpleState;
 import net.sf.cuf.state.State;
 import net.sf.cuf.state.ui.SwingEnabledAdapter;
 import net.sf.cuf.state.ui.SwingVisibleAdapter;
+import org.junit.jupiter.api.Test;
+
+import javax.swing.JTextField;
+
+import static org.junit.jupiter.api.Assertions.fail;
 
 /**
  * tests {@link AbstractStateAdapter}
  */
-public class AbstractStateAdapterTest extends TestCase
+public class AbstractStateAdapterTest
 {
 
     /**
      * tests the multiple use of a target 
      * for the same adapter category.
      */
+    @Test
     public void testDuplicateTargets()
     {
         JTextField textField = new JTextField();
@@ -55,5 +57,5 @@ public class AbstractStateAdapterTest extends TestCase
         SwingVisibleAdapter visibleAdapter = new SwingVisibleAdapter( state);
         visibleAdapter.add( textField);
     }
-    
+
 }

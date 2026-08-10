@@ -1,13 +1,14 @@
 package net.sf.cuf.model.converter;
 
-import junit.framework.TestCase;
-
 import net.sf.cuf.model.ValueHolder;
+import org.junit.jupiter.api.Test;
+
+import static org.junit.jupiter.api.Assertions.*;
 
 /**
  * Tests the {@link IntegerStringConverter}
  */
-public class IntegerStringConverterTest extends TestCase
+public class IntegerStringConverterTest
 {
 
     /**
@@ -17,24 +18,25 @@ public class IntegerStringConverterTest extends TestCase
      * <LI>propagate exceptions
      * </UL>
      */
+    @Test
     public void testConversionWithNullAndEx()
     {
         ValueHolder valueHolder = new ValueHolder();
         IntegerStringConverter converter = new IntegerStringConverter( valueHolder);
         // get
-        valueHolder.setValue( new Integer( 17));
-        assertEquals( "value must be correct", "17", converter.getValue());
-        assertTrue( "converter must be in sync", converter.getSyncState().booleanValue());
+        valueHolder.setValue(Integer.valueOf(17));
+        assertEquals( "17", converter.getValue(), "value must be correct");
+        assertTrue( converter.getSyncState().booleanValue(), "converter must be in sync");
         valueHolder.setValue( Integer.MAX_VALUE);
-        assertEquals( "value must be correct", "2147483647", converter.getValue());
-        assertTrue( "converter must be in sync", converter.getSyncState().booleanValue());
+        assertEquals( "2147483647", converter.getValue(), "value must be correct");
+        assertTrue( converter.getSyncState().booleanValue(), "converter must be in sync");
         valueHolder.setValue( null);
-        assertNull("value must be correct", converter.getValue());
+        assertNull(converter.getValue(), "value must be correct");
         // the following is not intuitive, 
         // but it is the current behaviour, 
         // so we keep it for backwards compatibility
         // (I would expect a true here, since null is valid)
-        assertFalse( "converter must be out of sync", converter.getSyncState().booleanValue());
+        assertFalse( converter.getSyncState().booleanValue(), "converter must be out of sync");
         try 
         {
             valueHolder.setValue( "invalid");
@@ -53,42 +55,42 @@ public class IntegerStringConverterTest extends TestCase
         {
             // correct
         }
-        assertFalse( "converter must be out of sync", converter.getSyncState().booleanValue());
+        assertFalse( converter.getSyncState().booleanValue(), "converter must be out of sync");
         // set
         converter.setValue( "42");
-        assertEquals( "value must be correct", 42, valueHolder.getValue());
-        assertTrue( "converter must be in sync", converter.getSyncState().booleanValue());
+        assertEquals( 42, valueHolder.getValue(), "value must be correct");
+        assertTrue( converter.getSyncState().booleanValue(), "converter must be in sync");
         converter.setValue( "2147483647");
-        assertEquals( "value must be correct", Integer.MAX_VALUE, valueHolder.getValue());
-        assertTrue( "converter must be in sync", converter.getSyncState().booleanValue());
+        assertEquals( Integer.MAX_VALUE, valueHolder.getValue(), "value must be correct");
+        assertTrue( converter.getSyncState().booleanValue(), "converter must be in sync");
         // the following is not intuitive, 
         // but it is the current behaviour, 
         // so we keep it for backwards compatibility
         // (I would expect an exception here)
         converter.setValue( "invalid");
-        assertNull("value must be substitute", valueHolder.getValue());
-        assertFalse( "converter must be out of sync", converter.getSyncState().booleanValue());
+        assertNull(valueHolder.getValue(), "value must be substitute");
+        assertFalse( converter.getSyncState().booleanValue(), "converter must be out of sync");
         // the following is not intuitive, 
         // but it is the current behaviour, 
         // so we keep it for backwards compatibility
         // (I would expect an exception here)
         converter.setValue( "2147483648");
-        assertNull("value must be substitute", valueHolder.getValue());
-        assertFalse( "converter must be out of sync", converter.getSyncState().booleanValue());
+        assertNull(valueHolder.getValue(), "value must be substitute");
+        assertFalse( converter.getSyncState().booleanValue(), "converter must be out of sync");
         // the following is not intuitive, 
         // but it is the current behaviour, 
         // so we keep it for backwards compatibility
         // (I would expect an exception here)
         converter.setValue( "");
-        assertNull("value must be substitute", valueHolder.getValue());
-        assertFalse( "converter must be out of sync", converter.getSyncState().booleanValue());
+        assertNull(valueHolder.getValue(), "value must be substitute");
+        assertFalse( converter.getSyncState().booleanValue(), "converter must be out of sync");
         // the following is not intuitive, 
         // but it is the current behaviour, 
         // so we keep it for backwards compatibility
         // (I would expect an exception here)
         converter.setValue( null);
-        assertNull("value must be substitute", valueHolder.getValue());
-        assertFalse( "converter must be out of sync", converter.getSyncState().booleanValue());
+        assertNull(valueHolder.getValue(), "value must be substitute");
+        assertFalse( converter.getSyncState().booleanValue(), "converter must be out of sync");
     }
     
     /**
@@ -98,25 +100,26 @@ public class IntegerStringConverterTest extends TestCase
      * <LI>propagate exceptions
      * </UL>
      */
+    @Test
     public void testConversionWithNullSubstAndEx()
     {
         ValueHolder valueHolder = new ValueHolder();
         IntegerStringConverter converter = new IntegerStringConverter( valueHolder);
         converter.setNullSubstitute(-12345);
         // get
-        valueHolder.setValue( new Integer( 17));
-        assertEquals( "value must be correct", "17", converter.getValue());
-        assertTrue( "converter must be in sync", converter.getSyncState().booleanValue());
+        valueHolder.setValue(Integer.valueOf(17));
+        assertEquals( "17", converter.getValue(), "value must be correct");
+        assertTrue( converter.getSyncState().booleanValue(), "converter must be in sync");
         valueHolder.setValue( Integer.MAX_VALUE);
-        assertEquals( "value must be correct", "2147483647", converter.getValue());
-        assertTrue( "converter must be in sync", converter.getSyncState().booleanValue());
+        assertEquals( "2147483647", converter.getValue(), "value must be correct");
+        assertTrue( converter.getSyncState().booleanValue(), "converter must be in sync");
         valueHolder.setValue( null);
-        assertNull("value must be correct", converter.getValue());
+        assertNull(converter.getValue(), "value must be correct");
         // the following is not intuitive, 
         // but it is the current behaviour, 
         // so we keep it for backwards compatibility
         // (I would expect a true here, since null is valid)
-        assertFalse( "converter must be out of sync", converter.getSyncState().booleanValue());
+        assertFalse( converter.getSyncState().booleanValue(), "converter must be out of sync");
         try 
         {
             valueHolder.setValue( "invalid");
@@ -135,42 +138,42 @@ public class IntegerStringConverterTest extends TestCase
         {
             // correct
         }
-        assertFalse( "converter must be out of sync", converter.getSyncState().booleanValue());
+        assertFalse( converter.getSyncState().booleanValue(), "converter must be out of sync");
         // set
         converter.setValue( "42");
-        assertEquals( "value must be correct", 42, valueHolder.getValue());
-        assertTrue( "converter must be in sync", converter.getSyncState().booleanValue());
+        assertEquals( 42, valueHolder.getValue(), "value must be correct");
+        assertTrue( converter.getSyncState().booleanValue(), "converter must be in sync");
         converter.setValue( "2147483647");
-        assertEquals( "value must be correct", Integer.MAX_VALUE, valueHolder.getValue());
-        assertTrue( "converter must be in sync", converter.getSyncState().booleanValue());
+        assertEquals( Integer.MAX_VALUE, valueHolder.getValue(), "value must be correct");
+        assertTrue( converter.getSyncState().booleanValue(), "converter must be in sync");
         // the following is not intuitive, 
         // but it is the current behaviour, 
         // so we keep it for backwards compatibility
         // (I would expect an exception here)
         converter.setValue( "invalid");
-        assertEquals( "value must be substitute", -12345, valueHolder.getValue());
-        assertFalse( "converter must be out of sync", converter.getSyncState().booleanValue());
+        assertEquals( -12345, valueHolder.getValue(), "value must be substitute");
+        assertFalse( converter.getSyncState().booleanValue(), "converter must be out of sync");
         // the following is not intuitive, 
         // but it is the current behaviour, 
         // so we keep it for backwards compatibility
         // (I would expect an exception here)
         converter.setValue( "2147483648");
-        assertEquals( "value must be substitute", -12345, valueHolder.getValue());
-        assertFalse( "converter must be out of sync", converter.getSyncState().booleanValue());
+        assertEquals( -12345, valueHolder.getValue(), "value must be substitute");
+        assertFalse( converter.getSyncState().booleanValue(), "converter must be out of sync");
         // the following is not intuitive, 
         // but it is the current behaviour, 
         // so we keep it for backwards compatibility
         // (I would expect an exception here)
         converter.setValue( "");
-        assertEquals( "value must be substitute", -12345, valueHolder.getValue());
-        assertFalse( "converter must be out of sync", converter.getSyncState().booleanValue());
+        assertEquals( -12345, valueHolder.getValue(), "value must be substitute");
+        assertFalse( converter.getSyncState().booleanValue(), "converter must be out of sync");
         // the following is not intuitive, 
         // but it is the current behaviour, 
         // so we keep it for backwards compatibility
         // (I would expect an exception here)
         converter.setValue( null);
-        assertEquals( "value must be substitute", -12345, valueHolder.getValue());
-        assertFalse( "converter must be out of sync", converter.getSyncState().booleanValue());
+        assertEquals( -12345, valueHolder.getValue(), "value must be substitute");
+        assertFalse( converter.getSyncState().booleanValue(), "converter must be out of sync");
     }
     
     /**
@@ -180,17 +183,18 @@ public class IntegerStringConverterTest extends TestCase
      * <LI>propagate exceptions
      * </UL>
      */
+    @Test
     public void testConversionWithNotNullAndEx()
     {
         ValueHolder valueHolder = new ValueHolder();
         IntegerStringConverter converter = new IntegerStringConverter( valueHolder, false);
         // get
-        valueHolder.setValue( new Integer( 17));
-        assertEquals( "value must be correct", "17", converter.getValue());
-        assertTrue( "converter must be in sync", converter.getSyncState().booleanValue());
+        valueHolder.setValue(Integer.valueOf(17));
+        assertEquals( "17", converter.getValue(), "value must be correct");
+        assertTrue( converter.getSyncState().booleanValue(), "converter must be in sync");
         valueHolder.setValue( Integer.MAX_VALUE);
-        assertEquals( "value must be correct", "2147483647", converter.getValue());
-        assertTrue( "converter must be in sync", converter.getSyncState().booleanValue());
+        assertEquals( "2147483647", converter.getValue(), "value must be correct");
+        assertTrue( converter.getSyncState().booleanValue(), "converter must be in sync");
         valueHolder.setValue( null);
         try 
         {
@@ -201,7 +205,7 @@ public class IntegerStringConverterTest extends TestCase
         {
             // correct
         }
-        assertFalse( "converter must be out of sync", converter.getSyncState().booleanValue());
+        assertFalse( converter.getSyncState().booleanValue(), "converter must be out of sync");
         try 
         {
             valueHolder.setValue( "invalid");
@@ -220,14 +224,14 @@ public class IntegerStringConverterTest extends TestCase
         {
             // correct
         }
-        assertFalse( "converter must be out of sync", converter.getSyncState().booleanValue());
+        assertFalse( converter.getSyncState().booleanValue(), "converter must be out of sync");
         // set
         converter.setValue( "42");
-        assertEquals( "value must be correct", 42, valueHolder.getValue());
-        assertTrue( "converter must be in sync", converter.getSyncState().booleanValue());
+        assertEquals( 42, valueHolder.getValue(), "value must be correct");
+        assertTrue( converter.getSyncState().booleanValue(), "converter must be in sync");
         converter.setValue( "2147483647");
-        assertEquals( "value must be correct", Integer.MAX_VALUE, valueHolder.getValue());
-        assertTrue( "converter must be in sync", converter.getSyncState().booleanValue());
+        assertEquals( Integer.MAX_VALUE, valueHolder.getValue(), "value must be correct");
+        assertTrue( converter.getSyncState().booleanValue(), "converter must be in sync");
         try 
         {
             converter.setValue( "invalid");
@@ -237,8 +241,8 @@ public class IntegerStringConverterTest extends TestCase
         {
             // correct
         }
-        assertEquals( "value must be unchanged", Integer.MAX_VALUE, valueHolder.getValue());
-        assertFalse( "converter must be out of sync", converter.getSyncState().booleanValue());
+        assertEquals( Integer.MAX_VALUE, valueHolder.getValue(), "value must be unchanged");
+        assertFalse( converter.getSyncState().booleanValue(), "converter must be out of sync");
         try 
         {
             converter.setValue( "2147483648");
@@ -248,8 +252,8 @@ public class IntegerStringConverterTest extends TestCase
         {
             // correct
         }
-        assertEquals( "value must be unchanged", Integer.MAX_VALUE, valueHolder.getValue());
-        assertFalse( "converter must be out of sync", converter.getSyncState().booleanValue());
+        assertEquals( Integer.MAX_VALUE, valueHolder.getValue(), "value must be unchanged");
+        assertFalse( converter.getSyncState().booleanValue(), "converter must be out of sync");
         try 
         {
             converter.setValue( "");
@@ -259,8 +263,8 @@ public class IntegerStringConverterTest extends TestCase
         {
             // correct
         }
-        assertEquals( "value must be unchanged", Integer.MAX_VALUE, valueHolder.getValue());
-        assertFalse( "converter must be out of sync", converter.getSyncState().booleanValue());
+        assertEquals( Integer.MAX_VALUE, valueHolder.getValue(), "value must be unchanged");
+        assertFalse( converter.getSyncState().booleanValue(), "converter must be out of sync");
         try 
         {
             converter.setValue( null);
@@ -270,8 +274,8 @@ public class IntegerStringConverterTest extends TestCase
         {
             // correct
         }
-        assertEquals( "value must be unchanged", Integer.MAX_VALUE, valueHolder.getValue());
-        assertFalse( "converter must be out of sync", converter.getSyncState().booleanValue());
+        assertEquals( Integer.MAX_VALUE, valueHolder.getValue(), "value must be unchanged");
+        assertFalse( converter.getSyncState().booleanValue(), "converter must be out of sync");
     }
     
     /**
@@ -281,25 +285,26 @@ public class IntegerStringConverterTest extends TestCase
      * <LI>ignore exceptions
      * </UL>
      */
+    @Test
     public void testConversionWithNullAndNoEx()
     {
         ValueHolder valueHolder = new ValueHolder();
         IntegerStringConverter converter = new IntegerStringConverter( valueHolder);
         converter.setPropagateFailedConversions( false);
         // get
-        valueHolder.setValue( new Integer( 17));
-        assertEquals( "value must be correct", "17", converter.getValue());
-        assertTrue( "converter must be in sync", converter.getSyncState().booleanValue());
+        valueHolder.setValue(Integer.valueOf(17));
+        assertEquals( "17", converter.getValue(), "value must be correct");
+        assertTrue( converter.getSyncState().booleanValue(), "converter must be in sync");
         valueHolder.setValue( Integer.MAX_VALUE);
-        assertEquals( "value must be correct", "2147483647", converter.getValue());
-        assertTrue( "converter must be in sync", converter.getSyncState().booleanValue());
+        assertEquals( "2147483647", converter.getValue(), "value must be correct");
+        assertTrue( converter.getSyncState().booleanValue(), "converter must be in sync");
         valueHolder.setValue( null);
-        assertNull("value must be correct", converter.getValue());
+        assertNull(converter.getValue(), "value must be correct");
         // the following is not intuitive, 
         // but it is the current behaviour, 
         // so we keep it for backwards compatibility
         // (I would expect a true here, since null is valid)
-        assertFalse( "converter must be out of sync", converter.getSyncState().booleanValue());
+        assertFalse( converter.getSyncState().booleanValue(), "converter must be out of sync");
         try 
         {
             valueHolder.setValue( "invalid");
@@ -318,26 +323,26 @@ public class IntegerStringConverterTest extends TestCase
         {
             // correct
         }
-        assertFalse( "converter must be out of sync", converter.getSyncState().booleanValue());
+        assertFalse( converter.getSyncState().booleanValue(), "converter must be out of sync");
         // set
         converter.setValue( "42");
-        assertEquals( "value must be correct", 42, valueHolder.getValue());
-        assertTrue( "converter must be in sync", converter.getSyncState().booleanValue());
+        assertEquals( 42, valueHolder.getValue(), "value must be correct");
+        assertTrue( converter.getSyncState().booleanValue(), "converter must be in sync");
         converter.setValue( "2147483647");
-        assertEquals( "value must be correct", Integer.MAX_VALUE, valueHolder.getValue());
-        assertTrue( "converter must be in sync", converter.getSyncState().booleanValue());
+        assertEquals( Integer.MAX_VALUE, valueHolder.getValue(), "value must be correct");
+        assertTrue( converter.getSyncState().booleanValue(), "converter must be in sync");
         converter.setValue( "invalid");
-        assertNull("value must be substitute", valueHolder.getValue());
-        assertFalse( "converter must be out of sync", converter.getSyncState().booleanValue());
+        assertNull(valueHolder.getValue(), "value must be substitute");
+        assertFalse( converter.getSyncState().booleanValue(), "converter must be out of sync");
         converter.setValue( "2147483648");
-        assertNull("value must be substitute", valueHolder.getValue());
-        assertFalse( "converter must be out of sync", converter.getSyncState().booleanValue());
+        assertNull(valueHolder.getValue(), "value must be substitute");
+        assertFalse( converter.getSyncState().booleanValue(), "converter must be out of sync");
         converter.setValue( "");
-        assertNull("value must be substitute", valueHolder.getValue());
-        assertFalse( "converter must be out of sync", converter.getSyncState().booleanValue());
+        assertNull(valueHolder.getValue(), "value must be substitute");
+        assertFalse( converter.getSyncState().booleanValue(), "converter must be out of sync");
         converter.setValue( null);
-        assertNull("value must be substitute", valueHolder.getValue());
-        assertFalse( "converter must be out of sync", converter.getSyncState().booleanValue());
+        assertNull(valueHolder.getValue(), "value must be substitute");
+        assertFalse( converter.getSyncState().booleanValue(), "converter must be out of sync");
     }
     
     /**
@@ -347,6 +352,7 @@ public class IntegerStringConverterTest extends TestCase
      * <LI>ignore exceptions
      * </UL>
      */
+    @Test
     public void testConversionWithNullSubstAndNoEx()
     {
         ValueHolder valueHolder = new ValueHolder();
@@ -354,19 +360,19 @@ public class IntegerStringConverterTest extends TestCase
         converter.setNullSubstitute(-12345);
         converter.setPropagateFailedConversions( false);
         // get
-        valueHolder.setValue( new Integer( 17));
-        assertEquals( "value must be correct", "17", converter.getValue());
-        assertTrue( "converter must be in sync", converter.getSyncState().booleanValue());
+        valueHolder.setValue(Integer.valueOf(17));
+        assertEquals( "17", converter.getValue(), "value must be correct");
+        assertTrue( converter.getSyncState().booleanValue(), "converter must be in sync");
         valueHolder.setValue( Integer.MAX_VALUE);
-        assertEquals( "value must be correct", "2147483647", converter.getValue());
-        assertTrue( "converter must be in sync", converter.getSyncState().booleanValue());
+        assertEquals( "2147483647", converter.getValue(), "value must be correct");
+        assertTrue( converter.getSyncState().booleanValue(), "converter must be in sync");
         valueHolder.setValue( null);
-        assertNull("value must be correct", converter.getValue());
+        assertNull(converter.getValue(), "value must be correct");
         // the following is not intuitive, 
         // but it is the current behaviour, 
         // so we keep it for backwards compatibility
         // (I would expect a true here, since null is valid)
-        assertFalse( "converter must be out of sync", converter.getSyncState().booleanValue());
+        assertFalse( converter.getSyncState().booleanValue(), "converter must be out of sync");
         try 
         {
             valueHolder.setValue( "invalid");
@@ -385,26 +391,26 @@ public class IntegerStringConverterTest extends TestCase
         {
             // correct
         }
-        assertFalse( "converter must be out of sync", converter.getSyncState().booleanValue());
+        assertFalse( converter.getSyncState().booleanValue(), "converter must be out of sync");
         // set
         converter.setValue( "42");
-        assertEquals( "value must be correct", 42, valueHolder.getValue());
-        assertTrue( "converter must be in sync", converter.getSyncState().booleanValue());
+        assertEquals( 42, valueHolder.getValue(), "value must be correct");
+        assertTrue( converter.getSyncState().booleanValue(), "converter must be in sync");
         converter.setValue( "2147483647");
-        assertEquals( "value must be correct", Integer.MAX_VALUE, valueHolder.getValue());
-        assertTrue( "converter must be in sync", converter.getSyncState().booleanValue());
+        assertEquals( Integer.MAX_VALUE, valueHolder.getValue(), "value must be correct");
+        assertTrue( converter.getSyncState().booleanValue(), "converter must be in sync");
         converter.setValue( "invalid");
-        assertEquals( "value must be substitute", -12345, valueHolder.getValue());
-        assertFalse( "converter must be out of sync", converter.getSyncState().booleanValue());
+        assertEquals( -12345, valueHolder.getValue(), "value must be substitute");
+        assertFalse( converter.getSyncState().booleanValue(), "converter must be out of sync");
         converter.setValue( "2147483648");
-        assertEquals( "value must be substitute", -12345, valueHolder.getValue());
-        assertFalse( "converter must be out of sync", converter.getSyncState().booleanValue());
+        assertEquals( -12345, valueHolder.getValue(), "value must be substitute");
+        assertFalse( converter.getSyncState().booleanValue(), "converter must be out of sync");
         converter.setValue( "");
-        assertEquals( "value must be substitute", -12345, valueHolder.getValue());
-        assertFalse( "converter must be out of sync", converter.getSyncState().booleanValue());
+        assertEquals( -12345, valueHolder.getValue(), "value must be substitute");
+        assertFalse( converter.getSyncState().booleanValue(), "converter must be out of sync");
         converter.setValue( null);
-        assertEquals( "value must be substitute", -12345, valueHolder.getValue());
-        assertFalse( "converter must be out of sync", converter.getSyncState().booleanValue());
+        assertEquals( -12345, valueHolder.getValue(), "value must be substitute");
+        assertFalse( converter.getSyncState().booleanValue(), "converter must be out of sync");
     }
     
     /**
@@ -414,21 +420,22 @@ public class IntegerStringConverterTest extends TestCase
      * <LI>ignore exceptions
      * </UL>
      */
+    @Test
     public void testConversionWithNotNullAndNoEx()
     {
         ValueHolder valueHolder = new ValueHolder();
         IntegerStringConverter converter = new IntegerStringConverter( valueHolder, false);
         converter.setPropagateFailedConversions( false);
         // get
-        valueHolder.setValue( new Integer( 17));
-        assertEquals( "value must be correct", "17", converter.getValue());
-        assertTrue( "converter must be in sync", converter.getSyncState().booleanValue());
+        valueHolder.setValue(Integer.valueOf(17));
+        assertEquals( "17", converter.getValue(), "value must be correct");
+        assertTrue( converter.getSyncState().booleanValue(), "converter must be in sync");
         valueHolder.setValue( Integer.MAX_VALUE);
-        assertEquals( "value must be correct", "2147483647", converter.getValue());
-        assertTrue( "converter must be in sync", converter.getSyncState().booleanValue());
+        assertEquals( "2147483647", converter.getValue(), "value must be correct");
+        assertTrue( converter.getSyncState().booleanValue(), "converter must be in sync");
         valueHolder.setValue( null);
-        assertNull( "value must be null for invalid value", converter.getValue());
-        assertFalse( "converter must be out of sync", converter.getSyncState().booleanValue());
+        assertNull( converter.getValue(), "value must be null for invalid value");
+        assertFalse( converter.getSyncState().booleanValue(), "converter must be out of sync");
         try 
         {
             valueHolder.setValue( "invalid");
@@ -447,26 +454,26 @@ public class IntegerStringConverterTest extends TestCase
         {
             // correct
         }
-        assertFalse( "converter must be out of sync", converter.getSyncState().booleanValue());
+        assertFalse( converter.getSyncState().booleanValue(), "converter must be out of sync");
         // set
         converter.setValue( "42");
-        assertEquals( "value must be correct", 42, valueHolder.getValue());
-        assertTrue( "converter must be in sync", converter.getSyncState().booleanValue());
+        assertEquals( 42, valueHolder.getValue(), "value must be correct");
+        assertTrue( converter.getSyncState().booleanValue(), "converter must be in sync");
         converter.setValue( "2147483647");
-        assertEquals( "value must be correct", Integer.MAX_VALUE, valueHolder.getValue());
-        assertTrue( "converter must be in sync", converter.getSyncState().booleanValue());
+        assertEquals( Integer.MAX_VALUE, valueHolder.getValue(), "value must be correct");
+        assertTrue( converter.getSyncState().booleanValue(), "converter must be in sync");
         converter.setValue( "invalid");
-        assertEquals( "value must be unchanged", Integer.MAX_VALUE, valueHolder.getValue());
-        assertFalse( "converter must be out of sync", converter.getSyncState().booleanValue());
+        assertEquals( Integer.MAX_VALUE, valueHolder.getValue(), "value must be unchanged");
+        assertFalse( converter.getSyncState().booleanValue(), "converter must be out of sync");
         converter.setValue( "2147483648");
-        assertEquals( "value must be unchanged", Integer.MAX_VALUE, valueHolder.getValue());
-        assertFalse( "converter must be out of sync", converter.getSyncState().booleanValue());
+        assertEquals( Integer.MAX_VALUE, valueHolder.getValue(), "value must be unchanged");
+        assertFalse( converter.getSyncState().booleanValue(), "converter must be out of sync");
         converter.setValue( "");
-        assertEquals( "value must be unchanged", Integer.MAX_VALUE, valueHolder.getValue());
-        assertFalse( "converter must be out of sync", converter.getSyncState().booleanValue());
+        assertEquals( Integer.MAX_VALUE, valueHolder.getValue(), "value must be unchanged");
+        assertFalse( converter.getSyncState().booleanValue(), "converter must be out of sync");
         converter.setValue( null);
-        assertEquals( "value must be unchanged", Integer.MAX_VALUE, valueHolder.getValue());
-        assertFalse( "converter must be out of sync", converter.getSyncState().booleanValue());
+        assertEquals( Integer.MAX_VALUE, valueHolder.getValue(), "value must be unchanged");
+        assertFalse( converter.getSyncState().booleanValue(), "converter must be out of sync");
     }
     
 }

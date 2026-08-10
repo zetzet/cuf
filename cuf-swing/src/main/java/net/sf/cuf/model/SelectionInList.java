@@ -1,11 +1,10 @@
 package net.sf.cuf.model;
 
+import javax.swing.event.ChangeEvent;
+import javax.swing.event.ChangeListener;
 import java.util.Comparator;
 import java.util.List;
 import java.util.Objects;
-
-import javax.swing.event.ChangeEvent;
-import javax.swing.event.ChangeListener;
 
 /**
  * A SelectionInList holds both the data as well as the selection
@@ -491,7 +490,7 @@ public class SelectionInList<T> extends AbstractValueModel<List<T>>
                 index= (mList.size()-1);
             // do not change the order of the following lines, otherwise
             // we have a index that might not be inside the table
-            mSelectionIndexHolder.setValue(new Integer(index));
+            mSelectionIndexHolder.setValue(Integer.valueOf(index));
             fireStateChanged();
         }
         finally
@@ -552,7 +551,7 @@ public class SelectionInList<T> extends AbstractValueModel<List<T>>
         }
         else
         {
-            mSelectionIndexHolder.setValue(new Integer(index));
+            mSelectionIndexHolder.setValue(Integer.valueOf(index));
         }
         fireStateChanged();
     }
@@ -603,7 +602,7 @@ public class SelectionInList<T> extends AbstractValueModel<List<T>>
          */
         SelectionIndexHolder(final int pIndex)
         {
-            setValue(new Integer(pIndex));
+            setValue(Integer.valueOf(pIndex));
         }
 
         /**

@@ -1,17 +1,21 @@
 package net.sf.cuf.model.ui;
 
+import org.junit.jupiter.api.Test;
+
 import java.util.Comparator;
 
-import junit.framework.TestCase;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
  * a test for parts of the {@link NewTableSorter}
  */
-public class NewTableSorterTest extends TestCase {
+public class NewTableSorterTest {
 
 	/**
 	 * tests some situations with the {@link NewTableSorter#LEXICAL_COMPARATOR}.
 	 */
+	@Test
 	public void testLexicalComparator()
 	{
 		Comparator comparator = NewTableSorter.LEXICAL_COMPARATOR;

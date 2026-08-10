@@ -1,39 +1,42 @@
 package net.sf.cuf.model.converter;
 
-import junit.framework.TestCase;
-
 import net.sf.cuf.model.ValueHolder;
 import net.sf.cuf.model.ValueModel;
+import org.junit.jupiter.api.Test;
+
+import static org.junit.jupiter.api.Assertions.*;
 
 /**
  * Tests the {@link AbstractTypeConverter},
  * is NOT a base class for tests of derived type converters.
  */
-public class AbstractTypeConverterTest extends TestCase
+public class AbstractTypeConverterTest
 {
 
     /**
      * tests, if our appending test converter works correctly
      */
+    @Test
     public void testAppendingTypeConverter()
     {
         AbstractTypeConverter tc = createAppendingTypeConverter( new ValueHolder(), "X");
         try
         {
-            assertEquals( "X must be appended", "TestX", tc.convertSubjectToOwnValue( "Test"));
+            assertEquals( "TestX", tc.convertSubjectToOwnValue( "Test"), "X must be appended");
         } catch (ConversionException e)
         {
             fail( "Unexpected exception: "+e);
         }
         try
         {
-            assertEquals( "X must be removed", "Test", tc.convertOwnToSubjectValue( "TestX"));
+            assertEquals( "Test", tc.convertOwnToSubjectValue( "TestX"), "X must be removed");
         } catch (ConversionException e)
         {
             fail( "Unexpected exception: "+e);
         }
     }
 
+    @Test
     public void testAlternativeTypeConverter()
     {
         AbstractTypeConverter tc = createAlternativeTypeConverter( new ValueHolder(), "subAlt", "ownAlt");
@@ -43,7 +46,7 @@ public class AbstractTypeConverterTest extends TestCase
             fail( "Exception expected");
         } catch (ConversionException e)
         {
-            assertEquals( "alternative value", "ownAlt", e.getConversionValue());
+            assertEquals( "ownAlt", e.getConversionValue(), "alternative value");
         }
         try
         {
@@ -51,10 +54,11 @@ public class AbstractTypeConverterTest extends TestCase
             fail( "Exception expected");
         } catch (ConversionException e)
         {
-            assertEquals( "alternative value", "subAlt", e.getConversionValue());
+            assertEquals( "subAlt", e.getConversionValue(), "alternative value");
         }
     }
 
+    @Test
     public void testFailingTypeConverter()
     {
         AbstractTypeConverter tc = createFailingTypeConverter( new ValueHolder(), false);
@@ -64,7 +68,7 @@ public class AbstractTypeConverterTest extends TestCase
             fail( "Exception expected");
         } catch (ConversionException e)
         {
-            assertNull( "alternative value must be null", e.getConversionValue());
+            assertNull( e.getConversionValue(), "alternative value must be null");
         }
         try
         {
@@ -72,61 +76,66 @@ public class AbstractTypeConverterTest extends TestCase
             fail( "Exception expected");
         } catch (ConversionException e)
         {
-            assertNull( "alternative value must be null", e.getConversionValue());
+            assertNull( e.getConversionValue(), "alternative value must be null");
         }
     }
 
     /**
      * tests if the conversion from subject to own value is called correctly
      */
+    @Test
     public void testSubjectToOwnOk()
     {
         ValueHolder valueHolder = new ValueHolder();
         valueHolder.setValue( "Test");
         AbstractTypeConverter tc = createAppendingTypeConverter( valueHolder, "C");
-        assertEquals( "own value must be correct", "TestC", tc.getValue());
-        assertTrue( "must be in sync", tc.getSyncState().booleanValue());
+        assertEquals( "TestC", tc.getValue(), "own value must be correct");
+        assertTrue( tc.getSyncState().booleanValue(), "must be in sync");
     }
     
     /**
      * tests if the conversion from own to subject value is called correctly
      */
+    @Test
     public void testOwnToSubjectOk()
     {
         ValueHolder valueHolder = new ValueHolder();
         AbstractTypeConverter tc = createAppendingTypeConverter( valueHolder, "C");
         tc.setValue( "TestC");
-        assertEquals( "subject value must be correct", "Test", valueHolder.getValue());
-        assertTrue( "must be in sync", tc.getSyncState().booleanValue());
+        assertEquals( "Test", valueHolder.getValue(), "subject value must be correct");
+        assertTrue( tc.getSyncState().booleanValue(), "must be in sync");
     }
     
     /**
      * tests if the conversion from subject to own value provides the correct alternative value
      */
+    @Test
     public void testSubjectToOwnAlternative()
     {
         ValueHolder valueHolder = new ValueHolder();
         valueHolder.setValue( "Test");
         AbstractTypeConverter tc = createAlternativeTypeConverter( valueHolder, "subjectAlternative", "ownAlternative");
-        assertEquals( "own value must be correct", "ownAlternative", tc.getValue());
-        assertFalse( "must be out of sync", tc.getSyncState().booleanValue());
+        assertEquals( "ownAlternative", tc.getValue(), "own value must be correct");
+        assertFalse( tc.getSyncState().booleanValue(), "must be out of sync");
     }
     
     /**
      * tests if the conversion from own to subject value provides the correct alternative value
      */
+    @Test
     public void testOwnToSubjectAlternative()
     {
         ValueHolder valueHolder = new ValueHolder();
         AbstractTypeConverter tc = createAlternativeTypeConverter( valueHolder, "subjectAlternative", "ownAlternative");
         tc.setValue( "Test");
-        assertEquals( "subject value must be correct", "subjectAlternative", valueHolder.getValue());
-        assertFalse( "must be out of sync", tc.getSyncState().booleanValue());
+        assertEquals( "subjectAlternative", valueHolder.getValue(), "subject value must be correct");
+        assertFalse( tc.getSyncState().booleanValue(), "must be out of sync");
     }
     
     /**
      * tests if the conversion from subject to own value forwards failed exceptions
      */
+    @Test
     public void testSubjectToOwnFailedWithPropagation()
     {
         ValueHolder valueHolder = new ValueHolder();
@@ -146,6 +155,7 @@ public class AbstractTypeConverterTest extends TestCase
     /**
      * tests if the conversion from own to subject value forwards failed exceptions
      */
+    @Test
     public void testOwnToSubjectFailedWithPropagation()
     {
         ValueHolder valueHolder = new ValueHolder();
@@ -164,6 +174,7 @@ public class AbstractTypeConverterTest extends TestCase
     /**
      * tests if the conversion from subject to own value forwards failed exceptions
      */
+    @Test
     public void testSubjectToOwnFailedWithoutPropagation()
     {
         ValueHolder valueHolder = new ValueHolder();
@@ -171,18 +182,19 @@ public class AbstractTypeConverterTest extends TestCase
         AbstractTypeConverter tc = createFailingTypeConverter( valueHolder, false);
         try 
         {
-            assertNull( "result must be null because of failed conversion", tc.getValue());
+            assertNull( tc.getValue(), "result must be null because of failed conversion");
         }
         catch (IllegalStateException e)
         {
             fail( "Did not expect exception but silent ignore");
         }
-        assertFalse( "must be out of sync", tc.getSyncState().booleanValue());
+        assertFalse( tc.getSyncState().booleanValue(), "must be out of sync");
     }
     
     /**
      * tests if the conversion from own to subject value forwards failed exceptions
      */
+    @Test
     public void testOwnToSubjectFailedWithoutPropagation()
     {
         ValueHolder valueHolder = new ValueHolder();
@@ -195,8 +207,8 @@ public class AbstractTypeConverterTest extends TestCase
         {
             fail( "Did not expect exception but silent ignore");
         }
-        assertFalse( "must be out of sync", tc.getSyncState().booleanValue());
-        assertNull("subject must be unchanged", valueHolder.getValue());
+        assertFalse( tc.getSyncState().booleanValue(), "must be out of sync");
+        assertNull(valueHolder.getValue(), "subject must be unchanged");
     }
     
     /**

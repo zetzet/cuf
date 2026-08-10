@@ -1,5 +1,8 @@
 package net.sf.cuf.singleapp;
 
+import org.junit.jupiter.api.Disabled;
+import org.junit.jupiter.api.Test;
+
 import java.io.IOException;
 import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
@@ -10,31 +13,20 @@ import java.net.InetAddress;
 import java.net.ServerSocket;
 import java.net.Socket;
 
-import junit.framework.TestCase;
-import junit.textui.TestRunner;
-import org.junit.Ignore;
+import static org.junit.jupiter.api.Assertions.*;
 
 /**
  * a few tests for the {@link StartupSocketCommunicator}
  */
-@Ignore("problems with java 8?")
-public class StartupSocketCommunicatorTest extends TestCase
+@Disabled("problems with java 8?")
+public class StartupSocketCommunicatorTest
 {
-    
+
     /**
      * a port that should be available
      */
     private static final int PORT_TO_USE = 12345;
 
-    /**
-     * runs these tests with a text ui
-     * @param args ignored
-     */
-    public static void main(final String[] args)
-    {
-        TestRunner.run(StartupSocketCommunicatorTest.class);
-    }
-    
     /**
      * checks if the port for is available, fails otherwise
      * @param pPort the port to check
@@ -63,6 +55,7 @@ public class StartupSocketCommunicatorTest extends TestCase
     /**
      * tests if the simple server creation works
      */
+    @Test
     public void testServerCreation() throws InterruptedException
     {
         checkPortAvailable(PORT_TO_USE);
@@ -83,6 +76,7 @@ public class StartupSocketCommunicatorTest extends TestCase
     /**
      * tests a simple client server interaction with a null parameter
      */
+    @Test
     public void testSimpleServerInteraction() throws InterruptedException
     {
         checkPortAvailable(PORT_TO_USE);
@@ -115,6 +109,7 @@ public class StartupSocketCommunicatorTest extends TestCase
     /**
      * tests a simple client server interaction with String parameter
      */
+    @Test
     public void testStringServerInteraction() throws InterruptedException
     {
         checkPortAvailable(PORT_TO_USE);
@@ -147,6 +142,7 @@ public class StartupSocketCommunicatorTest extends TestCase
     /**
      * tests server throwing an exception
      */
+    @Test
     public void testServerException() throws InterruptedException
     {
         checkPortAvailable(PORT_TO_USE);
@@ -186,6 +182,7 @@ public class StartupSocketCommunicatorTest extends TestCase
     /**
      * tests an application id mismatch
      */
+    @Test
     public void testWrongAppId() throws InterruptedException
     {
         checkPortAvailable(PORT_TO_USE);
@@ -226,6 +223,7 @@ public class StartupSocketCommunicatorTest extends TestCase
     /**
      * tests a mismatch of the magic number
      */
+    @Test
     public void testWrongMagicNumber() throws Exception
     {
         checkPortAvailable(PORT_TO_USE);
@@ -260,6 +258,7 @@ public class StartupSocketCommunicatorTest extends TestCase
     /**
      * tests a different protocol (no {@link ObjectInputStream} and no magic number)
      */
+    @Test
     public void testNoMagicNumber() throws Exception
     {
         checkPortAvailable(PORT_TO_USE);

@@ -1,49 +1,59 @@
 package net.sf.cuf.model.state;
 
+import net.sf.cuf.model.ValueHolder;
+import org.junit.jupiter.api.Test;
+
 import java.util.ArrayList;
+import java.util.Collection;
 import java.util.List;
 
-import junit.framework.TestCase;
-
-import net.sf.cuf.model.ValueHolder;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
  * tests {@link CollectionFilledState}
  */
-public class CollectionFilledStateTest extends TestCase
+public class CollectionFilledStateTest
 {
-    
+
+    @Test
     public void testCreation()
     {
-        ValueHolder vm = new ValueHolder();
+        ValueHolder<Collection<?>> vm = new ValueHolder<>();
         CollectionFilledState state = new CollectionFilledState( vm);
-        assertFalse( "null value must lead to disabled", state.isEnabled());
+        assertFalse( state.isEnabled(), "null value must lead to disabled");
     }
-    
+
+    @Test
     public void testNoCollection()
     {
+        //noinspection rawtypes
         ValueHolder vm = new ValueHolder();
+        //noinspection unchecked
         CollectionFilledState state = new CollectionFilledState( vm);
+        //noinspection unchecked
         vm.setValue( "Test");
-        assertFalse( "String value must lead to disabled", state.isEnabled());
+        assertFalse( state.isEnabled(), "String value must lead to disabled");
     }
-    
+
+    @Test
     public void testEmptyCollection()
     {
-        ValueHolder vm = new ValueHolder();
+        ValueHolder<Collection<?>> vm = new ValueHolder<>();
         CollectionFilledState state = new CollectionFilledState( vm);
-        vm.setValue( new ArrayList());
-        assertFalse( "empty collection value must lead to disabled", state.isEnabled());
+        vm.setValue( new ArrayList<>());
+        assertFalse( state.isEnabled(), "empty collection value must lead to disabled");
     }
-    
+
+    @Test
     public void testFilledCollection()
     {
-        ValueHolder vm = new ValueHolder();
+        ValueHolder<Collection<?>> vm = new ValueHolder<>();
         CollectionFilledState state = new CollectionFilledState( vm);
-        List list = new ArrayList();
+        List<String> list = new ArrayList<>();
         list.add( "Element");
         vm.setValue( list);
-        assertTrue( "filled collection value must lead to enabled", state.isEnabled());
+        assertTrue( state.isEnabled(), "filled collection value must lead to enabled");
     }
-    
+
 }

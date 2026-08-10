@@ -1,26 +1,29 @@
 package net.sf.cuf.model;
 
-import junit.framework.TestCase;
+import org.junit.jupiter.api.Test;
 
-import java.util.List;
 import java.util.Arrays;
+import java.util.List;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
 
 /**
  * Tests {@link LOVMapper}.
  */
-public class LOVMapperTest extends TestCase
+public class LOVMapperTest
 {
     /**
      * Tests the basics of a LOVMapper.
      */
+    @Test
     public void testBasics()
     {
-        ValueHolder     lofsHolder = new ValueHolder();
-        ValueHolder     domainValue= new ValueHolder();
+        ValueHolder<List<?>[]>  lofsHolder = new ValueHolder<>();
+        ValueHolder<String>     domainValue= new ValueHolder<>();
         LOVMapper       lovMapper  = new LOVMapper(lofsHolder, domainValue);
         SelectionInList sil        = new SelectionInList(lovMapper);
         String[] keys    = {"01", "02", "44"};
-        String[] displays= {"M�nchen", "Hamburg", "Wien"};
+        String[] displays= {"München", "Hamburg", "Wien"};
         lofsHolder.setValue(new List[]{Arrays.asList(keys), Arrays.asList(displays)});
 
         assertEquals(-1, sil.getIndex());
