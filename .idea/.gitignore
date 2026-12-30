@@ -11,5 +11,5 @@
 /dataSources/
 /dataSources.local.xml
 # Ignore version dependent files
-/.idea/libraries
-/.idea/modules
+/libraries
+/modules
