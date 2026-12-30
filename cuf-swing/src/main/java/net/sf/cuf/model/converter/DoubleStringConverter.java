@@ -93,7 +93,7 @@ public class DoubleStringConverter extends AbstractNumberStringConverter<Double>
         }
         else
         {
-            return new Double(pOwnValue);
+            return Double.parseDouble(pOwnValue);
         }
     }
 }
