@@ -2,24 +2,6 @@
 <project version="4">
   <component name="ProjectModuleManager">
     <modules>
-      <module fileurl="file://$PROJECT_DIR$/.idea/modules/cuf-csvview/cuf-parent.cuf-csvview.iml" filepath="$PROJECT_DIR$/.idea/modules/cuf-csvview/cuf-parent.cuf-csvview.iml" />
-      <module fileurl="file://$PROJECT_DIR$/.idea/modules/cuf-csvview/cuf-parent.cuf-csvview.main.iml" filepath="$PROJECT_DIR$/.idea/modules/cuf-csvview/cuf-parent.cuf-csvview.main.iml" />
-      <module fileurl="file://$PROJECT_DIR$/.idea/modules/cuf-csvview/cuf-parent.cuf-csvview.test.iml" filepath="$PROJECT_DIR$/.idea/modules/cuf-csvview/cuf-parent.cuf-csvview.test.iml" />
-      <module fileurl="file://$PROJECT_DIR$/.idea/modules/cuf-csvviewfx/cuf-parent.cuf-csvviewfx.iml" filepath="$PROJECT_DIR$/.idea/modules/cuf-csvviewfx/cuf-parent.cuf-csvviewfx.iml" />
-      <module fileurl="file://$PROJECT_DIR$/.idea/modules/cuf-csvviewfx/cuf-parent.cuf-csvviewfx.main.iml" filepath="$PROJECT_DIR$/.idea/modules/cuf-csvviewfx/cuf-parent.cuf-csvviewfx.main.iml" />
-      <module fileurl="file://$PROJECT_DIR$/.idea/modules/cuf-csvviewfx/cuf-parent.cuf-csvviewfx.test.iml" filepath="$PROJECT_DIR$/.idea/modules/cuf-csvviewfx/cuf-parent.cuf-csvviewfx.test.iml" />
-      <module fileurl="file://$PROJECT_DIR$/.idea/modules/cuf-fw/cuf-parent.cuf-fw.iml" filepath="$PROJECT_DIR$/.idea/modules/cuf-fw/cuf-parent.cuf-fw.iml" />
-      <module fileurl="file://$PROJECT_DIR$/.idea/modules/cuf-fw/cuf-parent.cuf-fw.main.iml" filepath="$PROJECT_DIR$/.idea/modules/cuf-fw/cuf-parent.cuf-fw.main.iml" />
-      <module fileurl="file://$PROJECT_DIR$/.idea/modules/cuf-fw/cuf-parent.cuf-fw.test.iml" filepath="$PROJECT_DIR$/.idea/modules/cuf-fw/cuf-parent.cuf-fw.test.iml" />
-      <module fileurl="file://$PROJECT_DIR$/.idea/modules/cuf-javafx/cuf-parent.cuf-javafx.iml" filepath="$PROJECT_DIR$/.idea/modules/cuf-javafx/cuf-parent.cuf-javafx.iml" />
-      <module fileurl="file://$PROJECT_DIR$/.idea/modules/cuf-javafx/cuf-parent.cuf-javafx.main.iml" filepath="$PROJECT_DIR$/.idea/modules/cuf-javafx/cuf-parent.cuf-javafx.main.iml" />
-      <module fileurl="file://$PROJECT_DIR$/.idea/modules/cuf-javafx/cuf-parent.cuf-javafx.test.iml" filepath="$PROJECT_DIR$/.idea/modules/cuf-javafx/cuf-parent.cuf-javafx.test.iml" />
-      <module fileurl="file://$PROJECT_DIR$/.idea/modules/cuf-swing/cuf-parent.cuf-swing.iml" filepath="$PROJECT_DIR$/.idea/modules/cuf-swing/cuf-parent.cuf-swing.iml" />
-      <module fileurl="file://$PROJECT_DIR$/.idea/modules/cuf-swing-examples/cuf-parent.cuf-swing-examples.iml" filepath="$PROJECT_DIR$/.idea/modules/cuf-swing-examples/cuf-parent.cuf-swing-examples.iml" />
-      <module fileurl="file://$PROJECT_DIR$/.idea/modules/cuf-swing-examples/cuf-parent.cuf-swing-examples.main.iml" filepath="$PROJECT_DIR$/.idea/modules/cuf-swing-examples/cuf-parent.cuf-swing-examples.main.iml" />
-      <module fileurl="file://$PROJECT_DIR$/.idea/modules/cuf-swing-examples/cuf-parent.cuf-swing-examples.test.iml" filepath="$PROJECT_DIR$/.idea/modules/cuf-swing-examples/cuf-parent.cuf-swing-examples.test.iml" />
-      <module fileurl="file://$PROJECT_DIR$/.idea/modules/cuf-swing/cuf-parent.cuf-swing.main.iml" filepath="$PROJECT_DIR$/.idea/modules/cuf-swing/cuf-parent.cuf-swing.main.iml" />
-      <module fileurl="file://$PROJECT_DIR$/.idea/modules/cuf-swing/cuf-parent.cuf-swing.test.iml" filepath="$PROJECT_DIR$/.idea/modules/cuf-swing/cuf-parent.cuf-swing.test.iml" />
       <module fileurl="file://$PROJECT_DIR$/.idea/modules/net.sf.cuf.cuf-parent.iml" filepath="$PROJECT_DIR$/.idea/modules/net.sf.cuf.cuf-parent.iml" />
       <module fileurl="file://$PROJECT_DIR$/.idea/modules/cuf-csvview/net.sf.cuf.cuf-parent.cuf-csvview.iml" filepath="$PROJECT_DIR$/.idea/modules/cuf-csvview/net.sf.cuf.cuf-parent.cuf-csvview.iml" />
       <module fileurl="file://$PROJECT_DIR$/.idea/modules/cuf-csvview/net.sf.cuf.cuf-parent.cuf-csvview.main.iml" filepath="$PROJECT_DIR$/.idea/modules/cuf-csvview/net.sf.cuf.cuf-parent.cuf-csvview.main.iml" />
