@@ -1,7 +1,7 @@
 <component name="ProjectRunConfigurationManager">
   <configuration default="false" name="HalloWelt" type="Application" factoryName="Application" folderName="Examples">
     <option name="MAIN_CLASS_NAME" value="net.sf.cuf.examples.HalloWelt" />
-    <module name="cuf-parent.cuf-swing-examples.main" />
+    <module name="net.sf.cuf.cuf-parent.cuf-swing-examples.main" />
     <option name="WORKING_DIRECTORY" value="$PROJECT_DIR$/cuf-swing-examples" />
     <extension name="coverage">
       <pattern>
