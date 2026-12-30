@@ -3,7 +3,7 @@
     <option name="ALTERNATIVE_JRE_PATH" value="21" />
     <option name="ALTERNATIVE_JRE_PATH_ENABLED" value="true" />
     <option name="MAIN_CLASS_NAME" value="net.sf.cuf.csvview.Main" />
-    <module name="net.sf.cuf.cuf-parent.cuf-csvview.main" />
+    <module name="cuf-parent.cuf-csvview.main" />
     <option name="WORKING_DIRECTORY" value="$PROJECT_DIR$/cuf-csvview" />
     <extension name="coverage">
       <pattern>
