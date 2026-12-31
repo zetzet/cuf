@@ -1,4 +1,4 @@
-# This workflow will build a our project with Gradle
+# This workflow will build our project with Gradle
 name: CUF integration build
 
 on:
@@ -20,8 +20,8 @@ jobs:
       with:
         java-version: '21'
         distribution: 'temurin'
-    
-    - name: Check out
+
+    - name: Checkout repository
       uses: actions/checkout@v7
 
     - name: Build with Gradle
