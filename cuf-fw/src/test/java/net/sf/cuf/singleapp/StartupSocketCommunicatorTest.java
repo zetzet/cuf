@@ -1,13 +1,12 @@
 package net.sf.cuf.singleapp;
 
-import org.junit.jupiter.api.Disabled;
+import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 
 import java.io.IOException;
 import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
 import java.io.OutputStream;
-import java.io.Serializable;
 import java.io.StreamCorruptedException;
 import java.net.InetAddress;
 import java.net.ServerSocket;
@@ -18,7 +17,6 @@ import static org.junit.jupiter.api.Assertions.*;
 /**
  * a few tests for the {@link StartupSocketCommunicator}
  */
-@Disabled("problems with java 8?")
 public class StartupSocketCommunicatorTest
 {
 
@@ -59,12 +57,7 @@ public class StartupSocketCommunicatorTest
     public void testServerCreation() throws InterruptedException
     {
         checkPortAvailable(PORT_TO_USE);
-        StartupSocketCommunicator sscServer = new StartupSocketCommunicator( "TestApp", PORT_TO_USE, new ContactHandler() {
-            public Serializable handleContactFromOtherInstance(final Serializable pData)
-            {
-                return pData+"-Pong";
-            }
-        }, "Ping");
+        StartupSocketCommunicator sscServer = new StartupSocketCommunicator("TestApp", PORT_TO_USE, pData -> pData + "-Pong", "Ping");
         assertTrue(sscServer.isServerMode());
         Thread.sleep(1000); // wait a bit so the server thread can finish running
         assertFalse(sscServer.isServerStopped());
@@ -80,21 +73,15 @@ public class StartupSocketCommunicatorTest
     public void testSimpleServerInteraction() throws InterruptedException
     {
         checkPortAvailable(PORT_TO_USE);
-        StartupSocketCommunicator sscServer = new StartupSocketCommunicator( "TestApp", PORT_TO_USE, new ContactHandler() {
-            public Serializable handleContactFromOtherInstance(final Serializable pData)
-            {
-                assertNull(pData);
-                return null;
-            }
+        StartupSocketCommunicator sscServer = new StartupSocketCommunicator("TestApp", PORT_TO_USE, pData -> {
+            assertNull(pData);
+            return null;
         }, "NotNull");
         assertTrue(sscServer.isServerMode());
         assertFalse(sscServer.isServerStopped());
-        StartupSocketCommunicator sscClient = new StartupSocketCommunicator( "TestApp", PORT_TO_USE, new ContactHandler() {
-            public Serializable handleContactFromOtherInstance(final Serializable pData)
-            {
-                fail("Should not be called");
-                return null; // to please the compiler
-            }
+        StartupSocketCommunicator sscClient = new StartupSocketCommunicator("TestApp", PORT_TO_USE, pData -> {
+            fail("Should not be called");
+            return null; // to please the compiler
         }, null);
         assertFalse(sscClient.isServerMode());
         assertNull(sscClient.getException());
@@ -113,21 +100,15 @@ public class StartupSocketCommunicatorTest
     public void testStringServerInteraction() throws InterruptedException
     {
         checkPortAvailable(PORT_TO_USE);
-        StartupSocketCommunicator sscServer = new StartupSocketCommunicator( "TestApp", PORT_TO_USE, new ContactHandler() {
-            public Serializable handleContactFromOtherInstance(final Serializable pData)
-            {
-                assertEquals("ParamFromClient",pData);
-                return "ValueFromServer";
-            }
+        StartupSocketCommunicator sscServer = new StartupSocketCommunicator("TestApp", PORT_TO_USE, pData -> {
+            Assertions.assertEquals("ParamFromClient", pData);
+            return "ValueFromServer";
         }, null);
         assertTrue(sscServer.isServerMode());
         assertFalse(sscServer.isServerStopped());
-        StartupSocketCommunicator sscClient = new StartupSocketCommunicator( "TestApp", PORT_TO_USE, new ContactHandler() {
-            public Serializable handleContactFromOtherInstance(final Serializable pData)
-            {
-                fail("Should not be called");
-                return null; // to please the compiler
-            }
+        StartupSocketCommunicator sscClient = new StartupSocketCommunicator("TestApp", PORT_TO_USE, pData -> {
+            fail("Should not be called");
+            return null; // to please the compiler
         }, "ParamFromClient");
         assertFalse(sscClient.isServerMode());
         assertNull(sscClient.getException());
@@ -146,27 +127,19 @@ public class StartupSocketCommunicatorTest
     public void testServerException() throws InterruptedException
     {
         checkPortAvailable(PORT_TO_USE);
-        StartupSocketCommunicator sscServer = new StartupSocketCommunicator("TestApp", PORT_TO_USE, new ContactHandler()
-        {
-            public Serializable handleContactFromOtherInstance(final Serializable pData)
-            {
-                throw new RuntimeException("TestException");
-            }
+        StartupSocketCommunicator sscServer = new StartupSocketCommunicator("TestApp", PORT_TO_USE, pData -> {
+            throw new RuntimeException("TestException");
         }, null);
         assertTrue(sscServer.isServerMode());
         assertFalse(sscServer.isServerStopped());
-        StartupSocketCommunicator sscClient = new StartupSocketCommunicator("TestApp", PORT_TO_USE, new ContactHandler()
-        {
-            public Serializable handleContactFromOtherInstance(final Serializable pData)
-            {
-                fail("Should not be called");
-                return null; // to please the compiler
-            }
+        StartupSocketCommunicator sscClient = new StartupSocketCommunicator("TestApp", PORT_TO_USE, pData -> {
+            fail("Should not be called");
+            return null; // to please the compiler
         }, "ParamFromClient");
         assertFalse(sscClient.isServerMode());
         Throwable clientEx = sscClient.getException();
         assertNotNull(clientEx);
-        assertTrue(clientEx instanceof RuntimeException);
+        assertInstanceOf(RuntimeException.class, clientEx);
         assertEquals("Error in communication to server: NOK:Handler returned error: java.lang.RuntimeException: TestException", clientEx.getMessage());
         assertNull(sscClient.getClientResult());
         Thread.sleep(1000); // wait a bit so the server thread can finish running
@@ -175,7 +148,7 @@ public class StartupSocketCommunicatorTest
         assertTrue(sscServer.isServerStopped());
         Throwable serverEx = sscServer.getException();
         assertNotNull(serverEx);
-        assertTrue(serverEx instanceof RuntimeException);
+        assertInstanceOf(RuntimeException.class, serverEx);
         assertEquals("TestException", serverEx.getMessage());
     }
     
@@ -186,28 +159,20 @@ public class StartupSocketCommunicatorTest
     public void testWrongAppId() throws InterruptedException
     {
         checkPortAvailable(PORT_TO_USE);
-        StartupSocketCommunicator sscServer = new StartupSocketCommunicator("TestApp1", PORT_TO_USE, new ContactHandler()
-        {
-            public Serializable handleContactFromOtherInstance(final Serializable pData)
-            {
-                fail("Should not be called");
-                return null; // to please the compiler
-            }
+        StartupSocketCommunicator sscServer = new StartupSocketCommunicator("TestApp1", PORT_TO_USE, pData -> {
+            fail("Should not be called");
+            return null; // to please the compiler
         }, null);
         assertTrue(sscServer.isServerMode());
         assertFalse(sscServer.isServerStopped());
-        StartupSocketCommunicator sscClient = new StartupSocketCommunicator("TestApp2", PORT_TO_USE, new ContactHandler()
-        {
-            public Serializable handleContactFromOtherInstance(final Serializable pData)
-            {
-                fail("Should not be called");
-                return null; // to please the compiler
-            }
+        StartupSocketCommunicator sscClient = new StartupSocketCommunicator("TestApp2", PORT_TO_USE, pData -> {
+            fail("Should not be called");
+            return null; // to please the compiler
         }, "ParamFromClient");
         assertFalse(sscClient.isServerMode());
         Throwable clientEx = sscClient.getException();
         assertNotNull(clientEx);
-        assertTrue(clientEx instanceof RuntimeException);
+        assertInstanceOf(RuntimeException.class, clientEx);
         assertEquals("Error in communication to server: NOK:Application id does not match", clientEx.getMessage());
         assertNull(sscClient.getClientResult());
         Thread.sleep(1000); // wait a bit so the server thread can finish running
@@ -216,7 +181,7 @@ public class StartupSocketCommunicatorTest
         assertTrue(sscServer.isServerStopped());
         Throwable serverEx = sscServer.getException();
         assertNotNull(serverEx);
-        assertTrue(serverEx instanceof RuntimeException);
+        assertInstanceOf(RuntimeException.class, serverEx);
         assertEquals("Client sent different application id: got TestApp2 expected TestApp1", serverEx.getMessage());
     }
     
@@ -227,32 +192,31 @@ public class StartupSocketCommunicatorTest
     public void testWrongMagicNumber() throws Exception
     {
         checkPortAvailable(PORT_TO_USE);
-        StartupSocketCommunicator sscServer = new StartupSocketCommunicator("TestApp1", PORT_TO_USE, new ContactHandler()
-        {
-            public Serializable handleContactFromOtherInstance(final Serializable pData)
-            {
-                fail("Should not be called");
-                return null; // to please the compiler
-            }
+        StartupSocketCommunicator sscServer = new StartupSocketCommunicator("TestApp1", PORT_TO_USE, pData -> {
+            fail("Should not be called");
+            return null; // to please the compiler
         }, null);
         assertTrue(sscServer.isServerMode());
         assertFalse(sscServer.isServerStopped());
         // simulate a different client
-        Socket clientSocket = new Socket(InetAddress.getLocalHost(), PORT_TO_USE);
-        ObjectOutputStream clientOut = new ObjectOutputStream(clientSocket.getOutputStream());
-        clientOut.writeLong(17);
-        clientOut.flush();
-        ObjectInputStream clientIn = new ObjectInputStream(clientSocket.getInputStream());
-        String resultMessage = (String) clientIn.readObject();
-        assertEquals("NOK:Magic Number does not match", resultMessage);
-        Thread.sleep(1000); // wait a bit so the server thread can finish running
-        assertFalse(sscServer.isServerStopped());
-        sscServer.waitServerStopped();
-        assertTrue(sscServer.isServerStopped());
-        Throwable serverEx = sscServer.getException();
-        assertNotNull(serverEx);
-        assertTrue(serverEx instanceof RuntimeException);
-        assertEquals("Client sent different magic number: got 17 expected 8920712192410910312", serverEx.getMessage());
+        ObjectInputStream clientIn;
+        try (Socket clientSocket = new Socket(InetAddress.getLocalHost(), PORT_TO_USE))
+        {
+            ObjectOutputStream clientOut = new ObjectOutputStream(clientSocket.getOutputStream());
+            clientOut.writeLong(17);
+            clientOut.flush();
+            clientIn = new ObjectInputStream(clientSocket.getInputStream());
+            String resultMessage = (String) clientIn.readObject();
+            assertEquals("NOK:Magic Number does not match", resultMessage);
+            Thread.sleep(1000); // wait a bit so the server thread can finish running
+            assertFalse(sscServer.isServerStopped());
+            sscServer.waitServerStopped();
+            assertTrue(sscServer.isServerStopped());
+            Throwable serverEx = sscServer.getException();
+            assertNotNull(serverEx);
+            assertInstanceOf(RuntimeException.class, serverEx);
+            assertEquals("Client sent different magic number: got 17 expected 8920712192410910312", serverEx.getMessage());
+        }
     }
     
     /**
@@ -262,21 +226,17 @@ public class StartupSocketCommunicatorTest
     public void testNoMagicNumber() throws Exception
     {
         checkPortAvailable(PORT_TO_USE);
-        StartupSocketCommunicator sscServer = new StartupSocketCommunicator("TestApp1", PORT_TO_USE, new ContactHandler()
-        {
-            public Serializable handleContactFromOtherInstance(final Serializable pData)
-            {
-                fail("Should not be called");
-                return null; // to please the compiler
-            }
+        StartupSocketCommunicator sscServer = new StartupSocketCommunicator("TestApp1", PORT_TO_USE, pData -> {
+            fail("Should not be called");
+            return null; // to please the compiler
         }, null);
         assertTrue(sscServer.isServerMode());
         assertFalse(sscServer.isServerStopped());
         // simulate a different client
-        Socket clientSocket = new Socket(InetAddress.getLocalHost(), PORT_TO_USE);
-        OutputStream clientOut = clientSocket.getOutputStream();
-        try
+        OutputStream clientOut;
+        try (Socket clientSocket = new Socket(InetAddress.getLocalHost(), PORT_TO_USE))
         {
+            clientOut = clientSocket.getOutputStream();
             for (int i = 0; i < 10240; i++)
             {
                 clientOut.write(i);
@@ -292,7 +252,7 @@ public class StartupSocketCommunicatorTest
         assertTrue(sscServer.isServerStopped());
         Throwable serverEx = sscServer.getException();
         assertNotNull(serverEx);
-        assertTrue(serverEx instanceof StreamCorruptedException);
+        assertInstanceOf(StreamCorruptedException.class, serverEx);
     }
     
 }

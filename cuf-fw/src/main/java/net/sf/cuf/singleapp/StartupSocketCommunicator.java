@@ -59,7 +59,7 @@ public class StartupSocketCommunicator
      * If the application id does not match, we assume that a different application that uses the same technique
      * is configured to use the same port.
      */
-    private String mApplicationId;
+    private final String mApplicationId;
     
     /**
      * true if we have entered the server mode, read only after the constructor
@@ -148,7 +148,7 @@ public class StartupSocketCommunicator
      * gets the port and thus acts as a server. Otherwise it is ignored.
      * 
      * @param pData the data to pass to the first application instance if we are not the first.
-     * This may be any {@link Serializable} but you should certain that
+     * This may be any {@link Serializable} but you should be certain that
      * either both application instances are using the same code base or that the objects have 
      * custom serialization mechanisms that allow communication across different versions.
      */
@@ -196,66 +196,17 @@ public class StartupSocketCommunicator
         mServerMode = false;
         mServerStopRequested = true; // well - we're not running anyway
         mServerStopped = true;
-        Socket clientSocket = null;
-        ObjectOutputStream out = null;
-        ObjectInputStream in = null;
-        try
+        try (
+            Socket             clientSocket = new Socket(InetAddress.getLocalHost().getHostAddress(), pPort);
+            ObjectOutputStream out = new ObjectOutputStream(clientSocket.getOutputStream());
+            ObjectInputStream  in = new ObjectInputStream(clientSocket.getInputStream()))
         {
-            // create socket
-            clientSocket = new Socket(InetAddress.getLocalHost().getHostAddress(), pPort);
-//            InputStream testIn = clientSocket.getInputStream();
-//            OutputStream testOut = clientSocket.getOutputStream();
-//            for(int i=0; i<10; i++) testOut.write(i);
-//            testOut.close();
-//            testIn.close();
-//            if (true) return;
-            // get streams
-            out = new ObjectOutputStream( clientSocket.getOutputStream());
-            in = new ObjectInputStream( clientSocket.getInputStream());
             // call the server
             handleConversationForClient(out, in, pData);
-            // close streams and socket
-            in.close();
-            out.close();
-            clientSocket.close();
         }
         catch (Throwable ex)
         {
             setException(ex);
-            // try to close everything
-            if (in!=null)
-            {
-                try
-                {
-                    in.close();
-                } 
-                catch (IOException e)
-                {
-                    // ignore this, it is a best effort
-                }
-            }
-            if (out!=null)
-            {
-                try
-                {
-                    out.close();
-                }
-                catch (IOException e)
-                {
-                    // ignore this, it is a best effort
-                }
-            }
-            if (clientSocket!=null && !clientSocket.isClosed())
-            {
-                try
-                {
-                    clientSocket.close();
-                } 
-                catch (IOException e)
-                {
-                    // ignore this, it is a best effort
-                }
-            }
         }
     }
 
@@ -538,6 +489,7 @@ public class StartupSocketCommunicator
      * The error will be stored
      * in {@link StartupSocketCommunicator#getException()} (though it may be replaced by the next exception occurring on the server).
      */
+    @SuppressWarnings("CatchMayIgnoreException")
     private class ClientContactHandlerThread extends Thread
     {
         /**
@@ -559,67 +511,15 @@ public class StartupSocketCommunicator
          */
         public void run()
         {
-            ObjectInputStream in = null;
-            ObjectOutputStream out = null;
-            
-            try
+            try (ObjectInputStream  in = new ObjectInputStream( mSocket.getInputStream());
+                 ObjectOutputStream out = new ObjectOutputStream( mSocket.getOutputStream()))
             {
-//                InputStream intest = mSocket.getInputStream();
-//                OutputStream outtest = mSocket.getOutputStream();
-//                int read = 0;
-//                while (read>=0)
-//                {
-//                    read = intest.read();
-//                    System.out.println("In: "+read);
-//                }
-//                if (true) return;
-                // get streams
-                in = new ObjectInputStream( mSocket.getInputStream());
-                out = new ObjectOutputStream( mSocket.getOutputStream());
                 // do our stuff
                 handleConversationForServer(in,out);
-                // close streams and socket
-                in.close();
-                out.close();
-                mSocket.close();
             }
             catch (Throwable ex)
             {
                 setException(ex);
-                // try to close everything
-                if (in!=null)
-                {
-                    try
-                    {
-                        in.close();
-                    } 
-                    catch (IOException e)
-                    {
-                        // ignore this, it is a best effort
-                    }
-                }
-                if (out!=null)
-                {
-                    try
-                    {
-                        out.close();
-                    }
-                    catch (IOException e)
-                    {
-                        // ignore this, it is a best effort
-                    }
-                }
-                if (!mSocket.isClosed())
-                {
-                    try
-                    {
-                        mSocket.close();
-                    } 
-                    catch (IOException e)
-                    {
-                        // ignore this, it is a best effort
-                    }
-                }
             }
         }
 
